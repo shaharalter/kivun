@@ -315,7 +315,7 @@ body.cmp-on{padding-bottom:120px}
 .inst-sum{margin:6px 0;color:var(--ink)}
 .why-mini{list-style:none;padding:0;margin:6px 0;font-size:.95rem}.why-mini li.neg{color:var(--hard)}
 </style>
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/kivun.css">
 <script src="assets/nav.js" defer></script>
 </head>
@@ -335,36 +335,28 @@ body.cmp-on{padding-bottom:120px}
 
 <main class="wrap" id="main" tabindex="-1">
 <section id="home" aria-labelledby="homeTitle">
-  <div class="v2-brandband">
-    <div>
-      <div class="eb">מערכת הכוונה ללימודים</div>
-      <div class="v2-wordmark" aria-hidden="true">כיוון</div>
-      <p class="tag">הצעד הבא שלך</p>
-      <p class="tag2">מכוונים את הדרך – מה ללמוד, איפה, וכמה זה יעלה</p>
-    </div>
-    <div style="display:flex;align-items:center;gap:26px">
-      <div class="v2-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="v2-logo" aria-hidden="true"><span id="v2LogoSvg"></span><span>כיוון · שביל נכון</span></div>
-    </div>
-  </div>
-
-  <div class="kv-phead" style="margin-bottom:14px">
-    <div class="kv-ptitle"><h2 style="margin:0;font-size:1.25rem">התאמה אישית</h2><p class="kv-psub" style="font-size:.88rem">שאלון, תוצאות ותוכנית</p></div>
-    <div class="kv-pmark"><span class="kv-pnum" aria-hidden="true">01</span></div>
-  </div>
-
-  <div class="v2-hero">
-    <div class="v2-hero-copy">
-      <p class="eb">בוחרים מסלול שמתאים בדיוק לכם</p>
+  <div class="v3-hero">
+    <div class="v3-hero-copy">
       <h1 id="homeTitle">לאן הולכים מכאן?</h1>
-      <p>מתחילים במה שמעניין אתכם. אנחנו נחבר בין תחומי עניין, תנאי קבלה, תקציב והדרך לקמפוס.</p>
-    </div>
-    <div class="v2-hero-box">
-      <div class="alt" aria-label="דרכים נוספות להתחיל">
-        <a href="grad.html">יש לי תואר ראשון – תואר שני</a>
-        <a href="data.html">רק רוצה להסתכל במאגר</a>
+      <p>מה ללמוד, איפה מתקבלים, כמה זה עולה ואיך מגיעים לקמפוס. מתחילים במה שאתם נהנים לעשות, ו״כיוון״ מחבר את כל השאר.</p>
+      <div class="v3-hero-actions">
+        <button type="button" class="kv-btn-o" id="startBtn">מתחילים את השאלון</button>
+        <span class="v3-hero-time">כ־5 דקות · בלי הרשמה</span>
       </div>
-      <button type="button" class="kv-btn-o" id="startBtn">← מתחילים שאלון</button>
+      <p class="v3-hero-alt">או: <a href="grad.html">יש לי כבר תואר ראשון</a> · <a href="data.html">רק להסתכל במאגר</a></p>
+    </div>
+    <div class="v3-stickers" aria-hidden="true">
+      <span class="v3-sun"><span id="v2LogoSvg"></span></span>
+      <span style="--sc:#4B3FE0;--r:-6deg">מדעי המחשב</span>
+      <span style="--sc:#E5484D;--r:4deg">סיעוד</span>
+      <span style="--sc:#1B4FB8;--r:-3deg">משפטים</span>
+      <span style="--sc:#E93D82;--r:7deg">אדריכלות</span>
+      <span style="--sc:#8E4EC6;--r:-8deg">פסיכולוגיה</span>
+      <span style="--sc:#0E7C86;--r:3deg">הנדסת חשמל</span>
+      <span style="--sc:#2F9E44;--r:-4deg">כלכלה</span>
+      <span style="--sc:#F76B15;--r:6deg">פיזיותרפיה</span>
+      <span style="--sc:#A1523A;--r:-2deg">היסטוריה</span>
+      <span style="--sc:#0091FF;--r:5deg">ביולוגיה</span>
     </div>
   </div>
 
@@ -390,19 +382,16 @@ body.cmp-on{padding-bottom:120px}
       </div>
       <p class="v2-note">ספי הקבלה לפי פרסומי המוסדות. אחרי השאלון יופיעו כאן ההמלצות האישיות שלכם.</p>
     </div>
-    <aside class="v2-prof" aria-label="דוגמה לפרופיל תחומי עניין">
-      <h2>פרופיל תחומי עניין · הולנד</h2>
-      <p class="sub">האותיות המובילות שלך</p>
-      <ul class="v2-bars">
-        <li><span>חוקרני</span><span class="kv-track"><i style="width:88%"></i></span><em>88%</em></li>
-        <li><span>חברתי</span><span class="kv-track"><i style="width:71%"></i></span><em>71%</em></li>
-        <li><span>אמנותי</span><span class="kv-track"><i style="width:55%"></i></span><em>55%</em></li>
-        <li><span>יזמי</span><span class="kv-track"><i style="width:43%"></i></span><em>43%</em></li>
-        <li><span>ביצועי</span><span class="kv-track"><i style="width:35%"></i></span><em>35%</em></li>
-        <li><span>מנהלי</span><span class="kv-track"><i style="width:26%"></i></span><em>26%</em></li>
+    <aside class="v2-prof" aria-label="דוגמה לתחומים הבולטים">
+      <h2>מה בולט אצלך</h2>
+      <p class="sub">דוגמה: כך נראית התוצאה אחרי השאלון</p>
+      <ul class="v3-fams">
+        <li style="--fc:#4B3FE0"><span>מחשבים ונתונים</span><span class="bar"><i style="width:86%"></i></span><em>86%</em></li>
+        <li style="--fc:#0091FF"><span>מדעי הטבע ומתמטיקה</span><span class="bar"><i style="width:70%"></i></span><em>70%</em></li>
+        <li style="--fc:#0E7C86"><span>הנדסה וטכנולוגיה</span><span class="bar"><i style="width:58%"></i></span><em>58%</em></li>
+        <li style="--fc:#E93D82"><span>אמנות, עיצוב ואדריכלות</span><span class="bar"><i style="width:31%"></i></span><em>31%</em></li>
       </ul>
-      <p class="you">הפרופיל שלך: I · S · A</p>
-      <p>סקרנות, חיבור לאנשים וחשיבה יצירתית</p>
+      <p class="you">מבוסס על מה שאתם נהנים לעשות, המקצועות שאהבתם ומה שחשוב לכם בעבודה</p>
     </aside>
   </div>
 
@@ -426,7 +415,7 @@ body.cmp-on{padding-bottom:120px}
 <section id="quizIntro" class="hidden" aria-labelledby="qiTitle">
   <div class="qi">
     <h1 id="qiTitle">לפני שמתחילים</h1>
-    <p class="qi-lead">השאלון ארוך, וזה בכוונה: ככל שתענו על יותר שאלות, ההתאמה תהיה מדויקת יותר. מילוי מלא יכול לקחת רבע שעה ויותר.</p>
+    <p class="qi-lead">השאלון קצר: 14 פעילויות לדירוג מהיר, כמה שאלות על מקצועות וסביבת עבודה, ואז ציונים. ההתאמה לתחום נבנית ממה שאתם נהנים לעשות בפועל, לא מסוג אישיות. מילוי מלא לוקח בערך 5–7 דקות.</p>
     <ul class="qi-list">
       <li><b>לא חובה לענות על הכול.</b> אפשר לדלג על רוב השאלות ועל חלקים שלמים. שני דברים נדרשים כדי לחשב סיכויי קבלה: ממוצע בגרות (שלב 4) וציון פסיכומטרי או סימון „עוד לא נבחנתי” (שלב 5).</li>
       <li><b>אפשר לעצור בכל שלב.</b> הכפתור "סיים והצג תוצאות עכשיו" זמין לאורך כל הדרך, וההתאמה מתעדכנת לפי מה שכבר עניתם.</li>
@@ -451,28 +440,26 @@ body.cmp-on{padding-bottom:120px}
 
   <!-- שלב 0: מי אני -->
   <div class="step" data-step="0">
-    <h2>1. מי אני</h2>
-    <p class="hint">אפשר לדלג על שאלות (חוץ מממוצע הבגרות והפסיכומטרי), אך ככל שתענו על יותר שאלות – ההמלצה תדייק יותר.</p>
+    <h2>1. מה הייתם נהנים לעשות?</h2>
+    <p class="hint">דרגו כל פעילות לפי התחושה הראשונה. לא צריך ניסיון – רק לדמיין. לחיצה נוספת מבטלת.</p>
     <div id="quizA"></div>
-    <div class="summary" id="quizCount0">ענית על 0 מתוך 5 שאלות בשלב זה (אפשר להמשיך בחופשיות).</div>
+    <div class="summary" id="quizCount0">דירגת 0 מתוך 14 פעילויות.</div>
   </div>
 
   <!-- שלב 1: אני בעבודה -->
   <div class="step" data-step="1">
-    <h2>2. אני בעבודה</h2>
-    <p class="hint">דמיינו את עצמכם בעוד כמה שנים, בעבודה שמתאימה לכם.</p>
+    <h2>2. מקצועות ועבודה</h2>
+    <p class="hint">מה הלך לכם טוב בתיכון, ואיך אתם רואים את העבודה שלכם בעתיד.</p>
     <div id="quizB"></div>
-    <div class="summary" id="quizCount1">ענית על 0 מתוך 3 שאלות בשלב זה (אפשר להמשיך בחופשיות).</div>
-    <h3 style="margin-top:28px">איך אני עובד/ת ומה מניע אותי</h3>
-    <p class="hint">12 שאלות קצרות על סגנון עבודה, חוזקות, מוטיבציה ודרך פתרון בעיות. אין תשובה נכונה – בחרו מה שהכי קרוב אליכם.</p>
-    <div id="quizD"></div>
-    <div class="summary" id="quizCountD">ענית על 0 מתוך 12 שאלות בחלק זה.</div>
+    <div class="summary" id="quizCount1">עוד לא סימנת מקצועות.</div>
+    <div id="quizD" style="margin-top:22px"></div>
+    <div class="summary" id="quizCountD">ענית על 0 מתוך 3 שאלות.</div>
   </div>
 
   <!-- שלב 2: העדפות וסינונים -->
   <div class="step" data-step="2">
-    <h2>3. עוד קצת עליי</h2>
-    <p class="hint">שאלות קצרות שעוזרות לדייק תחומים שפחות או יותר מתאימים לכם.</p>
+    <h2>3. מה לא מתאים לי</h2>
+    <p class="hint">חמש שאלות שמסננות תחומים שלא יתאימו לכם, גם אם הם נשמעים מעניינים.</p>
     <div id="quizC"></div>
     <details class="more" open><summary>כבר יודעים איזה תחום או מקצוע מעניין אתכם? (לא חובה)</summary>
       <div class="field" style="margin-top:12px"><span class="lbl">תחומים</span><div class="chips" id="interests"></div></div>
@@ -1034,141 +1021,140 @@ body.cmp-on{padding-bottom:120px}
     os: 'any'
   };
 
-  // --- שאלון הולנד ---
-  const QUIZ_A = [
-    { id: 'a1', q: 'כשמתקלקל משהו בבית או במחשב, מה התגובה הראשונה שלך?', opts: [
-      ['לפתוח, לבדוק איך זה עובד ולתקן בעצמי', 'R'],
-      ['לחפש בגוגל מה גורם לתקלה ולהבין את ההיגיון מאחוריה', 'I'],
-      ['לאלתר פתרון יצירתי או עיצובי אחר', 'A'],
-      ['להתקשר למישהו שמבין או לעזור לאחרים להסתדר בינתיים', 'S']
-    ]},
-    { id: 'a2', q: 'איזה פרויקט יגרום לך להרגיש סיפוק אמיתי בסוף היום?', opts: [
-      ['בניית מוצר פיזי, מערכת או תוכנה שעובדת בשטח', 'R'],
-      ['פיצוח בעיה מורכבת, מחקר או ניתוח נתונים מעמיק', 'I'],
-      ['יצירת קמפיין, עיצוב, כתיבה או הפקה מקורית', 'A'],
-      ['ליווי של אדם, הדרכה או השפעה חיובית על קהילה', 'S']
-    ]},
-    { id: 'a3', q: 'בצוות שעובד על משימה משותפת, איזה תפקיד טבעי לך לקחת?', opts: [
-      ['להוביל, לקבל החלטות ולדחוף קדימה לביצוע', 'E'],
-      ['לארגן את הלו״ז, התקציב והפרטים הקטנים ששום דבר לא ייפול', 'C'],
-      ['להביא רעיונות חדשים מחוץ לקופסה', 'A'],
-      ['לוודא שכולם מרגישים בנוח ומקשיבים זה לזה', 'S']
-    ]},
-    { id: 'a4', q: 'איזה סוג כתבה או סרטון יגרום לך לעצור ולצפות עד הסוף?', opts: [
-      ['איך בונים גורדי שחקים, רכבים או טכנולוגיה מתקדמת', 'R'],
-      ['תגלית מדעית, פסיכולוגיה של המוח או חקירה מעמיקה', 'I'],
-      ['מאחורי הקלעים של קולנוע, מוזיקה, אדריכלות או עיצוב', 'A'],
-      ['יזמות עסקית, כלכלה, משפטים או ניהול משא ומתן', 'E']
-    ]},
-    { id: 'a5', q: 'מה הכי חשוב לך שיהיה בסדר היום שלך?', opts: [
-      ['סדר, כללים ברורים, ודאות ודיוק', 'C'],
-      ['חופש יצירתי, גמישות וביטוי אישי', 'A'],
-      ['עבודה מעשית בתנועה ולא רק מול מסך', 'R'],
-      ['אתגר אינטלקטואלי ולמידה מתמדת', 'I']
-    ]}
-  ];
-
-  const QUIZ_B = [
-    { id: 'b1', q: 'באיזו סביבת עבודה את/ה רואה את עצמך בעוד 5 שנים?', opts: [
-      ['מעבדה, חברת הייטק, מחקר או פיתוח אלגוריתמים', 'I'],
-      ['בית חולים, קליניקה, בית ספר או מרכז טיפולי/חברתי', 'S'],
-      ['משרד עורכי דין, חברה עסקית, פיננסים או סטארט-אפ', 'E'],
-      ['סטודיו, משרד אדריכלים, תקשורת או במה', 'A']
-    ]},
-    { id: 'b2', q: 'מה מושך אותך יותר בפתרון בעיות?', opts: [
-      ['נוסחאות, נתונים, קוד ומדעים מדויקים', 'I'],
-      ['הבנת אנשים, רגשות והתנהגות אנושית', 'S'],
-      ['אסטרטגיה, שכנוע, חוקים ועסקאות', 'E'],
-      ['סדר, בקרה, כספים וניהול תהליכים מדויקים', 'C']
-    ]},
-    { id: 'b3', q: 'איך את/ה מעדיפ/ה לעבוד מול קהל או לקוחות?', opts: [
-      ['לייעץ, לטפל, ללמד או ללוות באופן אישי', 'S'],
-      ['לנהל משא ומתן, לשווק, לייצג או להוביל מהלכים', 'E'],
-      ['להציג תוצרים ויזואליים, תוכן או יצירה', 'A'],
-      ['מעדיפ/ה להתמקד בעבודה מקצועית/טכנית ופחות בשיווק', 'R']
-    ]}
-  ];
-
-  const QUIZ_C = [
-    { id: 'c1', q: 'עבודה יומיומית עם ילדים או בני נוער (הוראה, חינוך, טיפול):', opts: [
-      ['מאוד מדבר אליי', 'yes'], ['אפשרי, לא העדיפות הראשונה', 'mid'], ['פחות מתאים לי', 'no']
-    ]},
-    { id: 'c2', q: 'מקצועות רפואיים וטיפוליים הכוללים מגע פיזי או חשיפה למצבים רפואיים (רפואה, סיעוד, פיזיותרפיה):', opts: [
-      ['מעניין אותי ומרגיש לי טבעי', 'yes'], ['תלוי בתחום (למשל ריפוי בעיסוק / קלינאות תקשורת)', 'mid'], ['לא בשבילי', 'no']
-    ]},
-    { id: 'c3', q: 'מתמטיקה ברמה גבוהה ותכנות כחלק מרכזי מהתואר:', opts: [
-      ['אוהב/ת ומתחבר/ת לזה', 'yes'], ['ברמה בסיסית/יישומית (כמו כלכלה או מנהל עסקים)', 'mid'], ['מעדיפ/ה להתרחק ממתמטיקה כבדה', 'no']
-    ]},
-    { id: 'c4', q: 'קריאת טקסטים ארוכים, כתיבה אקדמית וניתוח משפטי או חברתי:', opts: [
-      ['חזק/ה בזה ואוהב/ת לקרוא ולכתוב', 'yes'], ['במידה סבירה', 'mid'], ['פחות מתחבר/ת', 'no']
-    ]}
-  ];
-
-  // ===== צירי סגנון עבודה, חוזקות, מוטיבציה ופתרון בעיות (שאלות עקיפות) =====
-  const AXES = {
-    work: { n: 'סגנון עבודה', poles: { solo: 'עבודה עצמאית וממוקדת', team: 'עבודה בצוות ושיתוף פעולה', field: 'עבודה בשטח, בתנועה ומול אנשים', desk: 'עבודה מול מסך או במשרד' } },
-    str: { n: 'חוזקות', poles: { analytic: 'חשיבה כמותית ואנליטית', verbal: 'קריאה, כתיבה וניסוח', people: 'הבנת אנשים והקשבה', creative: 'יצירתיות ודמיון', practical: 'ביצוע מעשי וידיים טובות' } },
-    mot: { n: 'מה מניע אותי', poles: { impact: 'לעזור ולהשפיע על אנשים', money: 'ביטחון כלכלי ויציבות', curiosity: 'סקרנות ולמידה', status: 'הובלה, השפעה והכרה', creation: 'ביטוי אישי ויצירה' } },
-    prob: { n: 'גישה לפתרון בעיות', poles: { systematic: 'שיטתית – שלב אחר שלב', intuitive: 'אינטואיטיבית ויצירתית', collaborative: 'בהתייעצות ובשיח', handson: 'ניסוי וטעייה בידיים' } }
+  // --- שאלון ההתאמה ---
+  // ===== שאלון התאמה (גרסה 3): שאלות ישירות שמצביעות על משפחות תחומים – בלי טיפוסי אישיות =====
+  // כל תשובה מוסיפה נקודות למשפחות תחומים לפי משקל. התחום מקבל ציון לפי המשפחות שהוא שייך אליהן.
+  const FAM = {
+    cs: { n: 'מחשבים ונתונים', c: '#4B3FE0' }, eng: { n: 'הנדסה וטכנולוגיה', c: '#0E7C86' }, med: { n: 'רפואה ומדעי הבריאות', c: '#E5484D' },
+    care: { n: 'טיפול ושיקום', c: '#F76B15' }, mind: { n: 'פסיכולוגיה והתנהגות', c: '#8E4EC6' }, edu: { n: 'חינוך והוראה', c: '#F5A524' },
+    law: { n: 'משפט וממשל', c: '#1B4FB8' }, biz: { n: 'כלכלה ועסקים', c: '#2F9E44' }, sci: { n: 'מדעי הטבע ומתמטיקה', c: '#0091FF' },
+    hum: { n: 'רוח, שפה ותרבות', c: '#A1523A' }, art: { n: 'אמנות, עיצוב ואדריכלות', c: '#E93D82' }, media: { n: 'תקשורת ומדיה', c: '#D6409F' },
+    soc: { n: 'חברה וקהילה', c: '#12A594' }
   };
+  // [שם התשובה להסבר, {משפחה: משקל}]
+  const QUIZ_A = [ // פעילויות: אוהב/ת (2) · אולי (1) · לא בשבילי (0)
+    { id: 't1', q: 'לכתוב קוד ולבנות אפליקציה, משחק או אתר', w: { cs: 1 } },
+    { id: 't2', q: 'לתכנן ולבנות מכונה, מבנה, רובוט או מערכת חשמלית', w: { eng: 1, sci: .2 } },
+    { id: 't3', q: 'להבין איך גוף האדם עובד, לאבחן ולטפל במחלות', w: { med: 1, sci: .3 } },
+    { id: 't4', q: 'ללוות אדם בשיקום, בטיפול או בחזרה לתפקוד אחרי פציעה', w: { care: 1, med: .4 } },
+    { id: 't5', q: 'להבין למה אנשים חושבים ומתנהגים כמו שהם מתנהגים', w: { mind: 1, soc: .4 } },
+    { id: 't6', q: 'ללמד, להדריך ולראות מישהו מתקדם בזכותך', w: { edu: 1, care: .2 } },
+    { id: 't7', q: 'לבנות טיעון, להתווכח ולשכנע מול אחרים', w: { law: 1, media: .3 } },
+    { id: 't8', q: 'לנתח שוק, להשקיע כסף או לנהל עסק', w: { biz: 1 } },
+    { id: 't9', q: 'לעשות ניסויים במעבדה או לפתור בעיות במתמטיקה ובפיזיקה', w: { sci: 1, eng: .3, cs: .2 } },
+    { id: 't10', q: 'לקרוא, לכתוב ולחקור היסטוריה, שפות, יהדות או רעיונות', w: { hum: 1 } },
+    { id: 't11', q: 'לעצב, לצייר, לבנות מודל או ליצור משהו יפה ומוחשי', w: { art: 1 } },
+    { id: 't12', q: 'לכתוב תוכן, לצלם, להפיק סרטון או פודקאסט', w: { media: 1, art: .3 } },
+    { id: 't13', q: 'לעזור לקהילה ולאנשים במצוקה, או לשנות מדיניות', w: { soc: 1, law: .3, care: .2 } },
+    { id: 't14', q: 'לעבוד עם נתונים: גרפים, סטטיסטיקה וחיפוש דפוסים', w: { cs: .6, sci: .5, biz: .5 } }
+  ].map(x => ({ ...x, opts: [['אוהב/ת', '2'], ['אולי', '1'], ['לא בשבילי', '0']] }));
+  const SUBJECTS = [ // מקצועות שנהנית בהם והצלחת (בחירה מרובה)
+    ['math', 'מתמטיקה', { cs: .6, eng: .6, sci: .6, biz: .4 }], ['phys', 'פיזיקה', { eng: 1, sci: .6 }], ['bio', 'ביולוגיה', { med: .8, sci: .6, care: .3 }],
+    ['chem', 'כימיה', { sci: .8, med: .6 }], ['cs', 'מדעי המחשב', { cs: 1 }], ['lit', 'ספרות', { hum: .8, media: .4 }], ['hist', 'היסטוריה', { hum: .8, law: .4 }],
+    ['civ', 'אזרחות', { law: .7, soc: .5 }], ['eng', 'אנגלית', { hum: .4, media: .3, biz: .2 }], ['jew', 'תנ״ך, תושב״ע ומחשבת ישראל', { hum: .8 }],
+    ['socsci', 'מדעי החברה / פסיכולוגיה / סוציולוגיה', { mind: .7, soc: .6 }], ['econ', 'כלכלה וניהול', { biz: 1 }],
+    ['art', 'אמנות, מוזיקה, תיאטרון או קולנוע', { art: 1, media: .4 }], ['comm', 'תקשורת', { media: 1 }], ['sport', 'חינוך גופני', { edu: .5, care: .5 }]
+  ];
+  const QUIZ_B = [ // שאלה אחת: מקצועות (בחירה מרובה)
+    { id: 'subj', multi: true, q: 'באילו מקצועות בתיכון נהניתם וגם הצלחתם? (אפשר כמה)', opts: SUBJECTS.map(x => [x[1], x[0]]) }
+  ];
   const QUIZ_D = [
-    { id: 'd1', ax: 'work', q: 'יש לכם פרויקט גדול להגשה בעוד שבוע. איך תעדיפו לעבוד עליו?', opts: [['לבד, בשקט, עם אוזניות', 'solo'], ['בקבוצה, לחלק משימות ולהיפגש', 'team'], ['לצאת לשטח, לראיין ולאסוף חומר', 'field'], ['מול המחשב, עם קבצים וטבלאות מסודרים', 'desk']] },
-    { id: 'd2', ax: 'work', q: 'איזה יום עבודה ישאיר אתכם עם הכי הרבה אנרגיה?', opts: [['יום שבו התרכזתי בדבר אחד עד הסוף', 'solo'], ['יום עם הרבה שיחות וישיבות טובות', 'team'], ['יום שבו לא ישבתי רגע', 'field'], ['יום שבו סגרתי הרבה משימות מהמחשב', 'desk']] },
-    { id: 'd3', ax: 'work', q: 'במשמרת או בתורנות, מה הכי התאים לכם?', opts: [['משימה שקיבלתי אחריות עליה לבד', 'solo'], ['להיות חלק מצוות מגובש', 'team'], ['תנועה, סיורים ופעילות בחוץ', 'field'], ['עבודה מבצעית מול מסכים ומערכות', 'desk']] },
-    { id: 'd4', ax: 'str', q: 'על מה הכי הרבה מחמיאים לכם?', opts: [['"איך הבנת את זה כל כך מהר?"', 'analytic'], ['"כתבת את זה מעולה"', 'verbal'], ['"רק איתך אפשר לדבר ככה"', 'people'], ['"מאיפה הרעיון הזה?"', 'creative'], ['"יש לך ידיים טובות"', 'practical']] },
-    { id: 'd5', ax: 'str', q: 'בעבודה בקבוצה בתיכון, איזה חלק תמיד נפל עליכם?', opts: [['החישובים, הגרפים והנתונים', 'analytic'], ['הכתיבה והעריכה', 'verbal'], ['לגשר בין כולם ולוודא שכולם בעניין', 'people'], ['העיצוב והמצגת', 'creative'], ['הבנייה, הדגם או ההפקה בפועל', 'practical']] },
-    { id: 'd6', ax: 'str', q: 'איזה מבחן הייתם הכי שמחים לקבל?', opts: [['שאלות חשיבה ובעיות לוגיות', 'analytic'], ['חיבור או ניתוח טקסט', 'verbal'], ['ראיון אישי או סימולציה מול אנשים', 'people'], ['פרויקט יצירה חופשי', 'creative'], ['מבחן מעשי – לעשות משהו בפועל', 'practical']] },
-    { id: 'd7', ax: 'mot', q: 'הציעו לכם שתי משרות. מה יכריע?', opts: [['איפה אני באמת עוזר לאנשים', 'impact'], ['איפה השכר והביטחון גבוהים יותר', 'money'], ['איפה אלמד הכי הרבה', 'curiosity'], ['איפה אוכל להתקדם ולהוביל', 'status'], ['איפה יהיה לי חופש ליצור', 'creation']] },
-    { id: 'd8', ax: 'mot', q: 'מה הכי יבאס אתכם בעבודה?', opts: [['להרגיש שמה שאני עושה לא משנה לאף אחד', 'impact'], ['חוסר ודאות לגבי המשכורת', 'money'], ['שגרה בלי שום דבר חדש', 'curiosity'], ['שאין לי השפעה על החלטות', 'status'], ['שאין מקום לרעיונות שלי', 'creation']] },
-    { id: 'd9', ax: 'mot', q: 'בעוד 15 שנה, מה תרצו שיגידו עליכם?', opts: [['"שינית לי את החיים"', 'impact'], ['"בנית לעצמך ביטחון ובית יציב"', 'money'], ['"את/ה מומחה/ית אמיתי/ת בתחום"', 'curiosity'], ['"את/ה מוביל/ה בתחום"', 'status'], ['"יצרת משהו שנשאר"', 'creation']] },
-    { id: 'd10', ax: 'prob', q: 'המחשב או האפליקציה קורסים לפני הגשה. מה אתם עושים?', opts: [['בודק/ת אפשרויות אחת אחרי השנייה', 'systematic'], ['מנסה פתרון עוקף יצירתי', 'intuitive'], ['שואל/ת מישהו שמבין', 'collaborative'], ['לוחץ/ת על כל כפתור עד שזה עובד', 'handson']] },
-    { id: 'd11', ax: 'prob', q: 'קיבלתם ריהוט להרכבה. מה הצעד הראשון?', opts: [['קורא/ת את כל ההוראות קודם', 'systematic'], ['מסתכל/ת על התמונה ומתחיל/ה', 'intuitive'], ['קורא/ת למישהו להרכיב איתי', 'collaborative'], ['פותח/ת את הקופסה ומתחיל/ה להבריג', 'handson']] },
-    { id: 'd12', ax: 'prob', q: 'צריך להחליט על משהו גדול (דירה, טיול, רכב). איך?', opts: [['טבלת השוואה עם יתרונות וחסרונות', 'systematic'], ['הולך/ת עם התחושה', 'intuitive'], ['מתייעץ/ת עם כמה אנשים', 'collaborative'], ['הולך/ת לראות ולנסות בעצמי', 'handson']] }
+    { id: 'd1', q: 'עם מה הכי כיף לכם לעבוד?', opts: [
+      ['עם אנשים – לדבר, להקשיב, לעזור', 'people', { care: .5, edu: .5, mind: .5, soc: .5, med: .3 }],
+      ['עם נתונים ומספרים', 'data', { cs: .6, biz: .6, sci: .4 }],
+      ['עם דברים מוחשיים – כלים, מכשירים, חומרים', 'things', { eng: .8, art: .3, med: .2 }],
+      ['עם רעיונות ומילים', 'ideas', { hum: .6, law: .6, media: .6 }]] },
+    { id: 'd2', q: 'מה הכי חשוב לכם בעבודה העתידית?', opts: [
+      ['לעזור לאנשים ולהרגיש שזה משנה', 'impact', { med: .5, care: .6, edu: .5, soc: .6, mind: .4 }],
+      ['שכר גבוה ויציבות', 'money', { cs: .6, eng: .5, biz: .6, med: .4, law: .4 }],
+      ['ליצור ולבטא את עצמי', 'create', { art: 1, media: .6 }],
+      ['להבין לעומק ולחקור', 'deep', { sci: .7, hum: .5, mind: .4 }],
+      ['להוביל ולהשפיע', 'lead', { law: .6, biz: .6, soc: .3 }]] },
+    { id: 'd3', q: 'איפה הייתם רוצים לעבוד בעוד כמה שנים?', opts: [
+      ['חברת הייטק', 'tech', { cs: 1, eng: .4 }],
+      ['בית חולים, קופת חולים או קליניקה', 'clinic', { med: .8, care: .8 }],
+      ['בית ספר, גן או מרכז קהילתי', 'school', { edu: 1, soc: .6 }],
+      ['משרד עורכי דין, בנק או חברה עסקית', 'office', { law: .8, biz: .8 }],
+      ['מעבדה או מכון מחקר', 'lab', { sci: 1, med: .3 }],
+      ['סטודיו, במה, מערכת חדשות או משרד פרסום', 'studio', { art: .8, media: .8 }],
+      ['שטח, אתר בנייה או מפעל', 'field', { eng: 1 }],
+      ['ארגון חברתי, עמותה או משרד ממשלתי', 'ngo', { soc: 1, law: .4 }]] }
   ];
-  // מיפוי תחומי לימוד לצירים (לפי אופי הלימודים והעבודה הנפוצה בתחום)
-  const FIELD_TRAITS = [
-    [/הנדס|מחשב|נתונים|מערכות מידע|בינה מלאכותית/, ['analytic', 'desk', 'systematic', 'money', 'curiosity', 'team']],
-    [/רפואת שיניים|רפואה|סיעוד|פיזיותרפיה|ריפוי בעיסוק|הפרעות בתקשורת|פרמדיק|רפואת חירום|מעבדה רפואית/, ['people', 'impact', 'field', 'handson', 'team', 'practical']],
-    [/רוקחות|תזונה/, ['analytic', 'people', 'impact', 'systematic', 'money']],
-    [/משפט/, ['verbal', 'status', 'money', 'systematic', 'solo']],
-    [/חינוך|הוראה|עבודה סוציאלית|קרימינולוג|פסיכולוג|מדעי ההתנהגות|ייעוץ|גיל הרך/, ['people', 'impact', 'verbal', 'collaborative', 'team', 'field']],
-    [/אמנות|עיצוב|מוזיק|תיאטרון|קולנוע|אדריכל|חזותית|אופנה/, ['creative', 'creation', 'intuitive', 'solo', 'handson', 'practical']],
-    [/כלכלה|מנהל עסקים|חשבונאות|ניהול/, ['analytic', 'money', 'status', 'systematic', 'desk', 'team']],
-    [/היסטוריה|פילוסופיה|ספרות|יהדות|מזרח תיכון|שפה|לשון/, ['verbal', 'curiosity', 'solo', 'systematic']],
-    [/ביולוג|כימיה|פיזיקה|מתמטיקה|מדעי המוח|סביבה|כדור הארץ|חקלאות|ביוטכנולוגיה/, ['analytic', 'curiosity', 'systematic', 'solo', 'handson']],
-    [/^תקשורת$/, ['verbal', 'creative', 'team', 'status', 'intuitive']],
-    [/מדע המדינה|סוציולוג|גאוגרפ|מדיניות/, ['verbal', 'curiosity', 'impact', 'collaborative']],
-    [/הנדסאי/, ['practical', 'handson', 'field', 'money']]
+  const QUIZ_C = [ // סינונים – מה ממש לא מתאים
+    { id: 'c1', q: 'עבודה יומיומית עם ילדים או בני נוער (הוראה, חינוך, טיפול):', opts: [['מאוד מדבר אליי', 'yes'], ['אפשרי', 'mid'], ['פחות מתאים לי', 'no']] },
+    { id: 'c2', q: 'מגע פיזי עם מטופלים או חשיפה לדם ולמצבים רפואיים:', opts: [['מרגיש לי טבעי', 'yes'], ['תלוי בתחום', 'mid'], ['לא בשבילי', 'no']] },
+    { id: 'c3', q: 'מתמטיקה ברמה גבוהה ותכנות כחלק מרכזי מהתואר:', opts: [['אוהב/ת', 'yes'], ['ברמה בסיסית', 'mid'], ['מעדיפ/ה להתרחק', 'no']] },
+    { id: 'c4', q: 'קריאת טקסטים ארוכים וכתיבת עבודות:', opts: [['אוהב/ת', 'yes'], ['במידה סבירה', 'mid'], ['פחות מתחבר/ת', 'no']] },
+    { id: 'c5', q: 'לימודים ארוכים של 5–7 שנים (כמו רפואה, וטרינריה או אדריכלות):', opts: [['אין בעיה', 'yes'], ['אם זה שווה את זה', 'mid'], ['מעדיפ/ה תואר של 3–4 שנים', 'no']] }
   ];
-  function axisProfile() {
-    const cnt = {};
-    QUIZ_D.forEach(x => { const v = STATE.answers[x.id]; if (v) cnt[v] = (cnt[v] || 0) + 1; });
-    const top = {};
-    Object.entries(AXES).forEach(([ax, def]) => {
-      const best = Object.keys(def.poles).map(p => [p, cnt[p] || 0]).sort((a, b) => b[1] - a[1])[0];
-      if (best && best[1] > 0) top[ax] = best[0];
+  // שיוך תחומים למשפחות (משפחה ראשית = 1, משנית = משקל נמוך)
+  const FIELD_FAM_RULES = [
+    [/^מדעי המחשב$|^הנדסת תוכנה$|^הנדסאי תוכנה$/, { cs: 1, eng: .3 }], [/מדעי הנתונים/, { cs: 1, sci: .4, biz: .3 }], [/מערכות מידע/, { cs: 1, biz: .5 }],
+    [/הנדסת תעשייה/, { eng: 1, biz: .6 }], [/ביו-רפואית/, { eng: 1, med: .5 }], [/הנדסאי אדריכלות|עיצוב פנים/, { art: 1, eng: .4 }], [/אדריכלות/, { art: 1, eng: .6 }],
+    [/הנדס/, { eng: 1, sci: .4 }],
+    [/^רפואה$|רפואת שיניים/, { med: 1, sci: .4 }], [/סיעוד/, { med: 1, care: .6 }], [/רפואת חירום/, { med: 1, care: .4 }], [/רוקחות|מעבדה הרפואית/, { med: 1, sci: .6 }],
+    [/אופטומטריה/, { med: 1, sci: .4 }], [/תזונה/, { med: .8, sci: .5, care: .4 }],
+    [/פיזיותרפיה/, { care: 1, med: .5 }], [/ריפוי בעיסוק/, { care: 1, mind: .4 }], [/הפרעות בתקשורת/, { care: 1, mind: .4, edu: .3 }],
+    [/פסיכולוגיה/, { mind: 1, sci: .3 }], [/מדעי ההתנהגות/, { mind: 1, soc: .5 }], [/קרימינולוגיה/, { mind: .7, law: .6, soc: .5 }], [/עבודה סוציאלית/, { soc: 1, care: .5, mind: .5 }],
+    [/חינוך מיוחד/, { edu: 1, care: .5 }], [/חינוך גופני/, { edu: .8, care: .4 }], [/חינוך|הוראה/, { edu: 1 }],
+    [/משפטים/, { law: 1, hum: .3 }], [/מדע המדינה/, { law: .7, soc: .7 }], [/מנהל ומדיניות/, { law: .6, soc: .6, biz: .4 }],
+    [/כלכלה/, { biz: 1, sci: .3 }], [/מנהל עסקים|חשבונאות/, { biz: 1 }],
+    [/מדעי המוח/, { sci: .8, mind: .6, med: .3 }], [/פיזיקה/, { sci: 1, eng: .4 }], [/מתמטיקה/, { sci: 1, cs: .4 }], [/ביוטכנולוגיה/, { sci: 1, eng: .5 }],
+    [/ביולוגיה|כימיה|סביבה|חקלאות/, { sci: 1 }],
+    [/גאוגרפיה/, { soc: .6, sci: .6 }], [/סוציולוגיה/, { soc: 1, mind: .4 }], [/מזרח תיכון/, { hum: .7, law: .5 }],
+    [/היסטוריה|פילוסופיה|ספרות|ערבית|יהדות/, { hum: 1 }],
+    [/תקשורת חזותית/, { art: 1, media: .5 }], [/קולנוע/, { media: .8, art: .8 }], [/תיאטרון/, { art: .8, media: .5 }], [/^תקשורת$/, { media: 1, soc: .3 }],
+    [/אמנות|עיצוב|מוזיקה|מחול/, { art: 1 }]
+  ];
+  const famOfField = f => { const r = FIELD_FAM_RULES.find(([re]) => re.test(f)); return r ? r[1] : {}; };
+  // תרומות התשובות למשפחות – עם רשימת הסיבות לכל משפחה
+  function famProfile() {
+    const sc = {}, why = {}, max = {};
+    Object.keys(FAM).forEach(k => { sc[k] = 0; why[k] = []; max[k] = 0; });
+    const add = (w, mult, text) => Object.entries(w).forEach(([k, v]) => { sc[k] += v * mult; if (text && mult > 0 && v >= .5) why[k].push([v * mult, text]); });
+    const addMax = (w, mult) => Object.entries(w).forEach(([k, v]) => { max[k] += v * mult; });
+    let answered = 0;
+    QUIZ_A.forEach(x => {
+      addMax(x.w, 3);
+      const a = STATE.answers[x.id]; if (a == null) return; answered++;
+      add(x.w, a === '2' ? 3 : a === '1' ? 1 : -2, a === '2' ? `אהבת את הרעיון „${x.q}”` : null);
     });
-    return { cnt, top };
+    const subj = (STATE.answers.subj || '').split(',').filter(Boolean);
+    SUBJECTS.forEach(([id, n, w]) => { addMax(w, 1.2); if (subj.includes(id)) add(w, 2, `נהנית והצלחת ב${n}`); });
+    if (subj.length) answered++;
+    QUIZ_D.forEach(x => {
+      const best = {}; x.opts.forEach(o => Object.entries(o[2]).forEach(([k, v]) => { best[k] = Math.max(best[k] || 0, v); })); addMax(best, 2.5);
+      const o = x.opts.find(o => o[1] === STATE.answers[x.id]); if (!o) return; answered++;
+      add(o[2], 2.5, `${x.q.replace(/\?$/, '')}: ${o[0]}`);
+    });
+    const pct = {}; Object.keys(FAM).forEach(k => { pct[k] = max[k] ? Math.max(0, Math.min(100, Math.round(100 * sc[k] / max[k]))) : 0; });
+    Object.keys(why).forEach(k => why[k].sort((a, b) => b[0] - a[0]));
+    const top = Object.keys(FAM).filter(k => pct[k] > 0).sort((a, b) => pct[b] - pct[a]).slice(0, 3);
+    return { pct, why, top, answered };
   }
-  function axisFieldBonus(field, prof) {
-    const rule = FIELD_TRAITS.find(([re]) => re.test(field));
-    if (!rule) return 0;
-    return rule[1].reduce((a, t) => a + (prof.cnt[t] || 0) * 2.5, 0);
+  // התאמה של תחום (0–100) לפי המשפחות שלו
+  function fieldFit(f, prof) {
+    const w = famOfField(f); const ks = Object.keys(w); if (!ks.length) return 0;
+    const tot = ks.reduce((a, k) => a + w[k], 0);
+    return Math.round(ks.reduce((a, k) => a + w[k] * prof.pct[k], 0) / tot);
   }
-
+  function fieldWhy(f, prof) {
+    const w = famOfField(f); const main = Object.keys(w).sort((a, b) => w[b] - w[a])[0];
+    return main ? prof.why[main].slice(0, 2).map(x => x[1]) : [];
+  }
   function updateQuizCounters() {
-    const dDone = QUIZ_D.filter(x => STATE.answers[x.id]).length;
-    if ($('quizCountD')) $('quizCountD').textContent = `ענית על ${dDone} מתוך ${QUIZ_D.length} שאלות בחלק זה.`;
     const aDone = QUIZ_A.filter(x => STATE.answers[x.id]).length;
-    const bDone = QUIZ_B.filter(x => STATE.answers[x.id]).length;
-    if ($('quizCount0')) $('quizCount0').textContent = `ענית על ${aDone} מתוך ${QUIZ_A.length} שאלות בשלב זה (אפשר להמשיך בחופשיות).`;
-    if ($('quizCount1')) $('quizCount1').textContent = `ענית על ${bDone} מתוך ${QUIZ_B.length} שאלות בשלב זה (אפשר להמשיך בחופשיות).`;
+    const dDone = QUIZ_D.filter(x => STATE.answers[x.id]).length;
+    const sN = (STATE.answers.subj || '').split(',').filter(Boolean).length;
+    if ($('quizCount0')) $('quizCount0').textContent = `דירגת ${aDone} מתוך ${QUIZ_A.length} פעילויות.`;
+    if ($('quizCount1')) $('quizCount1').textContent = sN ? `סימנת ${sN} מקצועות.` : 'עוד לא סימנת מקצועות.';
+    if ($('quizCountD')) $('quizCountD').textContent = `ענית על ${dDone} מתוך ${QUIZ_D.length} שאלות.`;
   }
 
-  function renderQuizBlock(containerId, items) {
+  function renderQuizBlock(containerId, items, cls) {
     const box = $(containerId);
     box.innerHTML = items.map(item => `
-      <div class="q" data-qid="${item.id}">
+      <div class="q${item.multi ? ' q-multi' : ''}${cls ? ' ' + cls : ''}" data-qid="${item.id}">
         <p>${item.q}</p>
         <div class="opts">
           ${item.opts.map(([txt, val]) => `<button type="button" class="opt" data-val="${val}" aria-pressed="false">${txt}</button>`).join('')}
@@ -1177,15 +1163,24 @@ body.cmp-on{padding-bottom:120px}
     `).join('');
     qsa('.opt', box).forEach(btn => {
       btn.addEventListener('click', () => {
-        const parent = btn.closest('.q');
-        qsa('.opt', parent).forEach(b => b.setAttribute('aria-pressed', 'false'));
-        btn.setAttribute('aria-pressed', 'true');
-        STATE.answers[parent.dataset.qid] = btn.dataset.val;
+        const parent = btn.closest('.q'); const qid = parent.dataset.qid;
+        if (parent.classList.contains('q-multi')) {
+          const on = btn.getAttribute('aria-pressed') === 'true';
+          btn.setAttribute('aria-pressed', String(!on));
+          STATE.answers[qid] = qsa('.opt[aria-pressed="true"]', parent).map(b => b.dataset.val).join(',');
+          if (!STATE.answers[qid]) delete STATE.answers[qid];
+        } else if (btn.getAttribute('aria-pressed') === 'true') { // לחיצה חוזרת מבטלת
+          btn.setAttribute('aria-pressed', 'false'); delete STATE.answers[qid];
+        } else {
+          qsa('.opt', parent).forEach(b => b.setAttribute('aria-pressed', 'false'));
+          btn.setAttribute('aria-pressed', 'true');
+          STATE.answers[qid] = btn.dataset.val;
+        }
         updateQuizCounters();
       });
     });
   }
-  renderQuizBlock('quizA', QUIZ_A);
+  renderQuizBlock('quizA', QUIZ_A, 'q-rate');
   renderQuizBlock('quizB', QUIZ_B);
   renderQuizBlock('quizC', QUIZ_C);
   renderQuizBlock('quizD', QUIZ_D);
@@ -1813,28 +1808,6 @@ body.cmp-on{padding-bottom:120px}
   $('finishNowBottom').addEventListener('click', tryFinishNow);
 
   // --- מנוע התאמה ותוצאות ---
-  const FIELD_HOLLAND = {
-    'מדעי המחשב': ['I', 'R'], 'הנדסת תוכנה': ['I', 'R'], 'מדעי הנתונים': ['I', 'C'], 'מערכות מידע': ['I', 'E', 'C'],
-    'הנדסת חשמל ואלקטרוניקה': ['R', 'I'], 'הנדסת מכונות': ['R', 'I'], 'הנדסה אזרחית': ['R', 'E'], 'הנדסה כימית': ['I', 'R'],
-    'הנדסת תעשייה וניהול': ['E', 'I', 'C'], 'הנדסה ביו-רפואית': ['I', 'R'], 'אדריכלות': ['A', 'R', 'I'],
-    'רפואה': ['I', 'S'], 'סיעוד': ['S', 'I'], 'פיזיותרפיה': ['S', 'R'], 'ריפוי בעיסוק': ['S', 'A'], 'הפרעות בתקשורת': ['S', 'I'], 'תזונה': ['I', 'S'], 'רוקחות': ['I', 'C'],
-    'פסיכולוגיה': ['S', 'I'], 'עבודה סוציאלית': ['S'], 'מדעי ההתנהגות': ['S', 'I'], 'קרימינולוגיה': ['S', 'I', 'E'],
-    'משפטים': ['E', 'I', 'C'], 'מנהל עסקים': ['E', 'C'], 'כלכלה': ['I', 'E', 'C'], 'חשבונאות': ['C', 'E'],
-    'מדע המדינה ויחסים בינלאומיים': ['E', 'I', 'S'], 'תקשורת': ['A', 'E', 'S'], 'סוציולוגיה ואנתרופולוגיה': ['I', 'S'],
-    'חינוך ולמידה': ['S', 'A'], 'חינוך מיוחד': ['S'], 'חינוך לגיל הרך': ['S', 'A'], 'הוראה בבית הספר היסודי': ['S'], 'הוראה בחטיבה ובתיכון': ['S', 'I'],
-    'ביולוגיה': ['I', 'R'], 'כימיה': ['I', 'R'], 'פיזיקה': ['I', 'R'], 'מתמטיקה': ['I', 'C'], 'מדעי המוח': ['I'],
-    'היסטוריה': ['I', 'A'], 'פילוסופיה': ['I', 'A'], 'ספרות': ['A', 'I'], 'אמנות': ['A'], 'עיצוב תעשייתי': ['A', 'R'], 'תקשורת חזותית': ['A']
-  };
-  const HOLLAND_NAMES = { R: 'ביצועי (R)', I: 'חוקר (I)', A: 'אמנותי (A)', S: 'חברתי (S)', E: 'יזמי (E)', C: 'מנהלי (C)' };
-
-  function calcHollandScores() {
-    const sc = { R: 1, I: 1, A: 1, S: 1, E: 1, C: 1 };
-    Object.entries(STATE.answers).forEach(([qid, val]) => {
-      if (sc[val] !== undefined) sc[val] += qid.startsWith('b') ? 2.5 : 1.5;
-    });
-    return sc;
-  }
-
   const CUR_AVAIL = {"haifa": ["אמנות", "ביולוגיה", "גאוגרפיה", "היסטוריה", "הפרעות בתקשורת", "חינוך ולמידה", "חינוך מיוחד", "כלכלה", "מדעי היהדות, תנ״ך ותלמוד", "מדעי המחשב", "מדעי הנתונים", "מוזיקה", "מזרח תיכון ואסלאם", "מנהל עסקים", "מערכות מידע", "מתמטיקה", "סוציולוגיה ואנתרופולוגיה", "סיעוד", "ספרות", "ספרות ושפה אנגלית", "עבודה סוציאלית", "פיזיותרפיה", "פילוסופיה", "פסיכולוגיה", "קרימינולוגיה", "ריפוי בעיסוק", "שפה וספרות ערבית", "תקשורת"], "technion": ["אדריכלות", "ביוטכנולוגיה", "ביולוגיה", "הוראה בחטיבה ובתיכון", "הנדסה אזרחית", "הנדסה ביו-רפואית", "הנדסה כימית", "הנדסת אווירונאוטיקה וחלל", "הנדסת חומרים", "הנדסת חשמל ואלקטרוניקה", "הנדסת מכונות", "הנדסת תוכנה", "הנדסת תעשייה וניהול", "כימיה", "מדעי המחשב", "מדעי הנתונים", "מערכות מידע", "מתמטיקה", "פיזיקה", "רפואה"], "bgu": ["ביוטכנולוגיה", "ביולוגיה", "גאוגרפיה", "היסטוריה", "הנדסה אזרחית", "הנדסה ביו-רפואית", "הנדסה כימית", "הנדסת חומרים", "הנדסת חשמל ואלקטרוניקה", "הנדסת מכונות", "הנדסת תוכנה", "הנדסת תעשייה וניהול", "חינוך ולמידה", "חשבונאות", "כימיה", "כלכלה", "מדע המדינה ויחסים בינלאומיים", "מדעי ההתנהגות", "מדעי היהדות, תנ״ך ותלמוד", "מדעי המחשב", "מדעי הנתונים", "מדעי הסביבה וכדור הארץ", "מזרח תיכון ואסלאם", "מנהל עסקים", "מערכות מידע", "מתמטיקה", "סוציולוגיה ואנתרופולוגיה", "ספרות", "ספרות ושפה אנגלית", "עבודה סוציאלית", "פיזיותרפיה", "פיזיקה", "פילוסופיה", "פסיכולוגיה", "רוקחות", "רפואת חירום (פרמדיק)", "תקשורת"], "tau": ["אדריכלות", "אמנות", "ביולוגיה", "היסטוריה", "הנדסה ביו-רפואית", "הנדסת חומרים", "הנדסת חשמל ואלקטרוניקה", "הנדסת מכונות", "הנדסת תעשייה וניהול", "הפרעות בתקשורת", "חינוך ולמידה", "חשבונאות", "כימיה", "כלכלה", "מדע המדינה ויחסים בינלאומיים", "מדעי היהדות, תנ״ך ותלמוד", "מדעי המוח", "מדעי המחשב", "מדעי הנתונים", "מדעי הסביבה וכדור הארץ", "מוזיקה", "מזרח תיכון ואסלאם", "מנהל עסקים", "משפטים", "מתמטיקה", "סוציולוגיה ואנתרופולוגיה", "סיעוד", "ספרות", "ספרות ושפה אנגלית", "עבודה סוציאלית", "פיזיותרפיה", "פיזיקה", "פילוסופיה", "פסיכולוגיה", "קולנוע וטלוויזיה", "ריפוי בעיסוק", "רפואה", "רפואת שיניים", "שפה וספרות ערבית", "תיאטרון"], "huji": ["ביולוגיה", "גאוגרפיה", "היסטוריה", "הנדסת חשמל ואלקטרוניקה", "חינוך ולמידה", "חקלאות ומדעי הצמח", "חשבונאות", "כימיה", "כלכלה", "מדע המדינה ויחסים בינלאומיים", "מדעי היהדות, תנ״ך ותלמוד", "מדעי המוח", "מדעי המחשב", "מדעי הנתונים", "מדעי הסביבה וכדור הארץ", "מזרח תיכון ואסלאם", "מנהל עסקים", "משפטים", "מתמטיקה", "סוציולוגיה ואנתרופולוגיה", "סיעוד", "ספרות", "ספרות ושפה אנגלית", "עבודה סוציאלית", "פיזיקה", "פילוסופיה", "פסיכולוגיה", "קרימינולוגיה", "רוקחות", "ריפוי בעיסוק", "רפואה", "רפואת שיניים", "שפה וספרות ערבית", "תזונה", "תקשורת"]};
 
 
@@ -2379,7 +2352,8 @@ body.cmp-on{padding-bottom:120px}
     });
     qsa('.q[data-qid]').forEach(q => {
       const val = STATE.answers[q.dataset.qid];
-      qsa('.opt', q).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.val === val)));
+      const list = q.classList.contains('q-multi') ? String(val || '').split(',') : null;
+      qsa('.opt', q).forEach(b => b.setAttribute('aria-pressed', String(list ? list.includes(b.dataset.val) : b.dataset.val === val)));
     });
     qsa('#interests .chip').forEach(c => c.setAttribute('aria-pressed', String(STATE.interests.has(c.dataset.cat))));
     try { renderMandatoryList(); renderMajors(); renderChosenProgs(); updateQuizCounters(); updateBagrutSummary(); } catch (e) { console.warn(e); }
@@ -2436,8 +2410,7 @@ body.cmp-on{padding-bottom:120px}
     const f = d['תחום לימוד'];
     if (ctx.chosenFields.has(f) || STATE.chosenProgs.has(f)) pos.push('בחרת בתחום הזה בעצמך בשאלון');
     else if (STATE.interests.has(item.cat)) pos.push(`התחום שייך לתחום העניין „${item.cat}” שסימנת`);
-    const codes = (FIELD_HOLLAND[f] || []).filter(c => ctx.topCodes.includes(c));
-    if (codes.length) pos.push(`התחום מתאים לפרופיל שלך בשאלון האישיות (${codes.map(c => HOLLAND_NAMES[c].replace(/\s*\(.\)/, '')).join(', ')})`);
+    if (ctx.prof && ctx.prof.answered) fieldWhy(f, ctx.prof).forEach(t => pos.push(t));
     // קבלה
     const m = (adm.label || '').match(/סכם (\d+(?:\.\d+)?) מול (?:סף )?(\d+(?:\.\d+)?)/);
     if (m) { const diff = Math.round((+m[1] - +m[2]) * 10) / 10; if (diff >= 0 && adm.status === 'good') pos.push(`הציון המשוקלל שלך (${m[1]}) גבוה ב-${diff} נקודות מהסף של השנה שעברה (${m[2]}). הסף משתנה משנה לשנה`); else if (diff >= 0) neg.push(`הציון המשוקלל שלך (${m[1]}) גבוה רק ב-${diff} נקודות מהסף של השנה שעברה (${m[2]}) – גבולי, הסף משתנה משנה לשנה`); else neg.push(`הציון המשוקלל שלך (${m[1]}) נמוך מהסף (${m[2]}) ב-${Math.abs(diff)} נקודות`); }
@@ -2483,43 +2456,35 @@ body.cmp-on{padding-bottom:120px}
   }
 
   const COMBO_INST = ['huji', 'biu', 'tau', 'haifa', 'bgu', 'open', 'reichman', 'ariel']; // מוסדות שיש להם מיפוי שילובים בעמוד שילובי התארים
-  // ===== סיכום עליון בתוצאות (עיצוב v2): פרופיל הולנד וטבעות התאמה =====
-  const HOLLAND_SHORT = { R: 'ביצועי', I: 'חוקרני', A: 'אמנותי', S: 'חברתי', E: 'יזמי', C: 'מנהלי' };
-  const HOLLAND_TRAIT = { R: 'עבודה מעשית', I: 'סקרנות', A: 'חשיבה יצירתית', S: 'חיבור לאנשים', E: 'יוזמה והובלה', C: 'סדר ודיוק' };
-  function resultsSummaryHtml(sc, noProfile, topCodes, recTop, reg) {
-    const ent = Object.entries(sc).sort((a, b) => b[1] - a[1]);
-    const mx = Math.max(1, ...ent.map(x => x[1] - 1));
-    const pctOf = c => Math.round(100 * Math.max(0, (sc[c] || 1) - 1) / mx);
-    const lastTop = topCodes.length ? sc[topCodes[topCodes.length - 1]] : null;
-    const tied = lastTop == null ? [] : ent.filter(([c, v]) => v === lastTop).map(([c]) => c);
-    const tieNote = tied.length > 1 && ent.filter(([c, v]) => v === lastTop && !topCodes.includes(c)).length ? `<p class="v2-note">יש תיקו בין ${tied.map(c => HOLLAND_SHORT[c]).join(', ')}, ולכן הסדר ביניהן לא מכריע. תשובות נוספות בשלבים 1–3 ידייקו את הפרופיל.</p>` : '';
-    const prof = noProfile ? '' : `<aside class="v2-prof" aria-label="פרופיל תחומי העניין שלך">
-      <h2>פרופיל תחומי עניין · הולנד</h2><p class="sub">ביחס לאות המובילה שלך</p>
-      <ul class="v2-bars">${ent.map(([c]) => `<li><span>${HOLLAND_SHORT[c]}</span><span class="kv-track"><i style="width:${pctOf(c)}%"></i></span><em>${pctOf(c)}%</em></li>`).join('')}</ul>
-      <p class="you">הפרופיל שלך: ${topCodes.join(' · ')}</p><p>${topCodes.map(c => HOLLAND_TRAIT[c]).join(', ').replace(/, ([^,]*)$/, ' ו$1')}</p>${tieNote}</aside>`;
+  // ===== סיכום עליון בתוצאות: התחומים הבולטים וטבעות התאמה =====
+  function resultsSummaryHtml(prof, noProfile, topCodes, recTop, reg) {
+    const fams = Object.keys(FAM).sort((a, b) => prof.pct[b] - prof.pct[a]).filter(k => prof.pct[k] > 0).slice(0, 6);
+    const side = noProfile || !fams.length ? '' : `<aside class="v2-prof" aria-label="התחומים שבולטים אצלך">
+      <h2>מה בולט אצלך</h2><p class="sub">לפי הפעילויות, המקצועות והעבודה שבחרת</p>
+      <ul class="v2-bars v3-fams">${fams.map(k => `<li style="--fc:${FAM[k].c}"><span>${FAM[k].n}</span><span class="kv-track"><i style="width:${prof.pct[k]}%;background:${FAM[k].c}"></i></span><em style="color:${FAM[k].c}">${prof.pct[k]}%</em></li>`).join('')}</ul>
+      <p class="v2-note">האחוז מראה כמה מהתשובות שלך מצביעות על התחום, מתוך המקסימום האפשרי.</p></aside>`;
     const COL = { good: 'var(--green)', mid: 'var(--orange)', none: 'var(--mustard)', hard: 'var(--hard)' };
     const PILL = { good: ['g', 'סיכוי קבלה גבוה'], mid: ['o', 'גבולי'], none: ['y', 'יש לבדוק תנאים'], hard: ['', 'מתחת לסף'] };
     const cards = recTop.map(r => {
-      const codes = FIELD_HOLLAND[r.field] || ['I', 'S'];
-      const top = Math.max(1, ...recTop.map(x => x.score || 0)), rel = Math.max(0, (r.score || 0) / top);
-      const fit = noProfile ? null : Math.round(codes.reduce((a, c, i) => a + pctOf(c) * (i === 0 ? 2 : 1), 0) / (codes.length + 1) * (0.7 + 0.3 * rel));
+      const fit = noProfile ? null : r.fit;
       const st = r.best.adm.status, col = COL[st] || 'var(--navy)', pl = PILL[st] || ['', ''];
       const ci = reg.indexOf(r.best);
+      const why = noProfile ? [] : fieldWhy(r.field, prof);
       return `<article class="v2-rec">
-        <span class="kv-pill ${pl[0]}">${pl[1]}</span><div class="v2-rec-body"><div><h3>${esc(r.field)}</h3><p class="v2-inst">${esc(r.best.d['מוסד'])}</p><p class="lbl">${fit == null ? 'התאמה לתחומי עניין: אין פרופיל' : 'התאמה לתחומי עניין'}</p></div>${fit == null ? '' : `<div class="v2-ring" style="--p:${fit};--c:${col}"><b>${fit}%</b></div>`}</div>
+        <span class="kv-pill ${pl[0]}">${pl[1]}</span><div class="v2-rec-body"><div><h3>${esc(r.field)}</h3><p class="v2-inst">${esc(r.best.d['מוסד'])}</p><p class="lbl">${fit == null ? 'התאמה: ענו על השאלון' : 'התאמה לתשובות שלך'}</p></div>${fit == null ? '' : `<div class="v2-ring" style="--p:${fit};--c:${col}"><b>${fit}%</b></div>`}</div>
         ${fit == null ? '' : `<div class="kv-track"><i style="width:${fit}%;background:${col}"></i></div>`}
+        ${why.length ? `<ul class="v3-why">${why.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
         <div class="v2-rec-foot"><button type="button" class="plan-housing-btn" data-cidx="${ci}">תנאים, תוכנית לימודים ופרטים</button></div></article>`;
     }).join('');
-    if (!cards && !prof) return '';
-    return `<div class="v2-match" style="margin:18px 0 8px${prof ? '' : ';grid-template-columns:1fr'}"><div><div class="v2-sec-h"><div><h2>מומלצים עבורך</h2><p>לפי תחומי עניין ונתוני קבלה</p></div></div><div class="v2-recs">${cards}</div>
-      <p class="v2-note">אחוז ההתאמה מראה עד כמה התחום מתאים לאותיות המובילות שלך בשאלון. סיכויי הקבלה לפי הספים של השנה שעברה במוסד המוביל לכל תחום.</p></div>${prof}</div>`;
+    if (!cards && !side) return '';
+    return `<div class="v2-match" style="margin:18px 0 8px${side ? '' : ';grid-template-columns:1fr'}"><div><div class="v2-sec-h"><div><h2>מומלצים עבורך</h2><p>לפי התשובות שלך ונתוני הקבלה</p></div></div><div class="v2-recs">${cards}</div>
+      <p class="v2-note">אחוז ההתאמה מחושב ישירות מהתשובות: אילו פעילויות אהבת, באילו מקצועות הצלחת ואיפה תרצו לעבוד. סיכויי הקבלה לפי הספים של השנה שעברה במוסד המוביל לכל תחום.</p></div>${side}</div>`;
   }
   function buildResults() {
     ensureTransit();
-    const sc = calcHollandScores();
-    const noProfile = !Object.values(sc).some(v => v > 1); // לא נענתה אף שאלת התאמה
-    const topCodes = noProfile ? [] : Object.entries(sc).filter(x => x[1] > 1).sort((a, b) => b[1] - a[1]).slice(0, 3).map(x => x[0]);
-    const axProf = axisProfile();
+    const prof = famProfile();
+    const noProfile = prof.answered === 0; // לא נענתה אף שאלת התאמה
+    const topCodes = noProfile ? [] : prof.top;
     const bag = getComputedBagrut();
     const psy = $('noPsy').checked ? 0 : (Number($('psyG').value) || Number($('psyQ').value) || Number($('psyV').value) || 0);
     const eng = getEnglishPlacement();
@@ -2533,17 +2498,20 @@ body.cmp-on{padding-bottom:120px}
       Object.entries(PROG_SYN).forEach(([k, arr]) => { if (q.includes(k.trim())) allFields.forEach(f => { if (arr.some(a => f.includes(a))) chosenFields.add(f); }); });
     });
     const scoredFields = allFields.map(f => {
-      let score = 0;
-      const codes = FIELD_HOLLAND[f] || ['I', 'S'];
-      codes.forEach((c, idx) => { score += (sc[c] || 1) * (idx === 0 ? 3 : 1.5); });
+      const fit = noProfile ? 0 : fieldFit(f, prof);
+      let score = fit;
       const sample = DB.degrees.find(d => d['תחום לימוד'] === f);
       if (sample && STATE.interests.has(sample['קטגוריה'])) score += 20;
       if (STATE.chosenProgs.has(f) || chosenFields.has(f)) score += 35;
-      score += axisFieldBonus(f, axProf);
-      if (STATE.answers.c1 === 'no' && /חינוך|הוראה/.test(f)) score -= 15;
-      if (STATE.answers.c2 === 'no' && /רפואה|סיעוד|פיזיותרפיה/.test(f)) score -= 15;
-      if (STATE.answers.c3 === 'no' && /מתמטיקה|פיזיקה|הנדס|מחשב/.test(f)) score -= 12;
-      return { field: f, score, cat: sample ? sample['קטגוריה'] : '' };
+      // סינונים: מה שסימנתם שלא מתאים מוריד את התחום משמעותית
+      if (STATE.answers.c1 === 'no' && /חינוך|הוראה/.test(f)) score -= 30;
+      if (STATE.answers.c2 === 'no' && /^רפואה$|רפואת|סיעוד|פיזיותרפיה|ריפוי בעיסוק|אופטומטריה/.test(f)) score -= 30;
+      if (STATE.answers.c2 === 'mid' && /^רפואה$|רפואת|סיעוד/.test(f)) score -= 8;
+      if (STATE.answers.c3 === 'no' && /מתמטיקה|פיזיקה|הנדס|מדעי המחשב|מדעי הנתונים|הנדסאי/.test(f)) score -= 30;
+      if (STATE.answers.c3 === 'mid' && /מתמטיקה|פיזיקה|הנדס(?!אי)|מדעי המחשב/.test(f)) score -= 8;
+      if (STATE.answers.c4 === 'no' && /משפטים|היסטוריה|פילוסופיה|ספרות|יהדות|מדע המדינה|סוציולוגיה/.test(f)) score -= 20;
+      if (STATE.answers.c5 === 'no' && /^רפואה$|רפואת שיניים|אדריכלות/.test(f)) score -= 25;
+      return { field: f, score, fit, cat: sample ? sample['קטגוריה'] : '' };
     }).sort((a, b) => b.score - a.score);
     // מה שבחרתם במפורש תמיד יופיע: תחומים שהקלדתם, והתחום המוביל בכל תחום עניין שסימנתם
     const must = [];
@@ -2572,8 +2540,7 @@ body.cmp-on{padding-bottom:120px}
         </div>
       </div>
       <p class="share-msg hidden" id="shareMsg" role="status"></p>
-      ${noProfile ? `<div class="summary warn" role="status"><strong>עוד לא ענית על שאלות ההתאמה (שלבים 1–3).</strong> לכן התחומים כאן לא מדורגים לפי מה שמתאים לך, ואין פרופיל אישי. כדי לקבל המלצה אמיתית ענו לפחות על כמה שאלות: <button type="button" class="link" id="noProfileEdit">חזרה לשאלון</button></div>` : `<p class="traits">פרופיל הולנד הבולט שלך: <strong>${topCodes.map(c => HOLLAND_NAMES[c]).join(' • ')}</strong></p>`}
-      ${Object.keys(axProf.top).length ? `<p class="traits">${Object.entries(axProf.top).map(([ax, p]) => `${AXES[ax].n}: <strong>${AXES[ax].poles[p]}</strong>`).join(' · ')}</p>` : ''}
+      ${noProfile ? `<div class="summary warn" role="status"><strong>עוד לא ענית על שאלות ההתאמה (שלבים 1–3).</strong> לכן התחומים כאן לא מדורגים לפי מה שמתאים לך. כדי לקבל המלצה אמיתית ענו לפחות על כמה שאלות: <button type="button" class="link" id="noProfileEdit">חזרה לשאלון</button></div>` : `<p class="traits">התחומים שהכי בולטים אצלך: <strong>${topCodes.map(c => FAM[c].n).join(' • ')}</strong></p>`}
       <div class="stats">
         <div class="stat"><span>ממוצע בגרות משוקלל</span><b>${bag.finalAvg || 'טרם הוזן'}</b></div>
         <div class="stat"><span>פסיכומטרי</span><b>${psy || ($('noPsy').checked ? 'ללא פסיכומטרי' : 'טרם הוזן')}</b></div>
@@ -2586,7 +2553,7 @@ body.cmp-on{padding-bottom:120px}
     `;
 
     const cardRegistry = [];
-    const whyCtx = { chosenFields, topCodes };
+    const whyCtx = { chosenFields, topCodes, prof };
     const recTop = [];
 
     scoredFields.forEach((item, idx) => {
@@ -2651,7 +2618,7 @@ body.cmp-on{padding-bottom:120px}
         fallbackAdvice = `💡 <strong>איך בכל זאת מתקבלים?</strong> לפי הציונים שהוזנו כרגע הספים מאתגרים. כדאי לשקול: <strong>מכינה קדם-אקדמית ייעודית</strong> (מחליפה את ממוצע הבגרות), <strong>אפיק מעבר דרך האוניברסיטה הפתוחה</strong> (ללא תנאי קבלה), או הרשמה למכללה מסובסדת שבה הסף גמיש יותר.`;
       }
 
-      if (recTop.length < 3) { const best = evaluated.find(x => x.isFallback !== 'stretch') || evaluated[0]; if (best) recTop.push({ field: item.field, best, score: item.score }); }
+      if (recTop.length < 3) { const best = evaluated.find(x => x.isFallback !== 'stretch') || evaluated[0]; if (best) recTop.push({ field: item.field, best, score: item.score, fit: item.fit }); }
       html += `
         <div class="prof">
           <div class="prof-head"><span class="rank">#${idx + 1}</span><h3>${item.field}</h3></div>
@@ -2682,7 +2649,7 @@ body.cmp-on{padding-bottom:120px}
       `;
     });
 
-    html = html.replace('<!--KVSUM-->', resultsSummaryHtml(sc, noProfile, topCodes, recTop, cardRegistry));
+    html = html.replace('<!--KVSUM-->', resultsSummaryHtml(prof, noProfile, topCodes, recTop, cardRegistry));
     html += `
       <div class="legal-box">
         <strong>הבהרה משפטית וזכויות יוצרים:</strong> כל הזכויות שמורות © 2026 כיוון. הנתונים המוצגים בתוכנית זו נועדו להכוונה כללית בלבד. תנאי הקבלה, שכר הלימוד והמלגות כפופים לתקנוני המוסדות והגופים הרשמיים ועשויים להשתנות.
@@ -2734,6 +2701,6 @@ body.cmp-on{padding-bottom:120px}
   }
 })();
 </script>
-<script>document.addEventListener('DOMContentLoaded',()=>{const L=document.getElementById('v2LogoSvg');if(L&&window.KIVUN_COMPASS){L.innerHTML=window.KIVUN_COMPASS;L.style.color='var(--navy)';L.firstChild.setAttribute('width','72');L.firstChild.setAttribute('height','72')}document.querySelectorAll('#v2Tools a[data-ic]').forEach(a=>{const ic=window.KIVUN_ICONS&&window.KIVUN_ICONS[a.dataset.ic];if(ic)a.querySelector('.ic').insertAdjacentHTML('beforeend',ic)})});</script>
+<script>document.addEventListener('DOMContentLoaded',()=>{const L=document.getElementById('v2LogoSvg');if(L&&window.KIVUN_COMPASS){L.innerHTML=window.KIVUN_COMPASS;L.style.color='var(--ink)';L.firstChild.setAttribute('width','96');L.firstChild.setAttribute('height','96')}document.querySelectorAll('#v2Tools a[data-ic]').forEach(a=>{const ic=window.KIVUN_ICONS&&window.KIVUN_ICONS[a.dataset.ic];if(ic)a.querySelector('.ic').insertAdjacentHTML('beforeend',ic)})});</script>
 </body>
 </html>
