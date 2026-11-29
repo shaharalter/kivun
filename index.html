@@ -1159,12 +1159,12 @@ body.cmp-on{padding-bottom:120px}
     const aVals = QUIZ_A.map(x => num(x.id)).filter(v => v != null);
     const mean = aVals.length ? aVals.reduce((a, b) => a + b, 0) / aVals.length : 3;
     QUIZ_A.forEach(x => { const v = num(x.id); const mx = 2; if (v == null) { add(x.w, 0, mx); return; } answered++;
-      add(x.w, .55 * (v - 3) + .45 * (v - mean), mx, v >= 4 ? `סימנת שתשמח/י לעבוד ב„${x.q}”` : null); });
+      add(x.w, .55 * (v - 3) + .45 * (v - mean), mx, v >= 4 ? `סימנת ${v} מתוך 5 ל„${x.q}”` : null); });
     QUIZ_B.forEach(x => { const v = num(x.id); add(x.wa, 0, 2.4, null, false); add(x.wb, 0, 2.4, null, false); if (v == null) return; answered++;
       const s = (3 - v) * 1.2; // חיובי = ימין (a)
       add(x.wa, s, 0, s >= 1.2 ? `העדפת „${x.a}” על פני „${x.b}”` : null, false); add(x.wb, -s, 0, -s >= 1.2 ? `העדפת „${x.b}” על פני „${x.a}”` : null, false); });
     QUIZ_D.forEach(x => { const v = num(x.id); add(x.w, 0, 1); if (v == null) return; answered++;
-      add(x.w, (v - 3) * .3, 0, v >= 4 ? `ציינת שאת/ה חזק/ה ב${x.q.split(':')[0]}` : null); });
+      add(x.w, (v - 3) * .3, 0, v >= 4 ? `ציינת שאת/ה חזק/ה ב: ${x.q.split(':')[0]}` : null); });
     const pct = {}; Object.keys(DIMS).forEach(k => { pct[k] = max[k] ? Math.max(0, Math.min(100, Math.round(100 * raw[k] / max[k]))) : 0; });
     Object.keys(why).forEach(k => why[k].sort((a, b) => b[0] - a[0]));
     const top = Object.keys(DIMS).filter(k => pct[k] > 0).sort((a, b) => pct[b] - pct[a]).slice(0, 3);
@@ -2683,7 +2683,8 @@ body.cmp-on{padding-bottom:120px}
         fallbackAdvice = `💡 <strong>איך בכל זאת מתקבלים?</strong> לפי הציונים שהוזנו כרגע הספים מאתגרים. כדאי לשקול: <strong>מכינה קדם-אקדמית ייעודית</strong> (מחליפה את ממוצע הבגרות), <strong>אפיק מעבר דרך האוניברסיטה הפתוחה</strong> (ללא תנאי קבלה), או הרשמה למכללה מסובסדת שבה הסף גמיש יותר.`;
       }
 
-      if (recTop.length < 3) { const best = evaluated.find(x => x.isFallback !== 'stretch') || evaluated[0]; if (best) recTop.push({ field: item.field, best, score: item.score, fit: item.fit }); }
+      // תחום עם התאמה נמוכה מאוד לא נכנס לשלושת המומלצים, אלא אם אין מספיק אחרים
+      if (recTop.length < 3 && !(noProfile === false && recTop.length >= 2 && item.fit < Math.min(25, (recTop[0].fit || 0) / 3))) { const best = evaluated.find(x => x.isFallback !== 'stretch') || evaluated[0]; if (best) recTop.push({ field: item.field, best, score: item.score, fit: item.fit }); }
       html += `
         <div class="prof">
           <div class="prof-head"><span class="rank">#${idx + 1}</span><h3>${item.field}</h3></div>
