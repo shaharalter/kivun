@@ -11,3 +11,7 @@ biu_bonus.html https://www.biu.ac.il/page/9740
 cbs_bycode2023.xlsx https://www.cbs.gov.il/he/publications/doclib/2019/ishuvim/bycode2023.xlsx
 cbs_bycode2022.xlsx https://www.cbs.gov.il/he/publications/doclib/2019/ishuvim/bycode2022.xlsx
 cbs_bycode2021.xlsx https://www.cbs.gov.il/he/publications/doclib/2019/ishuvim/bycode2021.xlsx
+biu_law_tashpaz_3.pdf https://law.biu.ac.il/sites/law/files/shared/%D7%97%D7%95%D7%A7%D7%AA-%D7%94%D7%9C%D7%99%D7%9E%D7%95%D7%93%D7%99%D7%9D-%D7%A9%D7%A0%D7%AA-%D7%99%D7%93%D7%99%D7%A2%D7%95%D7%9F-%D7%AA%D7%A9%D7%A4%E2%80%9D%D7%96_3.pdf
+biu_law_tashpaz_0.pdf https://law.biu.ac.il/sites/law/files/shared/%D7%97%D7%95%D7%A7%D7%AA-%D7%94%D7%9C%D7%99%D7%9E%D7%95%D7%93%D7%99%D7%9D-%D7%A9%D7%A0%D7%AA-%D7%99%D7%93%D7%99%D7%A2%D7%95%D7%9F-%D7%AA%D7%A9%D7%A4%E2%80%9D%D7%96_0.pdf
+biu_jewhist_tashpaz.pdf https://jewish-history.biu.ac.il/sites/jewish-history/files/shared/%D7%93%D7%A8%D7%99%D7%A9%D7%95%D7%AA-%D7%97%D7%93%D7%A9%D7%95%D7%AA-%D7%9C%D7%AA%D7%95%D7%90%D7%A8-%D7%A8%D7%90%D7%A9%D7%95%D7%9F-%D7%AA%D7%A9%D7%A4%D7%96-%D7%9E%D7%A4%D7%95%D7%A8%D7%98.pdf
+biu_hebrew_ba.pdf https://hebrew.biu.ac.il/sites/hebrew/files/shared/BA_0.pdf
