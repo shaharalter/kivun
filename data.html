@@ -331,7 +331,7 @@ function route(){const h=location.hash.slice(1); const v=views.includes(h)?h:'de
   views.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
   document.querySelectorAll('#tabs a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v)&&a.setAttribute('aria-current','page'));}
 window.addEventListener('hashchange',route);
-renderDeg(true);renderInst();renderCon();renderLiv();route();
+{const q0=new URLSearchParams(location.search).get('q');if(q0)$('#dq').value=q0;}renderDeg(true);renderInst();renderCon();renderLiv();route();
 
 (function(){const w=document.getElementById('tabs');if(!w)return;const upd=()=>{const max=w.scrollWidth-w.clientWidth,x=Math.abs(w.scrollLeft);w.classList.toggle('more-l',max-x>2);w.classList.toggle('more-r',x>2)};w.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
 const cur=()=>{const a=w.querySelector('a[aria-current="page"]');if(a)a.scrollIntoView({block:'nearest',inline:'nearest'})};addEventListener('hashchange',()=>setTimeout(cur,0));setTimeout(cur,0)})();

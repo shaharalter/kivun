@@ -404,6 +404,8 @@ body.cmp-on{padding-bottom:120px}
 
   <div class="v2-sec-h" style="margin-top:30px"><div><h2>כלים שאפשר לפתוח בלי השאלון</h2><p>כל כלי עובד לבד, ואפשר לחזור לשאלון בכל רגע</p></div></div>
   <div class="v2-tools" id="v2Tools">
+    <a href="compare.html" data-ic="compare"><span class="ic"><span>09</span></span><b>השוואת תחומים</b><small>2–3 תחומים בטבלה אחת: שכר ותעסוקה אחרי התואר, משך, קבלה ועלות</small></a>
+    <a href="checklist.html" data-ic="checklist"><span class="ic"><span>10</span></span><b>רשימת בדיקה להחלטה</b><small>כל מה שכדאי לבדוק לפני שבוחרים תואר – לסמן באתר או להוריד כ-PDF</small></a>
     <a href="finance.html" data-ic="finance"><span class="ic"><span>02</span></span><b>סימולטור פיננסי</b><small>כמה יעלה התואר, ומה מכסים מלגות, פיקדון ומענקים</small></a>
     <a href="transit.html" data-ic="transit"><span class="ic"><span>03</span></span><b>זמני נסיעה ומפה</b><small>כמה זמן לוקח להגיע לכל קמפוס, באיזה קו, ואיפה חונים</small></a>
     <a href="curricula.html" data-ic="curricula"><span class="ic"><span>04</span></span><b>תוכניות לימודים</b><small>אילו קורסים לומדים בכל שנה, והשוואה בין מוסדות</small></a>
@@ -953,6 +955,7 @@ body.cmp-on{padding-bottom:120px}
         if ($('stInst')) $('stInst').textContent = DB.institutions.filter(i => i['סטטוס'] !== 'אוחד').length || 58;
         if ($('stTown')) fetch('transit/cities.json').then(r => r.json()).then(c => { if (Array.isArray(c) && c.length) $('stTown').textContent = c.length.toLocaleString('he-IL'); }).catch(() => {});
         if ($('stDeg')) $('stDeg').textContent = DB.degrees.length || 502;
+        try { const ro = await fetch('outcomes/outcomes.json'); if (ro.ok) DB.out = (await ro.json()).fields; } catch (e) {}
         const progs = [...new Set(DB.degrees.map(d => d['תחום לימוד']))].sort();
         if ($('stProg')) $('stProg').textContent = progs.length || 72;
         $('progList').innerHTML = progs.map(p => `<option value="${p}">`).join('');
@@ -1135,12 +1138,29 @@ body.cmp-on{padding-bottom:120px}
   // התאמה של תחום (0–100) לפי המשפחות שלו
   function fieldFit(f, prof) {
     const w = famOfField(f); const ks = Object.keys(w); if (!ks.length) return 0;
-    const tot = ks.reduce((a, k) => a + w[k], 0);
-    return Math.round(ks.reduce((a, k) => a + w[k] * prof.pct[k], 0) / tot);
+    // המשפחה הראשית קובעת; משפחות משניות רק מוסיפות (לא מורידות), כדי שתחום רב-תחומי לא ייענש
+    const main = ks.sort((a, b) => w[b] - w[a])[0];
+    const extra = ks.filter(k => k !== main).reduce((a, k) => a + w[k] * prof.pct[k] * .12, 0);
+    return Math.min(100, Math.round(w[main] * prof.pct[main] * .9 + extra));
   }
   function fieldWhy(f, prof) {
     const w = famOfField(f); const main = Object.keys(w).sort((a, b) => w[b] - w[a])[0];
     return main ? prof.why[main].slice(0, 2).map(x => x[1]) : [];
+  }
+  // שוק העבודה: תוספת לתחומים ששכר הבוגרים בהם גבוה (עבודאטה – משרד העבודה, נתוני למ"ס 2023).
+  // ניתנת רק כשיש התאמה בסיסית לתחום, כדי שלא יומלץ תחום רק בגלל השכר.
+  function marketBoost(f, fit) {
+    const o = DB.out && DB.out[f]; if (!o || !o.sal) return 0;
+    // ממוצע של השכר אחרי 5–6 ו-9–10 שנים, כדי לא להעניש תחומים עם התמחות ארוכה (רפואה)
+    const late = o.series && o.series[4] ? (o.sal + o.series[4]) / 2 : o.sal;
+    const base = Math.max(0, Math.min(1, (late - 16000) / 24000)) * 12;
+    const gate = fit >= 30 ? 1 : fit >= 18 ? .5 : 0;
+    const mult = STATE.answers.d2 === 'money' ? 1.5 : 1;
+    return Math.round(base * gate * mult);
+  }
+  function marketWhy(f) {
+    const o = DB.out && DB.out[f]; if (!o || !o.sal || o.sal < 20000) return '';
+    return `שוק העבודה: בוגרי התחום מרוויחים בממוצע כ-${o.sal.toLocaleString('he-IL')} ₪ בחודש 5–6 שנים אחרי התואר${o.emp ? `, ו-${o.emp}% מועסקים` : ''} (עבודאטה)`;
   }
   function updateQuizCounters() {
     const aDone = QUIZ_A.filter(x => STATE.answers[x.id]).length;
@@ -2411,6 +2431,7 @@ body.cmp-on{padding-bottom:120px}
     if (ctx.chosenFields.has(f) || STATE.chosenProgs.has(f)) pos.push('בחרת בתחום הזה בעצמך בשאלון');
     else if (STATE.interests.has(item.cat)) pos.push(`התחום שייך לתחום העניין „${item.cat}” שסימנת`);
     if (ctx.prof && ctx.prof.answered) fieldWhy(f, ctx.prof).forEach(t => pos.push(t));
+    if (marketWhy(f)) pos.push(marketWhy(f));
     // קבלה
     const m = (adm.label || '').match(/סכם (\d+(?:\.\d+)?) מול (?:סף )?(\d+(?:\.\d+)?)/);
     if (m) { const diff = Math.round((+m[1] - +m[2]) * 10) / 10; if (diff >= 0 && adm.status === 'good') pos.push(`הציון המשוקלל שלך (${m[1]}) גבוה ב-${diff} נקודות מהסף של השנה שעברה (${m[2]}). הסף משתנה משנה לשנה`); else if (diff >= 0) neg.push(`הציון המשוקלל שלך (${m[1]}) גבוה רק ב-${diff} נקודות מהסף של השנה שעברה (${m[2]}) – גבולי, הסף משתנה משנה לשנה`); else neg.push(`הציון המשוקלל שלך (${m[1]}) נמוך מהסף (${m[2]}) ב-${Math.abs(diff)} נקודות`); }
@@ -2469,7 +2490,7 @@ body.cmp-on{padding-bottom:120px}
       const fit = noProfile ? null : r.fit;
       const st = r.best.adm.status, col = COL[st] || 'var(--navy)', pl = PILL[st] || ['', ''];
       const ci = reg.indexOf(r.best);
-      const why = noProfile ? [] : fieldWhy(r.field, prof);
+      const why = noProfile ? [] : fieldWhy(r.field, prof).concat(marketWhy(r.field) ? [marketWhy(r.field)] : []);
       return `<article class="v2-rec">
         <span class="kv-pill ${pl[0]}">${pl[1]}</span><div class="v2-rec-body"><div><h3>${esc(r.field)}</h3><p class="v2-inst">${esc(r.best.d['מוסד'])}</p><p class="lbl">${fit == null ? 'התאמה: ענו על השאלון' : 'התאמה לתשובות שלך'}</p></div>${fit == null ? '' : `<div class="v2-ring" style="--p:${fit};--c:${col}"><b>${fit}%</b></div>`}</div>
         ${fit == null ? '' : `<div class="kv-track"><i style="width:${fit}%;background:${col}"></i></div>`}
@@ -2477,7 +2498,7 @@ body.cmp-on{padding-bottom:120px}
         <div class="v2-rec-foot"><button type="button" class="plan-housing-btn" data-cidx="${ci}">תנאים, תוכנית לימודים ופרטים</button></div></article>`;
     }).join('');
     if (!cards && !side) return '';
-    return `<div class="v2-match" style="margin:18px 0 8px${side ? '' : ';grid-template-columns:1fr'}"><div><div class="v2-sec-h"><div><h2>מומלצים עבורך</h2><p>לפי התשובות שלך ונתוני הקבלה</p></div></div><div class="v2-recs">${cards}</div>
+    return `<div class="v2-match" style="margin:18px 0 8px${side ? '' : ';grid-template-columns:1fr'}"><div><div class="v2-sec-h"><div><h2>מומלצים עבורך</h2><p>לפי התשובות שלך ונתוני הקבלה</p></div>${recTop.length > 1 ? `<a class="kv-btn-n v3-cmp-btn" href="compare.html?f=${encodeURIComponent(recTop.slice(0, 3).map(r => r.field).join('|'))}">השוואה בין התחומים ⚖️</a>` : ''}</div><div class="v2-recs">${cards}</div>
       <p class="v2-note">אחוז ההתאמה מחושב ישירות מהתשובות: אילו פעילויות אהבת, באילו מקצועות הצלחת ואיפה תרצו לעבוד. סיכויי הקבלה לפי הספים של השנה שעברה במוסד המוביל לכל תחום.</p></div>${side}</div>`;
   }
   function buildResults() {
@@ -2499,7 +2520,7 @@ body.cmp-on{padding-bottom:120px}
     });
     const scoredFields = allFields.map(f => {
       const fit = noProfile ? 0 : fieldFit(f, prof);
-      let score = fit;
+      let score = fit + (noProfile ? 0 : marketBoost(f, fit));
       const sample = DB.degrees.find(d => d['תחום לימוד'] === f);
       if (sample && STATE.interests.has(sample['קטגוריה'])) score += 20;
       if (STATE.chosenProgs.has(f) || chosenFields.has(f)) score += 35;

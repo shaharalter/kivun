@@ -2,6 +2,8 @@
 (function () {
   const here = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
   const TOOLS = [
+    ['compare.html', 'השוואת תחומים', 'שכר ותעסוקה אחרי התואר, 2–3 תחומים בטבלה'],
+    ['checklist.html', 'רשימת בדיקה להחלטה', 'מה לבדוק לפני שבוחרים תואר – להורדה'],
     ['curricula.html', 'תוכניות לימודים', 'קורסים לפי שנים, השוואה בין מוסדות'],
     ['combos.html', 'שילובי תארים', 'אילו חוגים אפשר ללמוד יחד, תארים כפולים'],
     ['finance.html', 'סימולטור פיננסי', 'כמה יעלה התואר ומה מכסה אותו'],
@@ -45,8 +47,10 @@
     data: '<svg viewBox="0 0 46 34"><rect x="1.5" y="1.5" width="43" height="31" rx="4" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M1.5 11.5h43M1.5 22h43M16 11.5v21M30 11.5v21" stroke="currentColor" stroke-width="1.8"/></svg>'
   };
   ICONS.degree = ICONS.grad.replace(/#1F7A4D/g, 'currentColor');
+  ICONS.compare = '<svg viewBox="0 0 40 34"><path d="M20 3v28M8 31h24M6 9h28" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M6 9l-4 10h8zM34 9l-4 10h8z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>';
+  ICONS.checklist = '<svg viewBox="0 0 36 36"><rect x="3" y="3" width="30" height="30" rx="6" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9 13l3 3 5-6M9 24l3 3 5-6M21 13h7M21 24h7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   window.KIVUN_ICONS = ICONS;
-  const PAGES = { 'index.html': ['index', '01'], 'finance.html': ['finance', '02'], 'transit.html': ['transit', '03'], 'curricula.html': ['curricula', '04'], 'combos.html': ['combos', '05'], 'grad.html': ['grad', '06'], 'data.html': ['data', '07'], 'degree.html': ['degree', '08'] };
+  const PAGES = { 'index.html': ['index', '01'], 'finance.html': ['finance', '02'], 'transit.html': ['transit', '03'], 'curricula.html': ['curricula', '04'], 'combos.html': ['combos', '05'], 'grad.html': ['grad', '06'], 'data.html': ['data', '07'], 'degree.html': ['degree', '08'], 'compare.html': ['compare', '09'], 'checklist.html': ['checklist', '10'] };
   const pg = PAGES[here];
   const main = document.querySelector('main');
   if (pg) document.body.classList.add('kv-p-' + pg[0]);

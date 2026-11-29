@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>השוואת תחומים – כיוון</title>
+<meta name="description" content="השוואה בין 2–3 תחומי לימוד: שכר הבוגרים לאורך השנים, תעסוקה, במה עובדים, משך הלימודים, תנאי קבלה ושכר לימוד.">
+<meta property="og:title" content="כיוון – השוואת תחומים">
+<meta property="og:type" content="website"><meta property="og:locale" content="he_IL">
+<meta name="theme-color" content="#FFC93C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='27' fill='%23FFC93C' stroke='%2322184A' stroke-width='4'/%3E%3Cpath d='M32 9l6.5 23h-13z' fill='%2322184A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font-size:16px;line-height:1.6}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.muted{color:var(--muted)}
+.cp-pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 10px}
+.cp-slot{--fc:var(--grape);background:var(--surface);border:var(--bw,2px) solid var(--line);border-radius:16px;padding:12px 14px;border-top:8px solid var(--fc)}
+.cp-slot label{display:block;font-weight:700;font-size:.88rem;margin-bottom:6px}
+.cp-slot select{width:100%;padding:9px 10px}
+@media (max-width:760px){.cp-pick{grid-template-columns:1fr}}
+.cp-quick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 22px;font-size:.9rem}
+.cp-quick button{background:var(--surface);border:2px solid var(--line);border-radius:999px;padding:5px 14px;font-weight:600;cursor:pointer}
+.cp-quick button:hover{background:var(--sun-soft)}
+.cp-sec{margin:0 0 26px}
+.cp-sec>h2{font-size:1.35rem;margin:0 0 4px}
+.cp-sec>.sub{margin:0 0 12px;color:var(--muted);font-size:.9rem}
+.cp-tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.cp{width:100%;border-collapse:separate;border-spacing:0;min-width:620px;background:var(--surface);border:2px solid var(--line);border-radius:16px;overflow:hidden}
+table.cp th,table.cp td{padding:11px 14px;text-align:start;vertical-align:top;border-bottom:1.5px solid var(--line-2)}
+table.cp tr:last-child>*{border-bottom:0}
+table.cp thead th{background:var(--fc,var(--sun));color:#fff;font:600 1.08rem var(--kv-display);border-bottom:2px solid var(--line)}
+table.cp thead th:first-child{background:var(--sun);color:#22184A;width:24%}
+table.cp thead th a{color:inherit}
+table.cp tbody th{font-weight:700;font-size:.9rem;color:var(--slate);background:var(--field);width:24%}
+table.cp tbody th small{display:block;font-weight:400;color:var(--muted);font-size:.78rem}
+table.cp td b{font:700 1.15rem var(--kv-display)}
+table.cp td.best{background:color-mix(in srgb,var(--sun) 32%,var(--surface))}
+table.cp td.best b::after{content:" ★";color:var(--sun-2)}
+.vs{display:inline-block;font-size:.74rem;font-weight:700;border:1.5px solid var(--line);border-radius:999px;padding:0 8px;margin-inline-start:6px;color:#22184A;vertical-align:middle}
+.vs.hi{background:#BDF0D2}.vs.mid{background:var(--sun)}.vs.lo{background:#FFC7BF}
+.cp td ul{margin:0;padding:0 18px 0 0;font-size:.88rem}
+.cp .unk{color:var(--muted);font-size:.85rem}
+.cp .proxy{display:block;color:var(--muted);font-size:.76rem;margin-top:2px}
+.cp-chart{background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:14px 16px}
+.cp-chart svg{width:100%;height:auto;display:block}
+.cp-leg{display:flex;flex-wrap:wrap;gap:14px;margin:6px 0 0;font-size:.88rem;font-weight:600}
+.cp-leg i{display:inline-block;width:14px;height:14px;border-radius:4px;border:1.5px solid var(--line);margin-inline-end:6px;vertical-align:-2px}
+.cp-actions{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 0}
+.cp-note{font-size:.82rem;color:var(--muted);max-width:90ch}
+.cp-empty{padding:26px;text-align:center;background:var(--field);border:2px dashed var(--line-2);border-radius:16px;color:var(--slate)}
+table.cp tbody th,table.cp thead th:first-child{position:sticky;right:0;z-index:1}
+@media print{.cp-pick,.cp-quick,.cp-actions{display:none!important}table.cp{min-width:0}}
+</style>
+<link rel="stylesheet" href="assets/kivun.css">
+<script src="assets/nav.js" defer></script>
+</head>
+<body>
+<main class="wrap" id="main">
+  <h1>השוואת תחומים</h1>
+  <p>בוחרים 2–3 תחומים ורואים אותם זה לצד זה: כמה מרוויחים הבוגרים לאורך השנים, כמה מהם עובדים ובמה, וכמה קשה ויקר להגיע לשם.</p>
+
+  <div class="cp-pick" id="pick"></div>
+  <div class="cp-quick" id="quick"><span class="muted">השוואות נפוצות:</span></div>
+
+  <div id="out"><div class="cp-empty">בחרו לפחות שני תחומים כדי לראות השוואה.</div></div>
+</main>
+<script>
+(async () => {
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const UNK = 'לא ידוע. יש לוודא ולבדוק';
+  const COLORS = ['#6C4CF1', '#F2559B', '#14B89A'];
+  let D = null, OUT = null;
+  try { const r = await fetch('data-lite.json'); if (r.ok) D = await r.json(); } catch (e) {}
+  if (!D || !D['תארים']) { try { D = await (await fetch('data.json')).json(); } catch (e) { D = { 'תארים': [] }; } }
+  try { OUT = await (await fetch('outcomes/outcomes.json')).json(); } catch (e) { OUT = { fields: {} }; }
+  const DEG = D['תארים'].filter(d => d['סטטוס'] !== 'לא קיים במוסד');
+  const FIELDS = [...new Set(DEG.map(d => d['תחום לימוד']))].sort((a, b) => a.localeCompare(b, 'he'));
+
+  // בחירה מהכתובת (?f=א|ב|ג) או מהשמירה האחרונה
+  let sel = [];
+  const qp = new URLSearchParams(location.search).get('f');
+  if (qp) sel = qp.split('|').filter(f => FIELDS.includes(f));
+  else { try { sel = JSON.parse(localStorage.getItem('kv-compare') || '[]').filter(f => FIELDS.includes(f)); } catch (e) {} }
+  sel = sel.slice(0, 3); while (sel.length < 3) sel.push('');
+
+  $('pick').innerHTML = [0, 1, 2].map(i => `<div class="cp-slot" style="--fc:${COLORS[i]}"><label for="f${i}">תחום ${i + 1}${i === 2 ? ' (לא חובה)' : ''}</label>
+    <select id="f${i}"><option value="">— בחירת תחום —</option>${FIELDS.map(f => `<option${f === sel[i] ? ' selected' : ''}>${esc(f)}</option>`).join('')}</select></div>`).join('');
+  [0, 1, 2].forEach(i => $('f' + i).addEventListener('change', () => { sel[i] = $('f' + i).value; render(true); }));
+  const QUICK = [['מדעי המחשב', 'הנדסת חשמל ואלקטרוניקה', 'הנדסת תעשייה וניהול'], ['משפטים', 'כלכלה', 'חשבונאות'], ['רפואה', 'סיעוד', 'פיזיותרפיה'], ['פסיכולוגיה', 'עבודה סוציאלית', 'מדעי ההתנהגות'], ['הנדסה אזרחית', 'אדריכלות', 'הנדסת מכונות']];
+  QUICK.forEach(q => { const b = document.createElement('button'); b.type = 'button'; b.textContent = q.join(' · '); b.addEventListener('click', () => { sel = q.slice(); sel.forEach((f, i) => $('f' + i).value = f); render(true); }); $('quick').appendChild(b); });
+
+  const fmt = n => n == null ? null : Math.round(n).toLocaleString('he-IL');
+  const nis = n => n == null ? `<span class="unk">${UNK}</span>` : `<b>${fmt(n)} ₪</b>`;
+  const pct = n => n == null ? `<span class="unk">${UNK}</span>` : `<b>${n}%</b>`;
+  const VS = { 'גבוה': ['hi', 'גבוה מהממוצע'], 'דומה': ['mid', 'דומה לממוצע'], 'ממוצע': ['mid', 'ממוצע'], 'נמוך': ['lo', 'נמוך מהממוצע'] };
+  const vs = v => v && VS[v] ? `<span class="vs ${VS[v][0]}">${VS[v][1]}</span>` : '';
+  const range = arr => { const a = arr.filter(x => x != null && !isNaN(x)); if (!a.length) return null; const lo = Math.min(...a), hi = Math.max(...a); return lo === hi ? fmt(lo) : `בין ${fmt(lo)} ל-${fmt(hi)}`; };
+
+  function stats(f) {
+    const rows = DEG.filter(d => d['תחום לימוד'] === f);
+    const o = (OUT.fields || {})[f] || null;
+    const tuition = rows.map(d => Number(d['שכר לימוד שנתי (₪)'])).filter(x => x > 0);
+    const dur = rows.map(d => Number(d['משך (שנים)'])).filter(x => x > 0);
+    const insts = [...new Set(rows.map(d => d['מוסד']))];
+    const unis = rows.filter(d => /^אוניברסיט|^האוניברסיטה|^הטכניון|^מכון ויצמן/.test(d['מוסד'])).length;
+    return { f, rows, o, tuition, dur, insts, unis, cat: rows[0] ? rows[0]['קטגוריה'] : '' };
+  }
+
+  function chart(list) {
+    const W = 760, H = 300, L = 64, R = 46, T = 18, B = 40;
+    const xs = ['1–2', '3–4', '5–6', '7–8', '9–10'];
+    const all = list.flatMap(s => (s.o && s.o.series || []).filter(Boolean));
+    if (!all.length) return '';
+    const max = Math.ceil(Math.max(...all) / 5000) * 5000, min = 0;
+    const X = i => L + i * (W - L - R) / 4, Y = v => T + (H - T - B) * (1 - (v - min) / (max - min));
+    let g = '';
+    for (let v = 0; v <= max; v += 5000) g += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line-2)" stroke-width="1"/><text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end" font-size="12" fill="var(--muted)">${v ? (v / 1000) + 'K' : '0'}</text>`;
+    xs.forEach((x, i) => { g += `<text x="${X(i)}" y="${H - 14}" text-anchor="middle" font-size="12" fill="var(--muted)">${x} שנים</text>`; });
+    list.forEach((s, k) => {
+      const ser = (s.o && s.o.series) || []; const pts = ser.map((v, i) => v ? [X(i), Y(v), v] : null).filter(Boolean);
+      if (pts.length > 1) g += `<polyline points="${pts.map(p => p[0] + ',' + p[1]).join(' ')}" fill="none" stroke="${COLORS[k]}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+      pts.forEach(p => { g += `<circle cx="${p[0]}" cy="${p[1]}" r="5.5" fill="${COLORS[k]}" stroke="var(--line)" stroke-width="1.5"><title>${esc(s.f)}: ${fmt(p[2])} ₪</title></circle>`; });
+    });
+    return `<div class="cp-chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="שכר חודשי ממוצע לפי שנים מסיום התואר" direction="ltr">${g}</svg>
+      <div class="cp-leg">${list.map((s, k) => `<span><i style="background:${COLORS[k]}"></i>${esc(s.f)}</span>`).join('')}</div></div>`;
+  }
+
+  // שורה בטבלה; best: 'max'/'min' מסמן את הערך הטוב בשורה
+  function row(label, sub, list, cell, num, best) {
+    let bi = -1;
+    if (best) { const vals = list.map(num); const ok = vals.map((v, i) => [v, i]).filter(x => x[0] != null); if (ok.length > 1) { ok.sort((a, b) => best === 'max' ? b[0] - a[0] : a[0] - b[0]); if (ok[0][0] !== ok[1][0]) bi = ok[0][1]; } }
+    return `<tr><th scope="row">${label}${sub ? `<small>${sub}</small>` : ''}</th>${list.map((s, i) => `<td${i === bi ? ' class="best"' : ''}>${cell(s)}</td>`).join('')}</tr>`;
+  }
+  const head = list => `<thead><tr><th scope="col"></th>${list.map((s, k) => `<th scope="col" style="--fc:${COLORS[k]}">${esc(s.f)}</th>`).join('')}</tr></thead>`;
+  const ser = (s, i) => s.o && s.o.series ? s.o.series[i] : null;
+
+  function render(push) {
+    const picked = sel.filter(Boolean).filter((f, i, a) => a.indexOf(f) === i);
+    try { localStorage.setItem('kv-compare', JSON.stringify(picked)); } catch (e) {}
+    if (push) { const u = new URL(location.href); if (picked.length) u.searchParams.set('f', picked.join('|')); else u.searchParams.delete('f'); history.replaceState(null, '', u); }
+    if (picked.length < 2) { $('out').innerHTML = '<div class="cp-empty">בחרו לפחות שני תחומים כדי לראות השוואה.</div>'; return; }
+    const L = picked.map(stats);
+    const proxyNote = s => s.o && s.o.proxy ? `<span class="proxy">לפי נתוני „${esc(s.o.src)}”</span>` : '';
+    const after = `<section class="cp-sec"><h2>היום שאחרי התואר</h2><p class="sub">שכר חודשי ברוטו ממוצע של בוגרי תואר ראשון בתחום, לפי מספר השנים מסיום התואר. הכוכב מסמן את הערך הגבוה בשורה.</p>
+      ${chart(L)}
+      <div class="cp-tw" style="margin-top:14px"><table class="cp">${head(L)}<tbody>
+      ${row('שכר בשנה–שנתיים הראשונות', 'כמה מרוויחים בהתחלה', L, s => nis(ser(s, 0)) + proxyNote(s), s => ser(s, 0), 'max')}
+      ${row('שכר אחרי 5–6 שנים', 'ההשוואה לממוצע של כל הבוגרים', L, s => nis(s.o && s.o.sal) + vs(s.o && s.o.salVs), s => s.o && s.o.sal, 'max')}
+      ${row('שכר אחרי 9–10 שנים', 'לאן השכר מגיע עם הניסיון', L, s => nis(ser(s, 4)), s => ser(s, 4), 'max')}
+      ${row('צמיחת השכר', 'מהשנים הראשונות עד 9–10 שנים', L, s => { const a = ser(s, 0) || ser(s, 1), b = ser(s, 4) || ser(s, 3); return a && b ? `<b>${b >= a ? '+' : ''}${Math.round((b / a - 1) * 100)}%</b>` : `<span class="unk">${UNK}</span>`; }, s => { const a = ser(s, 0) || ser(s, 1), b = ser(s, 4) || ser(s, 3); return a && b ? b / a : null; }, 'max')}
+      ${row('שיעור תעסוקה', 'אחוז הבוגרים שעובדים 3–4 שנים אחרי התואר', L, s => pct(s.o && s.o.emp) + vs(s.o && s.o.empVs), s => s.o && s.o.emp, 'max')}
+      ${row('ממשיכים לתואר שני?', '', L, s => !s.o ? `<span class="unk">${UNK}</span>` : s.o.ma ? 'כן – רוב הבוגרים ממשיכים לתואר שני' : 'לא בהכרח', null)}
+      ${row('במה עובדים הבוגרים', 'העיסוקים הנפוצים והשכר הממוצע בעיסוק', L, s => s.o && s.o.occ && s.o.occ.length ? `<ul>${s.o.occ.map(o => `<li>${esc(o[0])}${o[1] ? ` – ${fmt(o[1])} ₪` : ''}</li>`).join('')}</ul>` : `<span class="unk">${UNK}</span>`, null)}
+      </tbody></table></div></section>`;
+    const study = `<section class="cp-sec"><h2>הדרך לשם</h2><p class="sub">משך הלימודים, כמה קשה להתקבל וכמה זה עולה.</p>
+      <div class="cp-tw"><table class="cp">${head(L)}<tbody>
+      ${row('משך התואר', '', L, s => s.dur.length ? `<b>${range(s.dur)} שנים</b>` : (s.o ? `<b>${esc(s.o.dur)}</b>` : `<span class="unk">${UNK}</span>`), s => s.dur.length ? Math.min(...s.dur) : null, 'min')}
+      ${row('מסיימים בזמן', 'אחוז הסטודנטים שמסיימים במשך התקני', L, s => pct(s.o && s.o.ontime), s => s.o && s.o.ontime, 'max')}
+      ${row('ממוצע בגרות של המתקבלים', 'ממוצע ארצי, עבודאטה', L, s => s.o && s.o.bag ? `<b>${s.o.bag}</b>` : `<span class="unk">${UNK}</span>`, null)}
+      ${row('פסיכומטרי ממוצע של המתקבלים', 'ממוצע ארצי, עבודאטה', L, s => s.o && s.o.psy ? `<b>${s.o.psy}</b>` : `<span class="unk">${UNK}</span>`, null)}
+      ${row('שכר לימוד שנתי', 'טווח בין המוסדות במאגר', L, s => s.tuition.length ? `<b>${range(s.tuition)} ₪</b>` : `<span class="unk">${UNK}</span>`, s => s.tuition.length ? Math.min(...s.tuition) : null, 'min')}
+      ${row('איפה אפשר ללמוד', 'מוסדות במאגר של כיוון', L, s => `<b>${s.insts.length}</b> מוסדות${s.unis ? ` (${s.unis} באוניברסיטאות)` : ''}<br><a href="data.html?q=${encodeURIComponent(s.f)}">לרשימה ולספי הקבלה</a>`, s => s.insts.length, 'max')}
+      </tbody></table></div></section>`;
+    $('out').innerHTML = after + study + `<div class="cp-actions"><button type="button" class="kv-btn-o" id="pr">הדפסה / שמירה כ-PDF</button><button type="button" class="kv-btn-n" id="csv">הורדת הטבלה (Excel)</button><a class="kv-btn-n" href="checklist.html">רשימת בדיקה לפני שמחליטים</a></div>
+      <p class="cp-note">מקור נתוני השכר והתעסוקה: <a href="${OUT.sourceUrl || 'https://avodata.labor.gov.il/'}" target="_blank" rel="noopener">עבודאטה – משרד העבודה</a>, עיבוד לנתוני הלמ"ס (2023), נאסף ב-${(OUT.fetched || '').split('-').reverse().join('/')}. השכר הוא ממוצע ארצי לכל המוסדות, והוא מושפע גם מיכולות אישיות, מהרקע ומהמשרה, לא רק מהתואר. ברפואה וברפואת שיניים השכר בשנים הראשונות נמוך בגלל ההתמחות. כשכתוב „לפי נתוני …” – אין בעבודאטה נתון לתחום בדיוק, ומוצג התחום הקרוב ביותר.</p>`;
+    $('pr').addEventListener('click', () => window.print());
+    $('csv').addEventListener('click', () => {
+      const rows = [...document.querySelectorAll('table.cp')].flatMap((t, ti) => [...t.rows].filter((r, ri) => ti === 0 || ri > 0).map(r => [...r.cells].map(c => '"' + c.innerText.replace(/★/g, '').replace(/\s+/g, ' ').trim().replace(/"/g, '""') + '"').join(',')));
+      const blob = new Blob(['﻿' + rows.join('\n')], { type: 'text/csv;charset=utf-8' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'השוואת-תחומים-כיוון.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    });
+  }
+  render(false);
+})();
+</script>
+</body>
+</html>

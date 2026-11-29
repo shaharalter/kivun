@@ -60,6 +60,8 @@ body.kv-p-combos{--pc:var(--pink);--pc-soft:var(--t-pink)}
 body.kv-p-grad{--pc:var(--leaf);--pc-soft:var(--t-mint)}
 body.kv-p-data{--pc:var(--coral);--pc-soft:var(--t-peach)}
 body.kv-p-degree{--pc:var(--grape);--pc-soft:var(--t-blue)}
+body.kv-p-compare{--pc:var(--pink);--pc-soft:var(--t-pink)}
+body.kv-p-checklist{--pc:var(--mint);--pc-soft:var(--t-mint)}
 
 /* ---------- בסיס ---------- */
 html{background:var(--paper)}
@@ -249,11 +251,11 @@ nav.tabs a[aria-current="page"]{background:var(--pc) !important;color:#fff !impo
 @media (max-width:720px){.v2-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* כלים: כל כלי בצבע של העמוד שלו */
-.v2-tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.v2-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .v2-tools a{--tc:var(--grape);display:flex;flex-direction:column;gap:8px;background:var(--surface);border:var(--bw) solid var(--line);border-radius:var(--r-card);padding:16px 18px;text-decoration:none;color:var(--ink);box-shadow:var(--pop-s);transition:transform .12s,box-shadow .12s}
 .v2-tools a:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--tc)}
 .v2-tools a[data-ic="finance"]{--tc:var(--sun-2)}.v2-tools a[data-ic="transit"]{--tc:var(--mint)}.v2-tools a[data-ic="curricula"]{--tc:var(--sky)}
-.v2-tools a[data-ic="combos"]{--tc:var(--pink)}.v2-tools a[data-ic="grad"]{--tc:var(--leaf)}.v2-tools a[data-ic="data"]{--tc:var(--coral)}
+.v2-tools a[data-ic="combos"],.v2-tools a[data-ic="compare"]{--tc:var(--pink)}.v2-tools a[data-ic="checklist"]{--tc:var(--mint)}.v2-tools a[data-ic="grad"]{--tc:var(--leaf)}.v2-tools a[data-ic="data"]{--tc:var(--coral)}
 .v2-tools .ic{display:inline-grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--tc);border:var(--bw) solid var(--line);color:#fff}
 .v2-tools .ic>span{display:none}
 .v2-tools .ic svg{height:24px;width:auto;color:#fff}
@@ -317,3 +319,5 @@ body.kv-p-curricula{--c1:#2E9BFF;--c2:#FFB000;--c3:#14B89A;--c4:#F2559B;--c5:#6C
 /* טקסט כהה תמיד על רקע צהוב (גם במצב כהה) */
 .kv-brand,.kv-nav>a[aria-current="page"],.kv-dd.cur>button,.kv-pill.y,.kv-burger{color:#22184A !important}
 .kv-cta,.kv-btn-n{background:#6C4CF1 !important;color:#fff !important}
+
+.v3-cmp-btn{padding:8px 16px !important;font-size:.92rem !important;white-space:nowrap}
