@@ -292,3 +292,4 @@ body.kv-p-grad .g-hero{padding:0 0 18px}
 #results .v2-ring b{font-size:.92rem}
 .v2-rec .lbl{white-space:nowrap}
 @media (max-width:980px){#results .v2-match{grid-template-columns:1fr}}
+body.kv-p-curricula{--c1:var(--navy);--c2:var(--orange);--c3:var(--green);--c4:var(--mustard);--c5:var(--bar-4)}

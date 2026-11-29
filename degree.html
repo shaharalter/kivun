@@ -259,7 +259,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         else if (P.years && P.years[0]) first = P.years[0].groups.filter(g => g.m !== false).flatMap(g => g.c.map(c => [c[1], c[2]]));
         first = first.filter(c => c[0] && Number(c[1]) > 0);
         const yrs = P.years_n || (P.sems ? Math.max(1, Math.ceil(Math.max(...P.sems.map(s => s.n)) / 2)) : yN);
-        box.outerHTML = `<p class="sub">${esc(C.name)} · קטלוג ${esc(C.year || '')}${P.code ? ` · קוד מסלול ${esc(P.code)}` : ''}</p>
+        box.outerHTML = `<p class="sub">${esc(C.name)} · ${esc(P.year || C.year || '')}${P.code ? ` · קוד מסלול ${esc(P.code)}` : ''}</p>
           <div class="dg-kv"><div><b>${esc(P.total || '—')}</b><span>נקודות זכות לתואר</span></div><div><b>${esc(yrs || '—')}</b><span>שנות לימוד בתוכנית</span></div></div>
           ${cats.length ? `<div class="dg-bar" role="img" aria-label="חלוקת הנקודות">${cats.map((c, i) => `<i style="width:${Math.max(2, parseFloat(c[1]) / tot * 100)}%;background:${cols[i % 5]}"></i>`).join('')}</div><div class="dg-legend">${cats.map((c, i) => `<span style="--c:${cols[i % 5]}">${esc(c[0])} · ${esc(c[1])}</span>`).join('')}</div>` : ''}
           ${first.length ? `<h3 style="font-size:1rem;margin:0 0 8px">קורסי חובה בשנה הראשונה</h3><ul class="dg-list">${first.slice(0, 8).map(c => `<li><span>${esc(c[0])}</span><small>${esc(c[1])} נק׳</small></li>`).join('')}</ul>${first.length > 8 ? `<p class="dg-note">ועוד ${first.length - 8} קורסים בשנה הראשונה.</p>` : ''}` : ''}
