@@ -338,12 +338,19 @@ body.cmp-on{padding-bottom:120px}
   <div class="v3-hero">
     <div class="v3-hero-copy">
       <h1 id="homeTitle">לאן הולכים מכאן?</h1>
-      <p>מה ללמוד, איפה מתקבלים, כמה זה עולה ואיך מגיעים לקמפוס. מתחילים במה שאתם נהנים לעשות, ו״כיוון״ מחבר את כל השאר.</p>
-      <div class="v3-hero-actions">
-        <button type="button" class="kv-btn-o" id="startBtn">מתחילים את השאלון</button>
-        <span class="v3-hero-time">כ־5 דקות · בלי הרשמה</span>
+      <p>מה ללמוד, איפה מתקבלים וכמה זה עולה – במקום אחד, בלי פרסומות של מוסדות.</p>
+      <div class="v3-doors">
+        <div class="v3-door">
+          <b>עוד לא יודעים מה ללמוד?</b>
+          <button type="button" class="kv-btn-o" id="startBtn">לשאלון הקצר</button>
+          <span class="v3-hero-time">כ־3 דקות, בלי הרשמה</span>
+        </div>
+        <form class="v3-door" id="homeSearch" action="data.html" method="get" role="search">
+          <label for="homeQ"><b>כבר יודעים?</b> איפה לומדים ואיפה מתקבלים</label>
+          <div class="v3-srch"><input type="search" id="homeQ" name="q" list="progList" placeholder="למשל: סיעוד" autocomplete="off"><button type="submit" class="kv-btn-n">חיפוש</button></div>
+        </form>
       </div>
-      <p class="v3-hero-alt">או: <a href="grad.html">יש לי כבר תואר ראשון</a> · <a href="data.html">רק להסתכל במאגר</a></p>
+      <p class="v3-hero-alt">יש לכם כבר תואר ראשון? <a href="grad.html">לתואר שני</a></p>
     </div>
     <div class="v3-stickers">
       <span class="v3-sun" aria-hidden="true"><span id="v2LogoSvg"></span></span>
@@ -362,7 +369,7 @@ body.cmp-on{padding-bottom:120px}
 
   <div class="v2-match">
     <div>
-      <div class="v2-sec-h"><div><h2>מומלצים עבורך</h2><p>לפי תחומי עניין ונתוני קבלה</p></div><span class="kv-pill">דוגמה לתוצאה</span></div>
+      <div class="v2-sec-h"><div><h2>ככה נראית התוצאה</h2><p>דוגמה בלבד. אחרי השאלון יופיעו כאן התחומים שמתאימים לכם, עם הסבר לכל אחד.</p></div><span class="kv-pill y">דוגמה</span></div>
       <div class="v2-recs">
         <article class="v2-rec">
           <span class="kv-pill y">סיכוי קבלה בינוני</span><div class="v2-rec-body"><div><h3>מדעי הנתונים</h3><p class="v2-inst">אוניברסיטת בן־גוריון</p><p class="lbl">התאמה לתחומי עניין</p></div><div class="v3-tier t2"><span class="dots">●●○</span><b>מתאים לך</b></div></div>
@@ -756,6 +763,7 @@ body.cmp-on{padding-bottom:120px}
 </footer>
 <datalist id="progList"></datalist><datalist id="cityList"></datalist><datalist id="majorList"></datalist>
 
+<script src="assets/admit.js"></script>
 <script src="transit/transit.js"></script>
 <script>
 (function(){
@@ -2023,16 +2031,7 @@ body.cmp-on{padding-bottom:120px}
   }
 
   // נוסחאות הסכם הרשמיות לפי מוסד (null = אין נוסחה מאומתת)
-  function sekhemFor(instId, method, b, p) {
-    method = method || '';
-    if (instId === 'haifa') return Math.round(2.5 * b + 0.75 * p - 82.5);
-    if (instId === 'tau' && !/ניהול|אדריכלות/.test(method)) return Math.round(5.0024 * Math.min(b, 117) + 0.52 * p - 225.05);
-    if (instId === 'bgu' && /סכם כללי/.test(method)) return Math.round(5 * Math.min(b, 120) + 0.5 * p - 165);
-    if (instId === 'ariel' || instId === 'hadassah') return Math.round((Math.min(b, 120) * 6.666 + p) / 2);
-    if (instId === 'jct') return Math.round((0.35 * Math.min(b, 120) + 0.02 * p + 35.7) * 100) / 100;
-    if (instId === 'orot') return Math.round(3.63 * Math.min(b, 120) + 0.5 * p - 58.4);
-    return null;
-  }
+  const sekhemFor = window.KivunAdmit.sekhemFor;
   const BAG_CAP = { tau: 117 };
   // מועדים ועלויות לשיפור (מקורות: nite.org.il – לוח מבחנים 2027; משרד החינוך – תקנון נבחנים אקסטרניים, מהדורה 29)
   const PSY_SESSIONS = [
@@ -2156,91 +2155,7 @@ body.cmp-on{padding-bottom:120px}
     return `<details class="improve"${open ? ' open' : ''}><summary>📈 מה צריך כדי להתקבל?</summary><ul>${li.map(t => `<li>${t}</li>`).join('')}</ul>${extra.join('')}${eff.length ? `<div class="eff"><strong>⏱️ המסלול היעיל – זמן ועלות</strong><ul>${eff.map(t => `<li>${t}</li>`).join('')}</ul></div>` : ''}${ALT_PATHS}<small>החישוב לפי הנוסחה והסף של השנה האחרונה. הספים משתנים משנה לשנה – יש לוודא מול המוסד.</small></details>`;
   }
 
-  function evaluateAdmission(deg, bag, psy) {
-    if (bag && bag.byInst && bag.byInst[deg['מזהה מוסד']]) bag = Object.assign({}, bag, { finalAvg: bag.byInst[deg['מזהה מוסד']] });
-    const bagOnly = Number(deg['קבלה ישירה: בגרות']) || 0;
-    const psyOnly = Number(deg['קבלה ישירה: פסיכומטרי']) || 0;
-    const sekhemThresh = Number(deg['סף משוקלל']) || 0;
-    const instId = deg['מזהה מוסד'];
-    const reqBagText = (deg['דרישות בגרות'] || '') + ' ' + (deg['ערוצי קבלה'] || '');
-
-    const notes = [];
-    let needsMechina = false;
-    if (deg['סטטוס'] === 'מאומת חלקית') {
-      return { status: 'none', label: 'יש לוודא – תנאים דינמיים ומשתנים', notes, needsMechina };
-    }
-    if (/פיזיקה\s*5/.test(reqBagText) && !bag.hasPhysics5) {
-      needsMechina = true;
-      notes.push('חסרה פיזיקה 5 יח״ל – תידרש מכינת השלמה בפיזיקה');
-    }
-    if (/מתמטיקה\s*5/.test(reqBagText) && bag.mathU < 5) {
-      needsMechina = true;
-      notes.push('נדרשת מתמטיקה 5 יח״ל (או מבחן סיווג/מכינה)');
-    }
-
-    if ((deg['ערוצי קבלה'] || '').includes('קבלה פתוחה')) {
-      return { status: 'good', label: 'קבלה פתוחה (ללא סף)', notes, needsMechina };
-    }
-    if (bagOnly && bag.finalAvg >= bagOnly && !needsMechina) {
-      return { status: 'good', label: `עומד/ת בסף בגרות בלבד (${bagOnly})`, notes, needsMechina };
-    }
-    if (psyOnly && psy >= psyOnly && !needsMechina) {
-      return { status: 'good', label: `עומד/ת בסף פסיכומטרי (${psyOnly})`, notes, needsMechina };
-    }
-
-    let userSekhem = 0;
-    if (bag.finalAvg && psy) {
-      const method = deg['שיטת חישוב'] || '';
-      userSekhem = sekhemFor(instId, method, bag.finalAvg, psy) || 0;
-      if (instId === 'zefat' && /סכ"ם צפת/.test(method)) {
-        // המכללה מפרסמת נוסחה [(בגרות×10)−310]+פסיכומטרי, אך התוצאה שלה לא תואמת את הסף שהיא עצמה מפרסמת,
-        // לכן בודקים את תנאי הסף של כל רכיב בנפרד ולא מחשבים ציון
-        const ch = deg['ערוצי קבלה'] || '';
-        const m1 = ch.match(/מינימום בגרות(?: בציון)?\s*(\d+)\s*ו?(?:לא פחות מ\s*)?(?:פסיכומטרי\s*)?(\d{3})/) || ch.match(/בגרות\s*(\d+)\s*\+\s*פסיכומטרי\s*(\d{3})/);
-        if (m1) {
-          const minB = Number(m1[1]), minP = Number(m1[2]);
-          const isMin = /מינימום/.test(m1[0]);
-          if (bag.finalAvg >= minB && psy >= minP) return isMin
-            ? { status: 'mid', label: `עומד/ת במינימום לסכ"ם (בגרות ${minB}, פסיכומטרי ${minP}); הקבלה לפי ציון סכ"ם ${sekhemThresh} וראיון`, notes, needsMechina }
-            : { status: needsMechina ? 'mid' : 'good', label: `עומד/ת בתנאי הקבלה (בגרות ${minB}+, פסיכומטרי ${minP}+)`, notes, needsMechina };
-          return { status: 'hard', label: `נדרשים בגרות ${minB} ופסיכומטרי ${minP} לפחות`, notes, needsMechina };
-        }
-      }
-      if (instId === 'hadassah' && /נדרש פסיכומטרי\s*(\d+)/.test(method)) {
-        const minPsy = Number(method.match(/נדרש פסיכומטרי\s*(\d+)/)[1]);
-        if (psy < minPsy) return { status: 'hard', label: `נדרש פסיכומטרי ${minPsy} לפחות (יש לך ${psy})`, notes, needsMechina };
-      }
-    }
-
-    if (sekhemThresh && userSekhem) {
-      if (userSekhem >= sekhemThresh) {
-        // סף של שנה קודמת: מרווח קטן מעל הסף הוא עדיין גבולי
-        const tight = (userSekhem - sekhemThresh) < (sekhemThresh <= 150 ? 2 : 20);
-        return {
-          status: needsMechina || tight ? 'mid' : 'good',
-          label: needsMechina ? `עומד/ת בסכם (${userSekhem}) + מכינה` : tight ? `בסף – גבולי (סכם ${userSekhem} מול סף ${sekhemThresh}${sekhemScale(sekhemThresh)} בשנה שעברה)` : `מעל הסף של השנה שעברה (סכם ${userSekhem} מול ${sekhemThresh}${sekhemScale(sekhemThresh)})`,
-          notes, needsMechina
-        };
-      }
-      if (userSekhem >= sekhemThresh - (sekhemThresh <= 150 ? 3 : 25)) {
-        return { status: 'mid', label: `גבולי (סכם ${userSekhem} מול סף ${sekhemThresh}${sekhemScale(sekhemThresh)})`, notes, needsMechina };
-      }
-      return { status: 'hard', label: `מתחת לסף (סכם ${userSekhem} מול סף ${sekhemThresh}${sekhemScale(sekhemThresh)})`, notes, needsMechina };
-    }
-
-    if (bagOnly && bag.finalAvg) {
-      const diff = bag.finalAvg - bagOnly;
-      if (diff >= 0) return { status: 'mid', label: `עומד/ת בממוצע (${bag.finalAvg}), בכפוף למקצועות`, notes, needsMechina };
-      if (diff >= -4) return { status: 'mid', label: `גבולי בבגרות (${bag.finalAvg} מול ${bagOnly})`, notes, needsMechina };
-      return { status: 'hard', label: `חסרות ${(bagOnly - bag.finalAvg).toFixed(1)} נק׳ בממוצע`, notes, needsMechina };
-    }
-
-    if (!psy && (sekhemThresh || psyOnly)) {
-      notes.push('אפשר לבדוק אם יש מסלול קבלה ללא פסיכומטרי (מכינה, בגרות בלבד או מסלול הוכחת יכולת)');
-      return { status: 'none', label: sekhemThresh ? `נדרש ציון פסיכומטרי (סף הסכם בשנה שעברה: ${sekhemThresh})` : `נדרש ציון פסיכומטרי (${psyOnly} ומעלה)`, notes, needsMechina };
-    }
-    return { status: 'none', label: 'לא ידוע. יש לוודא ולבדוק', notes, needsMechina };
-  }
+  const evaluateAdmission = window.KivunAdmit.evaluateAdmission;
 
   // קואורדינטות משוערות של יישובים (למרחק בקו אווירי בלבד)
   const CITY_LL = {'תל אביב':[32.08,34.78],'ירושלים':[31.78,35.21],'חיפה':[32.79,34.99],'באר שבע':[31.25,34.79],'רמת גן':[32.07,34.82],'ראשון לציון':[31.96,34.80],'רחובות':[31.89,34.81],'הרצליה':[32.16,34.84],'חולון':[32.01,34.78],'נתניה':[32.32,34.86],'אריאל':[32.10,35.17],'אשקלון':[31.67,34.57],'אשדוד':[31.80,34.65],'עכו':[32.93,35.08],'כרמיאל':[32.92,35.30],'צפת':[32.96,35.50],'קצרין':[32.99,35.69],'קריית שמונה':[33.21,35.57],'קריית טבעון':[32.72,35.13],'עמק יזרעאל':[32.61,35.27],'עמק הירדן':[32.71,35.59],'עמק חפר':[32.34,34.91],'נתיבות':[31.42,34.59],'שדרות':[31.52,34.60],'שער הנגב':[31.50,34.60],'קריית מלאכי':[31.73,34.75],'כפר סבא':[32.18,34.91],'קריית אונו':[32.06,34.86],'רעננה':[32.18,34.87],'הוד השרון':[32.15,34.89],'סכנין':[32.86,35.30],'באקה אל-גרביה':[32.42,35.04],'אלון שבות':[31.65,35.13],'אלקנה':[32.11,35.03],'גבעת וושינגטון':[31.79,34.70],'עפולה':[32.61,35.29],'נצרת':[32.70,35.30],'נוף הגליל':[32.71,35.33],'טבריה':[32.79,35.53],'נהריה':[33.01,35.10],'קריית גת':[31.61,34.77],'דימונה':[31.07,35.03],'אילת':[29.56,34.95],'פתח תקווה':[32.09,34.89],'בני ברק':[32.08,34.83],'בת ים':[32.02,34.75],'גבעתיים':[32.07,34.81],'רמלה':[31.93,34.87],'לוד':[31.95,34.90],'מודיעין':[31.90,35.01],'מודיעין-מכבים-רעות':[31.90,35.01],'בית שמש':[31.75,34.99],'מעלה אדומים':[31.78,35.30],'אופקים':[31.31,34.62],'ערד':[31.26,35.21],'יבנה':[31.88,34.74],'נס ציונה':[31.93,34.80],'גדרה':[31.81,34.78],'קריית ביאליק':[32.84,35.09],'קריית אתא':[32.81,35.10],'קריית מוצקין':[32.84,35.08],'קריית ים':[32.85,35.07],'נשר':[32.77,35.04],'טירת כרמל':[32.76,34.97],'זכרון יעקב':[32.57,34.95],'חדרה':[32.44,34.92],'אור עקיבא':[32.51,34.92],'פרדס חנה-כרכור':[32.47,34.97],'עפרה':[31.95,35.26],'עלי':[32.06,35.26],'קדומים':[32.21,35.16],'בית אל':[31.94,35.22],'קרני שומרון':[32.17,35.10],'עמנואל':[32.16,35.14],'אפרת':[31.65,35.15],'קריית ארבע':[31.53,35.12],'שילה':[32.05,35.29],'יקנעם עילית':[32.66,35.11],'מגדל העמק':[32.68,35.24],'בית שאן':[32.50,35.50],'מעלות-תרשיחא':[33.02,35.27],'רהט':[31.39,34.75],'אום אל-פחם':[32.52,35.15],'טייבה':[32.27,35.01],'טירה':[32.23,34.95],'שפרעם':[32.81,35.17],'ראש העין':[32.10,34.96],'אלעד':[32.05,34.95],'יהוד':[32.03,34.89],'יהוד-מונוסון':[32.03,34.89],'אור יהודה':[32.03,34.85],'כפר יונה':[32.32,34.94],'אבן יהודה':[32.27,34.89],'תל מונד':[32.25,34.92],'שוהם':[31.99,34.95],'גני תקווה':[32.06,34.87],'ראש פינה':[32.97,35.54],'מבשרת ציון':[31.80,35.15],'גבעת שמואל':[32.08,34.85],'ביתר עילית':[31.70,35.12],'מודיעין עילית':[31.93,35.04],'כפר קאסם':[32.11,34.98],'קלנסווה':[32.29,34.98],'עראבה':[32.85,35.34],'טמרה':[32.85,35.20],'מגאר':[32.89,35.41],'ירוחם':[30.99,34.93],'מצפה רמון':[30.61,34.80],'שלומי':[33.08,35.14],'מטולה':[33.28,35.58],'כוכב יאיר':[32.22,34.99],'צור הדסה':[31.72,35.10],'גוש עציון':[31.65,35.12],'קריית עקרון':[31.86,34.82],'מזכרת בתיה':[31.85,34.84],'באר יעקב':[31.94,34.84],'קיסריה':[32.50,34.90],'בנימינה':[32.52,34.95],'עתלית':[32.69,34.94],'רמת ישי':[32.70,35.17],'סביון':[32.05,34.88],'כפר ורדים':[32.99,35.27],'חריש':[32.46,35.04],'נוף איילון':[31.87,34.99],'כפר חב״ד':[31.99,34.85]};
@@ -2862,6 +2777,7 @@ body.cmp-on{padding-bottom:120px}
       </div>
     `;
 
+    try { if (window.KivunState && bag.finalAvg) KivunState.set({ avg: bag.finalAvg, psy: psy || '', noPsy: $('noPsy').checked }); } catch (e) {}
     ['wizard', 'detailView', 'home', 'quizIntro'].forEach(id => $(id).classList.add('hidden'));
     $('results').innerHTML = html;
     $('results').classList.remove('hidden');

@@ -157,10 +157,19 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--slate);f
   .nums{justify-content:flex-start}
 }
 @media (prefers-reduced-motion:no-preference){ .deg[open] .detail{animation:fade .18s ease-out} @keyframes fade{from{opacity:0}to{opacity:1}} }
+
+.my-grades{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:10px 0 12px;padding:12px 14px;border-radius:14px;background:var(--sun-soft,#FFF1C2);border:2px solid var(--line)}
+.my-grades label{display:flex;align-items:center;gap:6px;font-size:.92rem}
+.my-grades input[type=number]{width:96px;padding:6px 8px;border-radius:10px;border:1.5px solid var(--line)}
+.my-grades p{flex-basis:100%;margin:0;font-size:.85rem}
+.chance{display:inline-block;margin-inline-start:6px;padding:1px 10px;border-radius:999px;font:700 .78rem/1.6 inherit;border:1.5px solid var(--line);vertical-align:middle;color:var(--ink)}
+.chance.good{background:var(--t-mint,#D6F5EC)}.chance.mid{background:var(--t-peach,#FFE3D3)}.chance.hard{background:var(--t-gray,#eee)}.chance.none{background:var(--sun-soft,#FFF1C2)}
+.chance-why{font-size:.82rem}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/kivun.css">
 <script src="assets/nav.js" defer></script>
+<script src="assets/admit.js"></script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -185,6 +194,13 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--slate);f
   <div class="controls" style="grid-template-columns:auto auto 1fr">
     <label class="chk"><input type="checkbox" id="dhide" checked> הסתר תחומים שלא קיימים במוסד</label>
     <label class="chk"><input type="checkbox" id="dcontact"> רק עם איש קשר ברמת התואר</label>
+  </div>
+  <div class="my-grades" id="myGrades">
+    <b>איפה אני מתקבל/ת?</b>
+    <label>ממוצע בגרות משוקלל <input type="number" id="gAvg" min="40" max="127" step="0.1" inputmode="decimal" placeholder="למשל 102"></label>
+    <label>פסיכומטרי <input type="number" id="gPsy" min="200" max="800" step="1" inputmode="numeric" placeholder="למשל 640"></label>
+    <label class="chk"><input type="checkbox" id="gNoPsy"> עוד לא נבחנתי</label>
+    <p class="muted" id="gNote">הזינו ציונים, ובכל תואר יופיע הסיכוי שלכם לפי הסף של השנה שעברה. התארים ימוינו מהסיכוי הגבוה לנמוך.</p>
   </div>
   <div class="count" id="dcount"></div>
   <div id="dlist"></div>
@@ -266,18 +282,31 @@ function degRow(r){
   dl+=`<div><dt>דף התואר</dt><dd><a href="degree.html?inst=${encodeURIComponent(r['מזהה מוסד'])}&deg=${encodeURIComponent(r['תחום לימוד'])}">כל המידע על התואר במקום אחד: קבלה, תוכנית לימודים, עלות, הגעה ומגורים</a></dd></div>`;
   dl+=`<div><dt>מקור תנאי הקבלה</dt><dd>${link(r['מקור (קישור)'])} <span class="muted">${esc(r['תאריך בדיקה']||'')}</span></dd></div>`;
   dl+=`<div><dt>שנת הנתונים</dt><dd>ספי מחזור הקבלה האחרון שהמוסד פרסם (ברוב המוסדות תשפ"ז)${r['תאריך בדיקה']?`, נבדקו ב-${esc(r['תאריך בדיקה'])}`:''}. הספים משתנים משנה לשנה.</dd></div>`;
-  return `<details class="deg"><summary><div><div class="t">${esc(r['תחום לימוד'])}</div><div class="s">${esc(r['מוסד'])} – ${esc(r["קטגוריה"]||"")} ${st}</div></div>
-  <div class="nums">${num('סף משוקלל<button type="button" class="kv-term" data-term="thr" aria-label="מה זה סף משוקלל?">?</button>',r['סף משוקלל'],1)}${num('בגרות בלבד',r['קבלה ישירה: בגרות'])}${num('פסיכומטרי בלבד',r['קבלה ישירה: פסיכומטרי'])}</div></summary>
+  const ch=r._adm?`<span class="chance ${r._adm.status}" title="${esc(r._adm.label)}">${CH_LBL[r._adm.status]}</span>`:'';
+  return `<details class="deg"><summary><div><div class="t">${esc(r['תחום לימוד'])} ${ch}</div><div class="s">${esc(r['מוסד'])} – ${esc(r["קטגוריה"]||"")} ${st}</div>${r._adm?`<div class="s chance-why">${esc(r._adm.label)}</div>`:''}</div>
+  <div class="nums">${num('סף משוקלל<button type="button" class="kv-term" data-term="thr" aria-label="מה זה סף משוקלל?">?</button>',r['סף משוקלל'],1)}${num('בגרות בלבד<button type="button" class="kv-term" data-term="direct" aria-label="מה זו קבלה ישירה?">?</button>',r['קבלה ישירה: בגרות'])}${num('פסיכומטרי בלבד',r['קבלה ישירה: פסיכומטרי'])}</div></summary>
   <dl class="detail">${dl}</dl></details>`;
 }
 function renderDeg(reset){
   if(reset) dShown=40;
   const q=$('#dq').value.trim(), i=$('#dinst').value, c=$('#dcat').value, g=$('#dreg').value, hide=$('#dhide').checked, ct=$('#dcontact').checked;
   const res=D['תארים'].filter(r=>(!hide||r['סטטוס']!=='לא קיים במוסד')&&(!i||r['מוסד']===i)&&(!c||r['קטגוריה']===c)&&(!g||regOf(r['מזהה מוסד'])===g)&&(!ct||r['קשר: רמת פירוט']==='תואר')&&(!q||(r['תחום לימוד']+' '+r['מוסד']+' '+(r['קטגוריה']||'')).includes(q)));
-  $('#dcount').textContent=res.length?`${res.length} תארים`:'לא נמצאו תארים. נסו מילת חיפוש אחרת או הסירו סינון.';
+  const G=myGrades();
+  res.forEach(r=>{r._adm=null});
+  if(G){res.forEach(r=>{if(r['סטטוס']==='לא קיים במוסד')return;try{r._adm=window.KivunAdmit.evaluateAdmission(r,{finalAvg:G.avg,mathU:5,hasPhysics5:true},G.psy)}catch(e){}});
+    const ORD={good:0,mid:1,none:2,hard:3};res.sort((a,b)=>(a._adm?ORD[a._adm.status]:4)-(b._adm?ORD[b._adm.status]:4));}
+  const nGood=G?res.filter(r=>r._adm&&r._adm.status==='good').length:0;
+  $('#dcount').textContent=res.length?`${res.length} תארים`+(G?`, ב-${nGood} מהם סיכוי טוב לפי הסף של השנה שעברה`:''):'לא נמצאו תארים. נסו מילת חיפוש אחרת או הסירו סינון.';
   $('#dlist').innerHTML=res.slice(0,dShown).map(degRow).join('');
   $('#dmore').hidden=res.length<=dShown;
 }
+// הציונים שלי: נשמרים בדפדפן ומשותפים עם השאלון
+const CH_LBL={good:'סיכוי טוב',mid:'גבולי',hard:'קשה',none:'צריך לבדוק'};
+function myGrades(){const a=Number($('#gAvg').value),p=$('#gNoPsy').checked?0:Number($('#gPsy').value)||0;if(!(a>=40&&a<=127))return null;return{avg:a,psy:p>=200&&p<=800?p:0}}
+const KS={get(){try{return JSON.parse(localStorage.getItem('kivun_profile_v1')||'{}')||{}}catch(e){return{}}},set(p){try{localStorage.setItem('kivun_profile_v1',JSON.stringify(Object.assign(this.get(),p)))}catch(e){}}};
+{const ks=KS.get();if(ks.avg)$('#gAvg').value=ks.avg;if(ks.psy)$('#gPsy').value=ks.psy;if(ks.noPsy)$('#gNoPsy').checked=true;}
+['#gAvg','#gPsy','#gNoPsy'].forEach(s=>$(s).addEventListener('input',()=>{const G=myGrades();KS.set({avg:G?G.avg:'',psy:G?G.psy:'',noPsy:$('#gNoPsy').checked});
+  $('#gNote').textContent=G?'הסיכוי מחושב לפי נוסחת הסכם של כל מוסד והסף של השנה שעברה, בהנחה שיש לכם את מקצועות החובה. זה לא מבטיח קבלה – לפרטים פתחו את התואר.':'הזינו ציונים, ובכל תואר יופיע הסיכוי שלכם לפי הסף של השנה שעברה. התארים ימוינו מהסיכוי הגבוה לנמוך.';renderDeg(true)}));
 ['#dq','#dinst','#dcat','#dreg','#dhide','#dcontact'].forEach(s=>$(s).addEventListener('input',()=>renderDeg(true)));
 $('#dmore').addEventListener('click',()=>{dShown+=60;renderDeg()});
 // institutions
