@@ -1,16 +1,20 @@
 /* כיוון – תפריט אחיד לכל העמודים */
 (function () {
   const here = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
-  const TOOLS = [
-    ['compare.html', 'השוואת תחומים', 'שכר ותעסוקה אחרי התואר, 2–3 תחומים בטבלה'],
-    ['checklist.html', 'רשימת בדיקה להחלטה', 'מה לבדוק לפני שבוחרים תואר – להורדה'],
+  // ניווט לפי מה שרוצים לעשות: למצוא מידע, או להחליט בין אפשרויות
+  const FIND = [
+    ['data.html', 'מאגר התארים', 'תנאי קבלה, שכר לימוד ואנשי קשר בכל מוסד'],
     ['curricula.html', 'תוכניות לימודים', 'קורסים לפי שנים, השוואה בין מוסדות'],
     ['combos.html', 'שילובי תארים', 'אילו חוגים אפשר ללמוד יחד, תארים כפולים'],
-    ['finance.html', 'סימולטור פיננסי', 'כמה יעלה התואר ומה מכסה אותו'],
     ['transit.html', 'זמני נסיעה', 'תחבורה ציבורית, קווים וחניונים'],
   ];
+  const DECIDE = [
+    ['compare.html', 'השוואת תחומים', 'שכר ותעסוקה אחרי התואר, 2–3 תחומים בטבלה'],
+    ['finance.html', 'כמה זה יעלה', 'סימולטור: עלות התואר ומה מכסה אותה'],
+    ['checklist.html', 'רשימת בדיקה להחלטה', 'מה לבדוק לפני שבוחרים תואר – להורדה'],
+  ];
+  const TOOLS = FIND.concat(DECIDE);
   const cur = f => (here === f ? ' aria-current="page"' : '');
-  const toolCur = TOOLS.some(t => t[0] === here) || here === 'data.html';
   const COMPASS = '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="27" fill="none" stroke="currentColor" stroke-width="3.2"/><path d="M32 5v54M5 32h54" stroke="currentColor" stroke-width="1.6" opacity=".55"/><path d="M32 9l6.5 23h-13z" fill="#E8761A"/><path d="M32 55l-6.5-23h13z" fill="currentColor"/><circle cx="32" cy="32" r="2.6" fill="#fff" stroke="currentColor" stroke-width="1.4"/></svg>';
   window.KIVUN_COMPASS = COMPASS;
   const h = document.createElement('header');
@@ -20,9 +24,11 @@
     <button class="kv-burger" type="button" aria-expanded="false" aria-controls="kvNav" aria-label="תפריט">☰</button>
     <nav class="kv-nav" id="kvNav" aria-label="ניווט ראשי">
       <a href="index.html"${here === 'index.html' ? ' aria-current="page"' : ''}>מה ללמוד</a>
+      <div class="kv-dd${FIND.some(t => t[0] === here) ? ' cur' : ''}"><button type="button" aria-expanded="false">למצוא מידע</button>
+        <div class="kv-menu">${FIND.map(t => `<a href="${t[0]}"${cur(t[0])}>${t[1]}<small>${t[2]}</small></a>`).join('')}</div></div>
+      <div class="kv-dd${DECIDE.some(t => t[0] === here) ? ' cur' : ''}"><button type="button" aria-expanded="false">להחליט</button>
+        <div class="kv-menu">${DECIDE.map(t => `<a href="${t[0]}"${cur(t[0])}>${t[1]}<small>${t[2]}</small></a>`).join('')}</div></div>
       <a href="grad.html"${cur('grad.html')}>תואר שני</a>
-      <div class="kv-dd${toolCur ? ' cur' : ''}"><button type="button" aria-expanded="false">כלים ומידע</button>
-        <div class="kv-menu">${TOOLS.map(t => `<a href="${t[0]}"${cur(t[0])}>${t[1]}<small>${t[2]}</small></a>`).join('')}<a href="data.html"${cur('data.html')}>מאגר הנתונים<small>תארים, מוסדות, מלגות, מחיה ואנשי קשר</small></a></div></div>
     </nav>
     <a class="kv-cta" href="index.html#quiz">לשאלון ההתאמה</a></div>`;
   const old = document.querySelector('header.top');
@@ -81,10 +87,11 @@
   }
   const burger = h.querySelector('.kv-burger');
   burger.addEventListener('click', () => { const o = h.classList.toggle('open'); burger.setAttribute('aria-expanded', o); });
-  const dd = h.querySelector('.kv-dd'), ddb = dd.querySelector('button');
-  ddb.addEventListener('click', e => { e.stopPropagation(); const o = dd.classList.toggle('open'); ddb.setAttribute('aria-expanded', o); });
-  document.addEventListener('click', () => { dd.classList.remove('open'); ddb.setAttribute('aria-expanded', 'false'); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') { dd.classList.remove('open'); h.classList.remove('open'); } });
+  const dds = [...h.querySelectorAll('.kv-dd')];
+  const closeDd = except => dds.forEach(d => { if (d !== except) { d.classList.remove('open'); d.querySelector('button').setAttribute('aria-expanded', 'false'); } });
+  dds.forEach(dd => { const ddb = dd.querySelector('button'); ddb.addEventListener('click', e => { e.stopPropagation(); closeDd(dd); const o = dd.classList.toggle('open'); ddb.setAttribute('aria-expanded', o); }); });
+  document.addEventListener('click', () => closeDd());
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeDd(); h.classList.remove('open'); } });
   const SKEY = 'kivun_profile_v1';
   window.KivunState = {
     get() {

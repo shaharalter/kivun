@@ -473,7 +473,7 @@ body.cmp-on{padding-bottom:120px}
 
   <!-- שלב 2: העדפות וסינונים -->
   <div class="step" data-step="2">
-    <h2>3. מה חשוב לך, ומה ממש לא מתאים</h2>
+    <h2>3. מה חשוב לך, ומה ממש לא מתאים (לא חובה)</h2>
     <p class="hint">מה חשוב לך בעבודה (1 = לא חשוב, 5 = חשוב מאוד):</p>
     <div id="quizV"></div>
     <p class="hint" style="margin-top:22px">וחמש שאלות שמסננות תחומים שלא יתאימו, גם אם הם נשמעים מעניינים:</p>
@@ -488,7 +488,7 @@ body.cmp-on{padding-bottom:120px}
 
   <!-- שלב 3: תעודת הבגרות -->
   <div class="step" data-step="3">
-    <h2>4. תעודת הבגרות (שלב חובה)</h2>
+    <h2>4. תעודת הבגרות</h2>
     <p class="hint">כדי שנוכל לחשב סיכויי קבלה אמיתיים, הזינו את ממוצע הבגרות המשוקלל שלכם או מלאו את ציוני המקצועות לחישוב אוטומטי.</p>
 
     <div class="field">
@@ -551,7 +551,7 @@ body.cmp-on{padding-bottom:120px}
 
   <!-- שלב 4: פסיכומטרי, רמות אנגלית ומכינה -->
   <div class="step" data-step="4">
-    <h2>5. פסיכומטרי, רמות אנגלית ומכינה (שלב חובה)</h2>
+    <h2>5. פסיכומטרי, רמות אנגלית ומכינה</h2>
     <p class="hint">הזינו ציון פסיכומטרי או סמנו „עוד לא נבחנתי בפסיכומטרי” כדי להמשיך הלאה.</p>
     <label class="check"><input type="checkbox" id="noPsy"> <strong>עוד לא נבחנתי בפסיכומטרי</strong> (הציגו לי מסלולי בגרות בלבד / מכינה)</label>
     <div id="psyFields" style="margin-top:14px">
@@ -588,7 +588,7 @@ body.cmp-on{padding-bottom:120px}
 
   <!-- שלב 5: צביון, רמה דתית והסבר על מוסד מתוקצב/מסובסד -->
   <div class="step" data-step="5">
-    <h2>6. צביון, רמה דתית ותקציב שכר לימוד</h2>
+    <h2>6. צביון ותקציב (לא חובה – אפשר גם לסנן בתוצאות)</h2>
     <p class="hint">סמנו מה הרקע שלכם, ובחרו עד כמה השיקול הזה מרכזי עבורכם.</p>
 
     <div class="field">
@@ -637,7 +637,7 @@ body.cmp-on{padding-bottom:120px}
 
   <!-- שלב 6: מיקום, יישובים ואימות שגיאות כתיב -->
   <div class="step" data-step="6">
-    <h2>7. מיקום, תחבורה ומגורים</h2>
+    <h2>7. מיקום ומגורים (לא חובה – אפשר גם לסנן בתוצאות)</h2>
     <p class="hint">הזינו מאיפה אתם יוצאים (עיר, יישוב קהילתי, מושב או קיבוץ) – המערכת תזהה את המקום ותבדוק שאין שגיאת כתיב.</p>
 
     <div class="field">
@@ -675,7 +675,7 @@ body.cmp-on{padding-bottom:120px}
 
     <!-- שלב 7: שירות צבאי ומלגות מוכרות -->
   <div class="step" data-step="7">
-    <h2>8. שירות צבאי ומלגות מוכרות</h2>
+    <h2>8. שירות צבאי ומלגות (לא חובה)</h2>
     <p class="hint">סמנו מה רלוונטי אליכם – ונחשב אוטומטית את הפיקדון, מענק השחרור והמלגות.</p>
 
     <div class="field">
@@ -704,7 +704,7 @@ body.cmp-on{padding-bottom:120px}
 
   <!-- שלב 8: אורח חיים ותמיכה -->
   <div class="step" data-step="8">
-    <h2>9. אורח חיים ותמיכה</h2>
+    <h2>9. אורח חיים ותמיכה (לא חובה)</h2>
     <p class="hint">פרטים אחרונים להתאמת מעונות, שותפים והנגשה אקדמית.</p>
     <div class="field">
       <span class="lbl">איזו אווירה בדירה מתאימה לכם?</span>
@@ -739,6 +739,7 @@ body.cmp-on{padding-bottom:120px}
     <button class="btn ghost" id="backBtn" type="button">חזרה</button>
     <div class="nav-right">
       <button class="btn ghost" id="finishNowBottom" type="button">סיים וצפה בתוצאות</button>
+      <button class="btn ghost hidden" id="morePrefs" type="button">עוד העדפות: צביון, מיקום, מלגות (לא חובה)</button>
       <button class="btn" id="nextBtn" type="button">המשך לשלב הבא</button>
     </div>
   </div>
@@ -1039,6 +1040,10 @@ body.cmp-on{padding-bottom:120px}
     os: 'any'
   };
 
+  // רשימה שמורה ("מעניין") ותחומים שהוסתרו ("לא בשבילי") – בדפדפן הזה בלבד
+  const lsGet = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k) || 'null'); return Array.isArray(v) ? v : d; } catch (e) { return d; } };
+  const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const SHORT_KEY = 'kivun_short', EXCL_KEY = 'kivun_excl';
   // --- שאלון ההתאמה ---
   // ===== שאלון התאמה (גרסה 3): שאלות ישירות שמצביעות על משפחות תחומים – בלי טיפוסי אישיות =====
   // כל תשובה מוסיפה נקודות למשפחות תחומים לפי משקל. התחום מקבל ציון לפי המשפחות שהוא שייך אליהן.
@@ -1834,7 +1839,8 @@ body.cmp-on{padding-bottom:120px}
     qsa('#progress span').forEach((sp, i) => sp.classList.toggle('on', i <= STATE.step));
     $('stepnum').textContent = `שלב ${STATE.step + 1} מתוך ${TOTAL_STEPS}`;
     $('backBtn').style.visibility = STATE.step === 0 ? 'hidden' : 'visible';
-    $('nextBtn').textContent = STATE.step === TOTAL_STEPS - 1 ? 'הצג את התוכנית שלי' : 'המשך לשלב הבא';
+    $('nextBtn').textContent = STATE.step === TOTAL_STEPS - 1 || STATE.step === 4 ? 'לתוצאות' : 'המשך לשלב הבא';
+    if ($('morePrefs')) $('morePrefs').classList.toggle('hidden', STATE.step !== 4);
     $('err').textContent = '';
     if (!$('wizard').classList.contains('hidden')) navPush('#step-' + (STATE.step + 1));
     window.scrollTo({ top: Math.max(0, $('wizard').getBoundingClientRect().top + window.scrollY - 70), behavior: 'smooth' });
@@ -1921,7 +1927,7 @@ body.cmp-on{padding-bottom:120px}
   $('backBtn').addEventListener('click', () => showStep(STATE.step - 1));
   $('nextBtn').addEventListener('click', () => {
     if (!validateCurrentStep()) return;
-    if (STATE.step < TOTAL_STEPS - 1) showStep(STATE.step + 1);
+    if (STATE.step < TOTAL_STEPS - 1 && STATE.step !== 4) showStep(STATE.step + 1);
     else buildResults();
   });
 
@@ -1935,6 +1941,7 @@ body.cmp-on{padding-bottom:120px}
   $('finishNowBottom').addEventListener('click', tryFinishNow);
   $('shortResults').addEventListener('click', tryFinishNow);
   $('shortRefine').addEventListener('click', () => showStep(1));
+  $('morePrefs').addEventListener('click', () => { if (validateCurrentStep()) showStep(5); });
 
   // --- מנוע התאמה ותוצאות ---
   const CUR_AVAIL = {"haifa": ["אמנות", "ביולוגיה", "גאוגרפיה", "היסטוריה", "הפרעות בתקשורת", "חינוך ולמידה", "חינוך מיוחד", "כלכלה", "מדעי היהדות, תנ״ך ותלמוד", "מדעי המחשב", "מדעי הנתונים", "מוזיקה", "מזרח תיכון ואסלאם", "מנהל עסקים", "מערכות מידע", "מתמטיקה", "סוציולוגיה ואנתרופולוגיה", "סיעוד", "ספרות", "ספרות ושפה אנגלית", "עבודה סוציאלית", "פיזיותרפיה", "פילוסופיה", "פסיכולוגיה", "קרימינולוגיה", "ריפוי בעיסוק", "שפה וספרות ערבית", "תקשורת"], "technion": ["אדריכלות", "ביוטכנולוגיה", "ביולוגיה", "הוראה בחטיבה ובתיכון", "הנדסה אזרחית", "הנדסה ביו-רפואית", "הנדסה כימית", "הנדסת אווירונאוטיקה וחלל", "הנדסת חומרים", "הנדסת חשמל ואלקטרוניקה", "הנדסת מכונות", "הנדסת תוכנה", "הנדסת תעשייה וניהול", "כימיה", "מדעי המחשב", "מדעי הנתונים", "מערכות מידע", "מתמטיקה", "פיזיקה", "רפואה"], "bgu": ["ביוטכנולוגיה", "ביולוגיה", "גאוגרפיה", "היסטוריה", "הנדסה אזרחית", "הנדסה ביו-רפואית", "הנדסה כימית", "הנדסת חומרים", "הנדסת חשמל ואלקטרוניקה", "הנדסת מכונות", "הנדסת תוכנה", "הנדסת תעשייה וניהול", "חינוך ולמידה", "חשבונאות", "כימיה", "כלכלה", "מדע המדינה ויחסים בינלאומיים", "מדעי ההתנהגות", "מדעי היהדות, תנ״ך ותלמוד", "מדעי המחשב", "מדעי הנתונים", "מדעי הסביבה וכדור הארץ", "מזרח תיכון ואסלאם", "מנהל עסקים", "מערכות מידע", "מתמטיקה", "סוציולוגיה ואנתרופולוגיה", "ספרות", "ספרות ושפה אנגלית", "עבודה סוציאלית", "פיזיותרפיה", "פיזיקה", "פילוסופיה", "פסיכולוגיה", "רוקחות", "רפואת חירום (פרמדיק)", "תקשורת"], "tau": ["אדריכלות", "אמנות", "ביולוגיה", "היסטוריה", "הנדסה ביו-רפואית", "הנדסת חומרים", "הנדסת חשמל ואלקטרוניקה", "הנדסת מכונות", "הנדסת תעשייה וניהול", "הפרעות בתקשורת", "חינוך ולמידה", "חשבונאות", "כימיה", "כלכלה", "מדע המדינה ויחסים בינלאומיים", "מדעי היהדות, תנ״ך ותלמוד", "מדעי המוח", "מדעי המחשב", "מדעי הנתונים", "מדעי הסביבה וכדור הארץ", "מוזיקה", "מזרח תיכון ואסלאם", "מנהל עסקים", "משפטים", "מתמטיקה", "סוציולוגיה ואנתרופולוגיה", "סיעוד", "ספרות", "ספרות ושפה אנגלית", "עבודה סוציאלית", "פיזיותרפיה", "פיזיקה", "פילוסופיה", "פסיכולוגיה", "קולנוע וטלוויזיה", "ריפוי בעיסוק", "רפואה", "רפואת שיניים", "שפה וספרות ערבית", "תיאטרון"], "huji": ["ביולוגיה", "גאוגרפיה", "היסטוריה", "הנדסת חשמל ואלקטרוניקה", "חינוך ולמידה", "חקלאות ומדעי הצמח", "חשבונאות", "כימיה", "כלכלה", "מדע המדינה ויחסים בינלאומיים", "מדעי היהדות, תנ״ך ותלמוד", "מדעי המוח", "מדעי המחשב", "מדעי הנתונים", "מדעי הסביבה וכדור הארץ", "מזרח תיכון ואסלאם", "מנהל עסקים", "משפטים", "מתמטיקה", "סוציולוגיה ואנתרופולוגיה", "סיעוד", "ספרות", "ספרות ושפה אנגלית", "עבודה סוציאלית", "פיזיקה", "פילוסופיה", "פסיכולוגיה", "קרימינולוגיה", "רוקחות", "ריפוי בעיסוק", "רפואה", "רפואת שיניים", "שפה וספרות ערבית", "תזונה", "תקשורת"]};
@@ -2631,6 +2638,7 @@ body.cmp-on{padding-bottom:120px}
     const COL = { good: 'var(--green)', mid: 'var(--orange)', none: 'var(--mustard)', hard: 'var(--hard)' };
     const PILL = { good: ['g', 'סיכוי קבלה גבוה'], mid: ['o', 'גבולי'], none: ['y', 'יש לבדוק תנאים'], hard: ['', 'מתחת לסף'] };
     const noGrades = !getComputedBagrut().finalAvg;
+    const short = lsGet(SHORT_KEY, []);
     const cards = recTop.map(r => {
       const fit = noProfile ? null : r.fit;
       const top = recTop[0].fit || 1, rel = fit == null ? 0 : fit / top;
@@ -2641,7 +2649,8 @@ body.cmp-on{padding-bottom:120px}
       return `<article class="v2-rec">
         ${noGrades ? '' : `<span class="kv-pill ${pl[0]}">${pl[1]}</span>`}<div class="v2-rec-body"><div><h3>${esc(r.field)}</h3><p class="v2-inst">${esc(r.best.d['מוסד'])}</p><p class="lbl">${fit == null ? 'התאמה: ענו על השאלון' : 'התאמה לתשובות שלך'}</p></div>${tier ? `<div class="v3-tier t${tier[1]}" title="ציון התאמה ${fit} (יחסית לתחום המוביל אצלך)"><span class="dots">${'●'.repeat(tier[1])}${'○'.repeat(3 - tier[1])}</span><b>${tier[0]}</b></div>` : ''}</div>
         ${why.length ? `<ul class="v3-why">${why.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
-        <div class="v2-rec-foot"><button type="button" class="plan-housing-btn" data-cidx="${ci}">תנאים, תוכנית לימודים ופרטים</button></div></article>`;
+        <div class="v2-rec-foot"><button type="button" class="plan-housing-btn" data-cidx="${ci}">תנאים, תוכנית לימודים ופרטים</button>
+          <span class="v3-fb"><button type="button" class="v3-like" data-f="${esc(r.field)}" aria-pressed="${short.includes(r.field)}">${short.includes(r.field) ? '★ ברשימה שלי' : '☆ מעניין'}</button><button type="button" class="v3-nope" data-f="${esc(r.field)}">לא בשבילי</button></span></div></article>`;
     }).join('');
     if (!cards && !side) return '';
     return `<div class="v2-match" style="margin:18px 0 8px${side ? '' : ';grid-template-columns:1fr'}"><div><div class="v2-sec-h"><div><h2>מומלצים עבורך</h2><p>לפי התשובות שלך ונתוני הקבלה</p></div>${recTop.length > 1 ? `<a class="kv-btn-n v3-cmp-btn" href="compare.html?f=${encodeURIComponent(recTop.slice(0, 3).map(r => r.field).join('|'))}">השוואה בין התחומים ⚖️</a>` : ''}</div><div class="v2-recs">${cards}</div>
@@ -2688,7 +2697,8 @@ body.cmp-on{padding-bottom:120px}
     scoredFields.forEach(x => { if (chosenFields.has(x.field) && must.length < 4) must.push(x); });
     [...STATE.interests].forEach(cat => { const top = scoredFields.filter(x => x.cat === cat).slice(0, 3); top.forEach(x => { if (!must.includes(x) && must.length < 6) must.push(x); }); });
     must.sort((a, b) => b.score - a.score);
-    const topFields = [...must, ...scoredFields.filter(x => !must.includes(x))].slice(0, Math.max(6, must.length));
+    const excl = lsGet(EXCL_KEY, []);
+    const topFields = [...must, ...scoredFields.filter(x => !must.includes(x))].filter(x => !excl.includes(x.field)).slice(0, Math.max(6, must.length));
     scoredFields.length = 0; scoredFields.push(...topFields);
 
     const svc = $('svc').value;
@@ -2744,6 +2754,11 @@ body.cmp-on{padding-bottom:120px}
         });
       }
 
+      if (STATE.locWeight === 3 && $('homeCity').value.trim()) {
+        const near = options.filter(d => { const inst = DB.institutions.find(x => x['מזהה'] === d['מזהה מוסד']); const tb = transitBest(inst), km = instDistanceKm(inst);
+          return tb ? tb.dur <= 75 : km != null ? km <= 45 : true; });
+        options = near;
+      }
       const rankItem = (d, isFallback = false) => {
         const inst = DB.institutions.find(x => x['מזהה'] === d['מזהה מוסד']) || {};
         const adm = evaluateAdmission(d, bag, psy);
@@ -2813,7 +2828,21 @@ body.cmp-on{padding-bottom:120px}
       `;
     });
 
-    html = html.replace('<!--KVSUM-->', resultsSummaryHtml(prof, noProfile, topCodes, recTop, cardRegistry)).replace('<!--KVALL-->', `<h2 class="res-all-h">כל התחומים והמוסדות</h2><p class="meta">לחצו על תחום כדי לראות את המוסדות, את הסיכוי שלך בכל אחד ומה צריך כדי להתקבל.</p>`);
+    const segF = (grp, cur, opts) => `<div class="rf-seg" role="group">${opts.map(([v, t]) => `<button type="button" data-rf="${grp}" data-v="${v}" aria-pressed="${String(cur) === String(v)}">${t}</button>`).join('')}</div>`;
+    const relCur = STATE.relWeight === 3 ? STATE.relLevel : 'any';
+    const shortL = lsGet(SHORT_KEY, []), exclL = lsGet(EXCL_KEY, []);
+    const filtersHtml = `<section class="res-filters" aria-label="סינון המוסדות">
+      ${shortL.length ? `<div class="rf-short"><b>הרשימה שלי:</b> ${shortL.map(f => `<span class="kv-pill">${esc(f)}</span>`).join(' ')} ${shortL.length > 1 ? `<a class="kv-btn-n v3-cmp-btn" href="compare.html?f=${encodeURIComponent(shortL.slice(0, 3).join('|'))}">השוואה ⚖️</a>` : ''}</div>` : ''}
+      ${exclL.length ? `<p class="rf-excl">הסתרת: ${exclL.map(f => `<button type="button" class="rf-unhide" data-f="${esc(f)}" title="להחזיר">${esc(f)} ↺</button>`).join(' ')}</p>` : ''}
+      <h3>לסנן את המוסדות</h3>
+      <div class="rf-row"><span class="rf-l">צביון</span>${segF('rel', relCur, [['any', 'לא משנה'], ['secular', 'חילוני'], ['religious', 'דתי או מעורב'], ['haredi', 'מתאים לחרדים']])}</div>
+      <div class="rf-row"><span class="rf-l">סוג מוסד</span>${segF('type', STATE.type, [['any', 'הכל'], ['uni', 'אוניברסיטה'], ['col', 'מכללה']])}</div>
+      <div class="rf-row"><span class="rf-l">שכר לימוד</span>${segF('budget', STATE.budgetWeight === 3 ? 3 : 0, [['0', 'הכל'], ['3', 'רק מסובסד (כ-12,200 ₪ לשנה)']])}</div>
+      <div class="rf-row"><span class="rf-l">מרחק</span>${segF('loc', STATE.locWeight >= 3 ? 3 : STATE.locWeight >= 2 ? 2 : 0, [['0', 'כל הארץ'], ['2', 'עדיפות לקרוב'], ['3', 'רק עד כשעה מהבית']])}
+        <label class="rf-city">מאיפה יוצאים? <input type="text" id="rfCity" list="cityList" value="${esc($('homeCity').value)}" placeholder="למשל: אלקנה"></label></div>
+      ${STATE.locWeight >= 2 && !$('homeCity').value.trim() ? '<p class="rf-note">כדי לסנן לפי מרחק צריך לכתוב מאיפה יוצאים.</p>' : ''}
+    </section>`;
+    html = html.replace('<!--KVSUM-->', resultsSummaryHtml(prof, noProfile, topCodes, recTop, cardRegistry)).replace('<!--KVALL-->', filtersHtml + `<h2 class="res-all-h">כל התחומים והמוסדות</h2><p class="meta">לחצו על תחום כדי לראות את המוסדות, את הסיכוי שלך בכל אחד ומה צריך כדי להתקבל.</p>`);
     html += `<div class="res-bottom"><h3>הנתונים שהזנת</h3>
       <div class="stats">
         <div class="stat"><span>ממוצע בגרות משוקלל</span><b>${bag.finalAvg || 'טרם הוזן'}</b></div>
@@ -2840,6 +2869,21 @@ body.cmp-on{padding-bottom:120px}
     if (!/^#r=/.test(location.hash)) navPush('#results');
     try { localStorage.setItem(DRAFT_KEY, JSON.stringify({ snap: snapshotState(), step: STATE.step || 0, t: Date.now() })); } catch (e) {}
 
+    // סינונים בתוצאות: מעדכנים את אותם כפתורים בשאלון (כדי שהמצב יישמר) ובונים מחדש
+    const pressSeg = (grp, v) => { const b = document.querySelector(`.seg[data-group="${grp}"] button[data-v="${v}"]`); if (b) b.click(); };
+    const keepY = () => { const y = window.scrollY; requestAnimationFrame(() => window.scrollTo(0, y)); };
+    qsa('[data-rf]', $('results')).forEach(b => b.addEventListener('click', () => {
+      const g = b.dataset.rf, v = b.dataset.v;
+      if (g === 'rel') { if (v === 'any') pressSeg('relWeight', '0'); else { pressSeg('relLevel', v); pressSeg('relWeight', '3'); } }
+      if (g === 'type') pressSeg('type', v);
+      if (g === 'budget') pressSeg('budgetWeight', v === '3' ? '3' : '0');
+      if (g === 'loc') pressSeg('locWeight', v);
+      buildResults(); keepY();
+    }));
+    if ($('rfCity')) $('rfCity').addEventListener('change', e => { const h = $('homeCity'); h.value = e.target.value.trim(); h.dispatchEvent(new Event('input', { bubbles: true })); h.dispatchEvent(new Event('change', { bubbles: true })); buildResults(); keepY(); });
+    qsa('.v3-like', $('results')).forEach(b => b.addEventListener('click', () => { const f = b.dataset.f; const L = lsGet(SHORT_KEY, []); lsSet(SHORT_KEY, L.includes(f) ? L.filter(x => x !== f) : [...L, f]); buildResults(); keepY(); }));
+    qsa('.v3-nope', $('results')).forEach(b => b.addEventListener('click', () => { const f = b.dataset.f; const L = lsGet(EXCL_KEY, []); if (!L.includes(f)) lsSet(EXCL_KEY, [...L, f]); lsSet(SHORT_KEY, lsGet(SHORT_KEY, []).filter(x => x !== f)); buildResults(); keepY(); }));
+    qsa('.rf-unhide', $('results')).forEach(b => b.addEventListener('click', () => { lsSet(EXCL_KEY, lsGet(EXCL_KEY, []).filter(x => x !== b.dataset.f)); buildResults(); keepY(); }));
     qsa('.cmp-box', $('results')).forEach(box => {
       box.addEventListener('change', () => {
         const entry = cardRegistry[Number(box.dataset.cidx)];
