@@ -2342,6 +2342,40 @@ body.cmp-on{padding-bottom:120px}
     },
   };
 
+  // ===== מצב בדיקה (?test=1): בודקים אמיתיים מסמנים מה הם לומדים בפועל ושולחים קוד =====
+  try { if (new URLSearchParams(location.search).get('test') === '1') sessionStorage.setItem('kvTest', '1'); } catch (e) {}
+  const isTestMode = () => { try { return sessionStorage.getItem('kvTest') === '1'; } catch (e) { return false; } };
+  function renderTestPanel() {
+    if (!isTestMode() || !$('results')) return;
+    const old = $('kvTestPanel'); if (old) old.remove();
+    const rank = (window.KV_LAST_RANK || []).map(x => x[0]);
+    const fields = Object.keys(FIELD_DIMS).sort((a, b) => a.localeCompare(b, 'he'));
+    const box = document.createElement('section'); box.id = 'kvTestPanel'; box.className = 'kv-test';
+    box.innerHTML = `<h2>מצב בדיקה: תודה שאת/ה עוזר/ת!</h2>
+      <p>שלוש שאלות קצרות, ואז שולחים לשחר בוואטסאפ. לא נשלחים ציונים או פרטים אישיים – רק התשובות לשאלון.</p>
+      <label>מה את/ה לומד/ת בפועל (או למדת)?<select id="tfField"><option value="">— בחירה —</option>${fields.map(f => `<option>${esc(f)}</option>`).join('')}<option value="אחר">תחום אחר</option><option value="לא לומד">עוד לא לומד/ת</option></select></label>
+      <label>אם היית בוחר/ת היום מחדש – היית לומד/ת את אותו תחום?<select id="tfAgain"><option value="">— בחירה —</option><option value="yes">כן</option><option value="maybe">לא בטוח/ה</option><option value="no">לא</option></select></label>
+      <label>עד כמה התוצאות מרגישות לך נכונות? (1–5)<select id="tfScore"><option value="">— בחירה —</option>${[1, 2, 3, 4, 5].map(v => `<option>${v}</option>`).join('')}</select></label>
+      <label>שאלה שהייתה לא ברורה, או משהו שהפריע (לא חובה)<textarea id="tfNote" maxlength="300" rows="2"></textarea></label>
+      <p id="tfRank" class="kv-test-rank" role="status"></p>
+      <div class="kv-test-actions"><a class="kv-btn-o" id="tfWa" href="#" target="_blank" rel="noopener">שליחה לשחר בוואטסאפ</a><button type="button" class="kv-btn-n" id="tfCopy">העתקת ההודעה</button></div>`;
+    $('results').prepend(box);
+    const ids = [...QUIZ_A, ...QUIZ_B, ...QUIZ_D, ...QUIZ_V, ...QUIZ_C].map(x => x.id);
+    const msg = () => {
+      const a = {}; ids.forEach(id => { if (STATE.answers[id]) a[id] = STATE.answers[id]; });
+      const payload = { v: 4, f: $('tfField').value, g: $('tfAgain').value, s: $('tfScore').value, n: $('tfNote').value.trim().slice(0, 300), a, r: rank.slice(0, 5) };
+      const code = 'KV4:' + b64urlEncode(JSON.stringify(payload));
+      return `בדיקת שאלון כיוון\nתחום בפועל: ${payload.f || '—'}\nהייתי בוחר שוב: ${({ yes: 'כן', maybe: 'לא בטוח', no: 'לא' })[payload.g] || '—'}\nהתוצאות נכונות: ${payload.s || '—'}/5\nיצא לי: ${rank.slice(0, 3).join(', ')}\n${payload.n ? 'הערה: ' + payload.n + '\n' : ''}קוד: ${code}`;
+    };
+    const upd = () => {
+      const f = $('tfField').value, i = rank.indexOf(f);
+      $('tfRank').textContent = !f || f === 'אחר' || f === 'לא לומד' ? '' : i >= 0 ? `התחום שלך יצא במקום ${i + 1} מתוך ${rank.length}.` : 'התחום שלך לא נמצא בדירוג.';
+      $('tfWa').href = 'https://wa.me/?text=' + encodeURIComponent(msg());
+    };
+    ['tfField', 'tfAgain', 'tfScore', 'tfNote'].forEach(id => $(id).addEventListener('input', upd));
+    $('tfCopy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(msg()); $('tfCopy').textContent = '✓ הועתק'; } catch (e) { prompt('העתיקו:', msg()); } });
+    upd();
+  }
   // ===== שמירה ושיתוף התוצאות בקישור =====
   function snapshotState() {
     const st = {};
@@ -2576,7 +2610,7 @@ body.cmp-on{padding-bottom:120px}
       if (STATE.answers.c5 === 'no' && /^רפואה$|רפואת שיניים|אדריכלות/.test(f)) score -= 25;
       return { field: f, score, fit, cat: sample ? sample['קטגוריה'] : '' };
     }).sort((a, b) => b.score - a.score);
-    try { window.KV_LAST_RANK = scoredFields.slice(0, 10).map(x => [x.field, x.score, x.fit]); window.KV_LAST_PROF = prof; } catch (e) {}
+    try { window.KV_LAST_RANK = scoredFields.map(x => [x.field, x.score, x.fit]); window.KV_LAST_PROF = prof; } catch (e) {}
     // מה שבחרתם במפורש תמיד יופיע: תחומים שהקלדתם, והתחום המוביל בכל תחום עניין שסימנתם
     const must = [];
     scoredFields.forEach(x => { if (chosenFields.has(x.field) && must.length < 4) must.push(x); });
@@ -2751,6 +2785,7 @@ body.cmp-on{padding-bottom:120px}
     });
 
     $('shareBtn').addEventListener('click', shareResults);
+    renderTestPanel();
     $('icsBtn').addEventListener('click', () => downloadRegistrationIcs(cardRegistry));
     $('printBtn').addEventListener('click', () => window.print());
     $('editQuizBtn').addEventListener('click', () => {

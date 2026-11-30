@@ -343,3 +343,10 @@ body.kv-p-curricula{--c1:#2E9BFF;--c2:#FFB000;--c3:#14B89A;--c4:#F2559B;--c5:#6C
 @media (max-width:560px){.sc-row{grid-template-columns:1fr 1fr;grid-template-areas:"o o" "l r"}.sc-row .opts{grid-area:o}.sc-row .sc-end:first-child{grid-area:l}.sc-row .sc-end:last-child{grid-area:r}.q-scale .opt{width:46px;height:46px}}
 .q-scale .opt::before,.q-scale .opt::after,.q-pair .opt::before,.q-pair .opt::after{content:none !important;display:none !important}
 .q-scale .opt,.q-pair .opt{display:inline-grid !important;place-items:center;text-align:center;padding:0 !important;text-indent:0 !important}
+/* מצב בדיקה */
+.kv-test{background:var(--t-mint);border:var(--bw) solid var(--line);border-radius:18px;padding:16px 18px;margin:0 0 20px;box-shadow:var(--pop-s);display:grid;gap:10px}
+.kv-test h2{margin:0;font-size:1.25rem}.kv-test p{margin:0}
+.kv-test label{display:grid;gap:4px;font-weight:600;font-size:.92rem}
+.kv-test select,.kv-test textarea{padding:8px 10px;font:inherit;font-weight:400}
+.kv-test-rank{font-weight:700}
+.kv-test-actions{display:flex;flex-wrap:wrap;gap:10px}
