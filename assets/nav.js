@@ -29,6 +29,7 @@
       <div class="kv-dd${DECIDE.some(t => t[0] === here) ? ' cur' : ''}"><button type="button" aria-expanded="false">להחליט</button>
         <div class="kv-menu">${DECIDE.map(t => `<a href="${t[0]}"${cur(t[0])}>${t[1]}<small>${t[2]}</small></a>`).join('')}</div></div>
       <a href="grad.html"${cur('grad.html')}>תואר שני</a>
+      <a href="plan.html"${cur('plan.html')}>התוכנית שלי${(() => { try { const n = (JSON.parse(localStorage.getItem('kivun_short') || '[]') || []).length; return n ? ` <span class="kv-nav-n">${n}</span>` : ''; } catch (e) { return ''; } })()}</a>
     </nav>
     <a class="kv-cta" href="index.html#quiz">לשאלון ההתאמה</a></div>`;
   const old = document.querySelector('header.top');
@@ -56,7 +57,7 @@
   ICONS.compare = '<svg viewBox="0 0 40 34"><path d="M20 3v28M8 31h24M6 9h28" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M6 9l-4 10h8zM34 9l-4 10h8z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>';
   ICONS.checklist = '<svg viewBox="0 0 36 36"><rect x="3" y="3" width="30" height="30" rx="6" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9 13l3 3 5-6M9 24l3 3 5-6M21 13h7M21 24h7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   window.KIVUN_ICONS = ICONS;
-  const PAGES = { 'index.html': ['index', '01'], 'finance.html': ['finance', '02'], 'transit.html': ['transit', '03'], 'curricula.html': ['curricula', '04'], 'combos.html': ['combos', '05'], 'grad.html': ['grad', '06'], 'data.html': ['data', '07'], 'degree.html': ['degree', '08'], 'compare.html': ['compare', '09'], 'checklist.html': ['checklist', '10'] };
+  const PAGES = { 'index.html': ['index', '01'], 'finance.html': ['finance', '02'], 'transit.html': ['transit', '03'], 'curricula.html': ['curricula', '04'], 'combos.html': ['combos', '05'], 'grad.html': ['grad', '06'], 'data.html': ['data', '07'], 'degree.html': ['degree', '08'], 'compare.html': ['compare', '09'], 'checklist.html': ['checklist', '10'], 'plan.html': ['plan', '11'] };
   const pg = PAGES[here];
   const main = document.querySelector('main');
   if (pg) document.body.classList.add('kv-p-' + pg[0]);

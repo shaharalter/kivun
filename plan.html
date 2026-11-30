@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>התוכנית שלי – כיוון</title>
+<meta name="description" content="הרשימה הקצרה שלי: הסיכוי בכל מוסד, עלות, שכר בוגרים ומועדי הרשמה – במקום אחד, עם תרחישי מה אם.">
+<meta name="theme-color" content="#FFC93C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='27' fill='%23FFC93C' stroke='%2322184A' stroke-width='4'/%3E%3Cpath d='M32 9l6.5 23h-13z' fill='%2322184A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+.pl-sec{background:var(--surface);border:var(--bw,2px) solid var(--line);border-radius:18px;padding:16px 18px;margin:0 0 16px}
+.pl-sec h2{margin:0 0 6px;font-size:1.3rem}
+.pl-sec .sub{margin:0 0 12px;font-size:.92rem}
+.pl-row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.pl-row label{display:flex;align-items:center;gap:6px;font-size:.92rem}
+.pl-row input[type=number],.pl-row input[type=search]{padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--field,var(--surface));color:var(--ink);font:500 1rem var(--kv-body)}
+.pl-row input[type=number]{width:100px}
+.pl-row input[type=search]{min-width:0;flex:1 1 200px}
+.pl-btn{padding:8px 16px;border-radius:999px;border:var(--bw,2px) solid var(--line);background:var(--grape);color:#fff;font:700 .92rem var(--kv-body);cursor:pointer;text-decoration:none;display:inline-block}
+.pl-btn.ghost{background:var(--surface);color:var(--ink)}
+.pl-banner{padding:12px 16px;border-radius:14px;background:var(--sun-soft);border:2px solid var(--line);margin:0 0 14px}
+.pl-field{border:var(--bw,2px) solid var(--line);border-radius:18px;padding:14px 16px;margin:0 0 14px;background:var(--surface)}
+.pl-fh{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}
+.pl-fh h3{margin:0;font-size:1.25rem}
+.pl-tags{display:flex;flex-wrap:wrap;gap:6px}
+.pl-tag{padding:3px 10px;border-radius:999px;border:1.5px solid var(--line);font:600 .82rem var(--kv-body);background:var(--t-gray);color:var(--ink)}
+.pl-tag.t3{background:var(--t-mint)}.pl-tag.t2{background:var(--t-blue)}.pl-tag.t1{background:var(--t-peach)}
+.pl-x{border:0;background:none;color:var(--ink);font:600 .85rem var(--kv-body);cursor:pointer;text-decoration:underline}
+.pl-tbl{width:100%;border-collapse:collapse;margin-top:10px;font-size:.92rem}
+.pl-tbl th,.pl-tbl td{text-align:start;padding:8px 6px;border-bottom:1px solid var(--line-2,#e6e0d0);vertical-align:top}
+.pl-tbl th{font-size:.8rem;color:var(--ink);font-weight:700}
+.ch{display:inline-block;padding:1px 10px;border-radius:999px;border:1.5px solid var(--line);font:700 .78rem/1.6 var(--kv-body);color:var(--ink);white-space:nowrap}
+.ch.good{background:var(--t-mint)}.ch.mid{background:var(--t-peach)}.ch.hard{background:var(--t-gray)}.ch.none{background:var(--sun-soft)}
+.ch.up{outline:3px solid var(--grape);outline-offset:1px}
+.pl-more{margin-top:6px}
+.pl-wi .pl-row{margin:6px 0}
+.pl-wi input[type=range]{width:min(260px,60vw)}
+.pl-wi output{font:700 1rem var(--kv-display);min-width:3ch}
+.pl-wi-res{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--t-blue)}
+.pl-steps{margin:0;padding-inline-start:20px}
+.pl-steps li{margin:4px 0}
+.pl-steps li.done{text-decoration:line-through;opacity:.7}
+.pl-empty{padding:18px;border-radius:16px;border:2px dashed var(--line);text-align:center}
+.pl-acts{display:flex;flex-wrap:wrap;gap:8px}
+@media (max-width:600px){.pl-tbl .hide-m{display:none}}
+@media print{.kv-head,.pl-noprint,.pl-x,.pl-wi{display:none!important}.pl-sec,.pl-field{break-inside:avoid;box-shadow:none}body{background:#fff!important}}
+</style>
+<link rel="stylesheet" href="assets/kivun.css">
+<script src="assets/nav.js" defer></script>
+</head>
+<body>
+<main class="wrap" id="main">
+  <h1>התוכנית שלי</h1>
+  <p>התארים שסימנת, הסיכוי שלך בכל מוסד, כמה זה עולה ומתי נרשמים. הכול נשמר בדפדפן הזה בלבד.</p>
+  <div id="shared" class="pl-banner" hidden></div>
+
+  <section class="pl-sec" aria-labelledby="gH">
+    <h2 id="gH">הציונים שלי</h2>
+    <div class="pl-row">
+      <label>ממוצע בגרות משוקלל <input type="number" id="gAvg" min="40" max="127" step="0.1" inputmode="decimal" placeholder="למשל 102"></label>
+      <label>פסיכומטרי <input type="number" id="gPsy" min="200" max="800" step="1" inputmode="numeric" placeholder="למשל 640"></label>
+    </div>
+    <p class="sub" style="margin:8px 0 0">הסיכוי מחושב לפי נוסחת הסכם של כל מוסד והסף של השנה שעברה, בהנחה שיש לכם את מקצועות החובה. זה לא מבטיח קבלה.</p>
+  </section>
+
+  <section class="pl-sec" aria-labelledby="sH">
+    <h2 id="sH">הרשימה שלי</h2>
+    <form class="pl-row pl-noprint" id="addF">
+      <input type="search" id="addQ" list="fieldList" placeholder="להוסיף תחום, למשל: סיעוד" aria-label="להוסיף תחום לרשימה">
+      <button type="submit" class="pl-btn">הוספה</button>
+      <a class="pl-btn ghost" href="index.html#quiz">לא יודעים? לשאלון הקצר</a>
+    </form>
+    <datalist id="fieldList"></datalist>
+    <div id="list" style="margin-top:14px"></div>
+  </section>
+
+  <section class="pl-sec pl-wi" aria-labelledby="wH">
+    <h2 id="wH">מה אם אשפר?</h2>
+    <p class="sub">הזיזו כדי לראות אילו תארים ברשימה שלך נפתחים אם תשפרו ציון.</p>
+    <div class="pl-row"><label for="wP">פסיכומטרי</label><input type="range" id="wP" min="0" max="150" step="10" value="0"><output id="wPo">+0</output></div>
+    <div class="pl-row"><label for="wB">ממוצע בגרות</label><input type="range" id="wB" min="0" max="10" step="1" value="0"><output id="wBo">+0</output></div>
+    <div class="pl-wi-res" id="wRes" role="status"></div>
+  </section>
+
+  <section class="pl-sec" aria-labelledby="nH">
+    <h2 id="nH">הצעדים הבאים</h2>
+    <ol class="pl-steps" id="steps"></ol>
+  </section>
+
+  <section class="pl-sec pl-noprint" aria-labelledby="aH">
+    <h2 id="aH">לשמור ולשתף</h2>
+    <p class="sub">הקישור מחזיר בדיוק את הרשימה והציונים האלה, בכל מכשיר. אפשר לשלוח אותו לעצמכם, להורים או ליועצ/ת.</p>
+    <div class="pl-acts">
+      <button type="button" class="pl-btn" id="copyL">העתקת קישור</button>
+      <a class="pl-btn ghost" id="mailL" href="#">שליחה למייל</a>
+      <a class="pl-btn ghost" id="waL" href="#" target="_blank" rel="noopener">שליחה בוואטסאפ</a>
+      <button type="button" class="pl-btn ghost" id="icsL">מועדי הרשמה ליומן</button>
+      <button type="button" class="pl-btn ghost" id="printL">סיכום להדפסה (ליועץ/ת או להורים)</button>
+    </div>
+    <p id="msg" class="sub" role="status" style="margin-top:10px"></p>
+  </section>
+</main>
+<script src="assets/admit.js"></script>
+<script>
+(async function () {
+  const $ = id => document.getElementById(id);
+  const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const UNK = 'לא ידוע. יש לוודא ולבדוק';
+  const PK = 'kivun_profile_v1', SK = 'kivun_short';
+  const ls = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k) || 'null'); return v == null ? d : v; } catch (e) { return d; } };
+  const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const b64e = s => { const b = new TextEncoder().encode(s); let x = ''; b.forEach(c => x += String.fromCharCode(c)); return btoa(x).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+  const b64d = s => { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return new TextDecoder().decode(Uint8Array.from(atob(s), c => c.charCodeAt(0))); };
+
+  let raw = null;
+  try { raw = await (await fetch('data-lite.json')).json(); } catch (e) {}
+  if (!raw) { try { raw = await (await fetch('data.json')).json(); } catch (e) {} }
+  if (!raw) { $('list').innerHTML = '<p class="pl-empty" role="alert">טעינת המאגר נכשלה. נסו לרענן את העמוד.</p>'; return; }
+  let OUT = {}; try { OUT = (await (await fetch('outcomes/outcomes.json')).json()).fields || {}; } catch (e) {}
+  const DEG = (raw['תארים'] || []).filter(d => d['סטטוס'] !== 'לא קיים במוסד');
+  const INST = {}; (raw['מוסדות'] || []).forEach(i => INST[i['מזהה']] = i);
+  const FIELDS = [...new Set(DEG.map(d => d['תחום לימוד']))].sort((a, b) => a.localeCompare(b, 'he'));
+  $('fieldList').innerHTML = FIELDS.map(f => `<option value="${esc(f)}">`).join('');
+
+  // מצב: מהקישור (שותף איתי) או מהדפדפן
+  let shared = null;
+  const m = location.hash.match(/^#p=([\w-]+)/);
+  if (m) { try { const o = JSON.parse(b64d(m[1])); if (o && Array.isArray(o.s)) shared = { s: o.s.filter(f => FIELDS.includes(f)).slice(0, 8), a: Number(o.a) || '', p: Number(o.p) || '' }; } catch (e) {} }
+  const prof = ls(PK, {});
+  let S = shared ? shared.s.slice() : ls(SK, []).filter(f => FIELDS.includes(f));
+  if (shared) { $('gAvg').value = shared.a || ''; $('gPsy').value = shared.p || ''; }
+  else { if (prof.avg) $('gAvg').value = prof.avg; if (prof.psy) $('gPsy').value = prof.psy; }
+  if (shared) {
+    $('shared').hidden = false;
+    $('shared').innerHTML = 'זו תוכנית ששותפה איתך בקישור. שינויים כאן לא נשמרים אצלך. <button type="button" class="pl-btn" id="adopt">לשמור אותה אצלי</button>';
+    $('adopt').addEventListener('click', () => { lsSet(SK, S); const pr = ls(PK, {}); pr.avg = Number($('gAvg').value) || ''; pr.psy = Number($('gPsy').value) || ''; lsSet(PK, pr); history.replaceState(null, '', location.pathname); location.reload(); });
+  }
+  const save = () => { if (shared) return; lsSet(SK, S); const pr = ls(PK, {}); pr.avg = Number($('gAvg').value) || ''; pr.psy = Number($('gPsy').value) || ''; lsSet(PK, pr); };
+
+  const grades = (dp = 0, db = 0) => { const a = Number($('gAvg').value), p = Number($('gPsy').value) || 0; if (!(a >= 40 && a <= 127)) return null; return { avg: Math.min(127, a + db), psy: p ? Math.min(800, p + dp) : (dp ? 0 : 0) }; };
+  const evalD = (d, G) => { try { return KivunAdmit.evaluateAdmission(d, { finalAvg: G.avg, mathU: 5, hasPhysics5: true }, G.psy); } catch (e) { return { status: 'none', label: UNK }; } };
+  const CH = { good: 'סיכוי טוב', mid: 'גבולי', hard: 'קשה', none: 'צריך לבדוק' }, ORD = { good: 0, mid: 1, none: 2, hard: 3 };
+  const fitTier = f => { const F = prof.fit; if (!F || F[f] == null) return ''; const mx = Math.max(...Object.values(F)) || 1, r = F[f] / mx;
+    const t = r >= .85 ? ['הכי מתאים לך', 3] : r >= .6 ? ['מתאים לך', 2] : r >= .35 ? ['כדאי לבדוק', 1] : ['פחות מתאים לפי השאלון', 0]; return `<span class="pl-tag t${t[1]}">${t[0]}</span>`; };
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const nextReg = inst => { const t = (inst && inst['הרשמה – מועדים']) || ''; const re = /(\d{1,2})\.(\d{1,2})\.(\d{4})/g; let mm, best = null;
+    while ((mm = re.exec(t))) { const d = new Date(+mm[3], +mm[2] - 1, +mm[1]); if (!isNaN(d) && d >= today && (!best || d < best)) best = d; } return best; };
+  const nis = v => v ? Number(v).toLocaleString('he-IL') + ' ₪' : UNK;
+  const open = new Set();
+
+  function render() {
+    const G = grades();
+    if (!S.length) { $('list').innerHTML = '<div class="pl-empty">הרשימה ריקה. הוסיפו תחום למעלה, או סמנו ☆ „מעניין” בתוצאות השאלון.</div>'; }
+    else $('list').innerHTML = S.map(f => {
+      const o = OUT[f], rows = DEG.filter(d => d['תחום לימוד'] === f).map(d => ({ d, inst: INST[d['מזהה מוסד']] || {}, a: G ? evalD(d, G) : null }));
+      if (G) rows.sort((x, y) => ORD[x.a.status] - ORD[y.a.status]);
+      const nGood = G ? rows.filter(r => r.a.status === 'good').length : 0;
+      const shown = open.has(f) ? rows : rows.slice(0, 5);
+      return `<article class="pl-field"><div class="pl-fh"><h3>${esc(f)}</h3><button type="button" class="pl-x pl-noprint" data-rm="${esc(f)}">להסיר</button></div>
+        <div class="pl-tags" style="margin-top:6px">${fitTier(f)}${o && o.sal ? `<span class="pl-tag">שכר אחרי 5–6 שנים: ${nis(o.sal)}</span>` : ''}${o && o.emp ? `<span class="pl-tag">${o.emp}% מועסקים</span>` : ''}<span class="pl-tag">${rows.length} מוסדות${G ? `, ב-${nGood} סיכוי טוב` : ''}</span></div>
+        <table class="pl-tbl"><thead><tr><th>מוסד</th>${G ? '<th>הסיכוי שלך</th>' : ''}<th class="hide-m">שכר לימוד לשנה</th><th>הרשמה נפתחת/נסגרת</th></tr></thead><tbody>
+        ${shown.map(r => { const nr = nextReg(r.inst); return `<tr><td><a href="degree.html?inst=${encodeURIComponent(r.d['מזהה מוסד'])}&deg=${encodeURIComponent(f)}">${esc(r.d['מוסד'])}</a></td>${G ? `<td><span class="ch ${r.a.status}" title="${esc(r.a.label)}">${CH[r.a.status]}</span></td>` : ''}<td class="hide-m">${nis(r.d['שכר לימוד שנתי (₪)'])}</td><td>${nr ? nr.toLocaleDateString('he-IL') : '<span title="' + esc(UNK) + '">לא פורסם</span>'}</td></tr>`; }).join('')}
+        </tbody></table>${rows.length > 5 ? `<button type="button" class="pl-x pl-more pl-noprint" data-more="${esc(f)}">${open.has(f) ? 'להציג פחות' : `להציג את כל ${rows.length} המוסדות`}</button>` : ''}</article>`;
+    }).join('');
+    document.querySelectorAll('[data-rm]').forEach(b => b.addEventListener('click', () => { S = S.filter(x => x !== b.dataset.rm); save(); render(); }));
+    document.querySelectorAll('[data-more]').forEach(b => b.addEventListener('click', () => { const f = b.dataset.more; open.has(f) ? open.delete(f) : open.add(f); render(); }));
+    whatIf(); steps(); links();
+  }
+
+  function whatIf() {
+    const dp = Number($('wP').value), db = Number($('wB').value);
+    $('wPo').textContent = '+' + dp; $('wBo').textContent = '+' + db;
+    const G0 = grades(), G1 = grades(dp, db);
+    if (!G0) { $('wRes').textContent = 'הזינו ממוצע בגרות (ופסיכומטרי אם יש) כדי לראות.'; return; }
+    if (!S.length) { $('wRes').textContent = 'הוסיפו תחומים לרשימה כדי לראות מה נפתח.'; return; }
+    if (dp && !G0.psy) { $('wRes').textContent = 'כדי לחשב שיפור בפסיכומטרי צריך להזין את הציון הנוכחי.'; }
+    const opened = [];
+    S.forEach(f => DEG.filter(d => d['תחום לימוד'] === f).forEach(d => { const a = evalD(d, G0), b = evalD(d, G1); if (a.status !== 'good' && b.status === 'good') opened.push(`${f} – ${d['מוסד']}`); }));
+    if (!dp && !db) { $('wRes').textContent = 'הזיזו אחד מהמחוונים.'; return; }
+    if (dp && !G0.psy) return;
+    $('wRes').innerHTML = opened.length ? `<b>${opened.length} תארים נוספים</b> יעברו ל„סיכוי טוב”: ${opened.slice(0, 8).map(esc).join('; ')}${opened.length > 8 ? ' ועוד' : ''}.` : 'השיפור הזה לא משנה את הסיכוי באף תואר ברשימה. נסו שיפור גדול יותר, או בדקו מסלולים אחרים (מכינה, קבלה לפי בגרות בלבד).';
+  }
+
+  function steps() {
+    const G = grades(); const F = prof.fit && Object.keys(prof.fit).length;
+    const items = [
+      [!!F, F ? 'עניתם על שאלון ההתאמה' : '<a href="index.html#quiz">למלא את השאלון הקצר</a> (כ-3 דקות) כדי לדעת אילו תחומים מתאימים לכם'],
+      [S.length >= 2, S.length >= 2 ? `ברשימה ${S.length} תחומים` : 'להוסיף לפחות שני תחומים לרשימה, כדי שיהיה מה להשוות'],
+      [!!G, G ? 'הזנתם ציונים' : 'להזין ממוצע בגרות ופסיכומטרי (למעלה), כדי לראות איפה מתקבלים'],
+      [false, S.length >= 2 ? `<a href="compare.html?f=${encodeURIComponent(S.slice(0, 3).join('|'))}">להשוות בין התחומים</a>: שכר, תעסוקה ומשך הלימודים` : 'להשוות בין התחומים ברשימה'],
+      [false, 'להוריד את מועדי ההרשמה ליומן (כפתור למטה), עם תזכורת 3 ימים לפני'],
+      [false, '<a href="checklist.html">לעבור על רשימת הבדיקה</a> לפני שמחליטים: יום פתוח, שיחה עם סטודנטים, תוכנית הלימודים'],
+      [false, '<a href="finance.html">לבדוק כמה התואר יעלה</a> ומה יכסה אותו'],
+    ];
+    $('steps').innerHTML = items.map(([d, t]) => `<li class="${d ? 'done' : ''}">${t}</li>`).join('');
+  }
+
+  function shareUrl() { return location.origin + location.pathname + '#p=' + b64e(JSON.stringify({ s: S, a: Number($('gAvg').value) || '', p: Number($('gPsy').value) || '' })); }
+  function links() {
+    const u = shareUrl();
+    const body = `התוכנית שלי בכיוון – ${S.length ? S.join(', ') : 'עוד בלי תחומים'}:\n${u}`;
+    $('mailL').href = 'mailto:?subject=' + encodeURIComponent('התוכנית שלי בכיוון') + '&body=' + encodeURIComponent(body);
+    $('waL').href = 'https://wa.me/?text=' + encodeURIComponent(body);
+  }
+  $('copyL').addEventListener('click', async () => { const u = shareUrl(); try { await navigator.clipboard.writeText(u); $('msg').textContent = '✓ הקישור הועתק.'; } catch (e) { $('msg').innerHTML = `העתיקו: <input type="text" readonly value="${esc(u)}" style="width:100%">`; } });
+  $('printL').addEventListener('click', () => window.print());
+  $('icsL').addEventListener('click', () => {
+    const insts = [...new Set(S.flatMap(f => DEG.filter(d => d['תחום לימוד'] === f).map(d => d['מזהה מוסד'])))];
+    const ev = [];
+    insts.forEach(id => { const I = INST[id]; if (!I) return; const t = I['הרשמה – מועדים'] || ''; const re = /(\d{1,2})\.(\d{1,2})\.(\d{4})/g; let mm;
+      while ((mm = re.exec(t))) { const d = new Date(+mm[3], +mm[2] - 1, +mm[1]); if (!isNaN(d) && d >= today) ev.push({ d, t: `הרשמה – ${I['שם המוסד']}`, x: `${t.replace(/\s+/g, ' ').slice(0, 300)}\n${I['הרשמה – קישור'] || ''}\nיש לוודא את המועד באתר המוסד.` }); } });
+    if (!ev.length) { $('msg').textContent = 'למוסדות ברשימה עוד לא פורסמו מועדי הרשמה עתידיים עם תאריך מדויק. כדאי לבדוק שוב בהמשך.'; return; }
+    const pad = n => String(n).padStart(2, '0'), ymd = d => `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}`;
+    const ie = t => String(t).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+    const st = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+    const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//kivun//plan//HE', 'CALSCALE:GREGORIAN'];
+    ev.forEach((e, i) => { const n = new Date(e.d); n.setDate(n.getDate() + 1);
+      L.push('BEGIN:VEVENT', `UID:kivun-plan-${ymd(e.d)}-${i}@shaharalter.github.io`, `DTSTAMP:${st}`, `DTSTART;VALUE=DATE:${ymd(e.d)}`, `DTEND;VALUE=DATE:${ymd(n)}`, `SUMMARY:${ie(e.t)}`, `DESCRIPTION:${ie(e.x)}`, 'BEGIN:VALARM', 'TRIGGER:-P3D', 'ACTION:DISPLAY', `DESCRIPTION:${ie(e.t)}`, 'END:VALARM', 'END:VEVENT'); });
+    L.push('END:VCALENDAR');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([L.join('\r\n')], { type: 'text/calendar;charset=utf-8' })); a.download = 'kivun-plan.ics'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    $('msg').textContent = `✓ הורד קובץ יומן עם ${ev.length} מועדים (תזכורת 3 ימים לפני). פתחו אותו כדי להוסיף ליומן.`;
+  });
+  $('addF').addEventListener('submit', e => { e.preventDefault(); const q = $('addQ').value.trim(); const f = FIELDS.find(x => x === q) || FIELDS.find(x => x.includes(q));
+    if (!q) return; if (!f) { $('msg').textContent = `לא מצאנו תחום בשם „${q}”. נסו לבחור מהרשימה.`; return; }
+    if (!S.includes(f)) S.push(f); $('addQ').value = ''; save(); render(); });
+  ['gAvg', 'gPsy'].forEach(id => $(id).addEventListener('input', () => { save(); render(); }));
+  ['wP', 'wB'].forEach(id => $(id).addEventListener('input', whatIf));
+  render();
+})();
+</script>
+</body>
+</html>

@@ -431,3 +431,7 @@ body.kv-p-index,body.kv-p-degree{--pc-ink:#fff}
 .v3-doors>*{min-width:0}
 @media (max-width:720px){.v3-doors{grid-template-columns:minmax(0,1fr)}}
 .v3-srch .kv-btn-n{flex:none}
+
+body.kv-p-plan{--pc:var(--leaf);--pc-soft:var(--t-mint)}
+.kv-nav-n{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--sun);color:#22184A;font:700 .75rem var(--kv-body);border:1.5px solid var(--line)}
+.kv-fb-invite{margin-top:16px;padding:12px 14px;border-radius:14px;background:var(--t-blue);border:1.5px solid var(--line);font-size:.92rem}

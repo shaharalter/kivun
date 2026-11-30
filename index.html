@@ -2335,6 +2335,8 @@ body.cmp-on{padding-bottom:120px}
 
   // ===== מצב בדיקה (?test=1): בודקים אמיתיים מסמנים מה הם לומדים בפועל ושולחים קוד =====
   try { if (new URLSearchParams(location.search).get('test') === '1') sessionStorage.setItem('kvTest', '1'); } catch (e) {}
+  // מספר וואטסאפ לקבלת משוב מכל המשתמשים (בפורמט בינלאומי, למשל 9725xxxxxxxx). ריק = ההזמנה למשוב לא מוצגת
+  const FEEDBACK_WA = '';
   const isTestMode = () => { try { return sessionStorage.getItem('kvTest') === '1'; } catch (e) { return false; } };
   function renderTestPanel() {
     if (!isTestMode() || !$('results')) return;
@@ -2361,7 +2363,7 @@ body.cmp-on{padding-bottom:120px}
     const upd = () => {
       const f = $('tfField').value, i = rank.indexOf(f);
       $('tfRank').textContent = !f || f === 'אחר' || f === 'לא לומד' ? '' : i >= 0 ? `התחום שלך יצא במקום ${i + 1} מתוך ${rank.length}.` : 'התחום שלך לא נמצא בדירוג.';
-      $('tfWa').href = 'https://wa.me/?text=' + encodeURIComponent(msg());
+      $('tfWa').href = 'https://wa.me/' + (FEEDBACK_WA || '') + '?text=' + encodeURIComponent(msg());
     };
     ['tfField', 'tfAgain', 'tfScore', 'tfNote'].forEach(id => $(id).addEventListener('input', upd));
     $('tfCopy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(msg()); $('tfCopy').textContent = '✓ הועתק'; } catch (e) { prompt('העתיקו:', msg()); } });
@@ -2749,7 +2751,7 @@ body.cmp-on{padding-bottom:120px}
     const relCur = STATE.relWeight === 3 ? STATE.relLevel : 'any';
     const shortL = lsGet(SHORT_KEY, []), exclL = lsGet(EXCL_KEY, []);
     const filtersHtml = `<section class="res-filters" aria-label="סינון המוסדות">
-      ${shortL.length ? `<div class="rf-short"><b>הרשימה שלי:</b> ${shortL.map(f => `<span class="kv-pill">${esc(f)}</span>`).join(' ')} ${shortL.length > 1 ? `<a class="kv-btn-n v3-cmp-btn" href="compare.html?f=${encodeURIComponent(shortL.slice(0, 3).join('|'))}">השוואה ⚖️</a>` : ''}</div>` : ''}
+      ${shortL.length ? `<div class="rf-short"><b>הרשימה שלי:</b> ${shortL.map(f => `<span class="kv-pill">${esc(f)}</span>`).join(' ')} ${shortL.length > 1 ? `<a class="kv-btn-n v3-cmp-btn" href="compare.html?f=${encodeURIComponent(shortL.slice(0, 3).join('|'))}">השוואה ⚖️</a>` : ''} <a class="kv-btn-n v3-cmp-btn" href="plan.html">לתוכנית שלי: סיכויים, עלות ומועדים</a></div>` : ''}
       ${exclL.length ? `<p class="rf-excl">הסתרת: ${exclL.map(f => `<button type="button" class="rf-unhide" data-f="${esc(f)}" title="להחזיר">${esc(f)} ↺</button>`).join(' ')}</p>` : ''}
       <h3>לסנן את המוסדות</h3>
       <div class="rf-row"><span class="rf-l">צביון</span>${segF('rel', relCur, [['any', 'לא משנה'], ['secular', 'חילוני'], ['religious', 'דתי או מעורב'], ['haredi', 'מתאים לחרדים']])}</div>
@@ -2772,7 +2774,8 @@ body.cmp-on{padding-bottom:120px}
           <button type="button" class="btn ghost small" id="icsBtn">📅 מועדי הרשמה ליומן</button>
           <button type="button" class="btn ghost small" id="printBtn">🖨️ הדפסה / PDF</button>
           <button type="button" class="btn ghost small" id="editQuizBtn">חזרה לשאלון ולציונים</button>
-      </div></div>`;
+      </div>
+      ${isTestMode() || noProfile || !FEEDBACK_WA ? '' : `<div class="kv-fb-invite"><b>כבר לומדים תואר, או סיימתם?</b> ספרו לנו מה – כך נוכל לבדוק אם השאלון צדק ולשפר אותו. דקה אחת, בלי פרטים אישיים. <button type="button" class="btn ghost small" id="fbInvite">לעזור לדייק</button></div>`}</div>`;
     html += `
       <div class="legal-box">
         <strong>הבהרה משפטית וזכויות יוצרים:</strong> כל הזכויות שמורות © 2026 כיוון. הנתונים המוצגים בתוכנית זו נועדו להכוונה כללית בלבד. תנאי הקבלה, שכר הלימוד והמלגות כפופים לתקנוני המוסדות והגופים הרשמיים ועשויים להשתנות.
@@ -2829,6 +2832,7 @@ body.cmp-on{padding-bottom:120px}
     $('icsBtn').addEventListener('click', () => downloadRegistrationIcs(cardRegistry));
     $('printBtn').addEventListener('click', () => window.print());
     if ($('addGradesBtn')) $('addGradesBtn').addEventListener('click', () => startWizard(3));
+    if ($('fbInvite')) $('fbInvite').addEventListener('click', () => { try { sessionStorage.setItem('kvTest', '1'); } catch (e) {} renderTestPanel(); const p = $('kvTestPanel'); if (p) p.scrollIntoView({ behavior: 'smooth' }); });
     $('editQuizBtn').addEventListener('click', () => {
       $('results').classList.add('hidden');
       $('wizard').classList.remove('hidden');
