@@ -433,6 +433,7 @@ body.cmp-on{padding-bottom:120px}
       <button type="button" class="btn big line hidden" id="qiResume">להמשיך מאיפה שעצרתי</button>
       <button type="button" class="btn ghost hidden" id="qiReset">להתחיל מחדש ולמחוק את התשובות השמורות</button>
     </div>
+    <p class="qi-small hidden" id="qiPrivacy">התשובות נשלחות אלינו בלי שם, כדי לשפר את השאלון. <a href="privacy.html">מדיניות הפרטיות</a></p>
     <p class="qi-small" id="qiDraftNote"></p>
   </div>
 </section>
@@ -1872,7 +1873,7 @@ body.cmp-on{padding-bottom:120px}
   }
   $('startBtn').addEventListener('click', showIntro);
   $('startBtn2').addEventListener('click', showIntro);
-  $('qiStart').addEventListener('click', () => { startWizard(); });
+  $('qiStart').addEventListener('click', () => { track({ t: 'start', dev: innerWidth < 700 ? 'mobile' : 'desktop' }); startWizard(); });
   $('qiResume').addEventListener('click', () => { const d = readDraft(); if (d) { applySnap(d.snap); startWizard(d.step || 0); } });
   $('qiReset').addEventListener('click', () => { try { localStorage.removeItem(DRAFT_KEY); } catch (e) {} location.href = location.pathname + '#quiz'; location.reload(); });
   let draftTimer = null;
@@ -2335,6 +2336,12 @@ body.cmp-on{padding-bottom:120px}
 
   // ===== מצב בדיקה (?test=1): בודקים אמיתיים מסמנים מה הם לומדים בפועל ושולחים קוד =====
   try { if (new URLSearchParams(location.search).get('test') === '1') sessionStorage.setItem('kvTest', '1'); } catch (e) {}
+  // ===== מעקב: כתובת ה-Apps Script (ריק = לא נשלח כלום) =====
+  const TRACK_URL = '';
+  const uid = (() => { try { let u = localStorage.getItem('kivun_uid'); if (!u) { u = Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4); localStorage.setItem('kivun_uid', u); } return u; } catch (e) { return 'na'; } })();
+  const track = d => { if (!TRACK_URL || isTestMode()) return; try { fetch(TRACK_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ id: uid, v: 'v4' }, d)), keepalive: true }); } catch (e) {} };
+  const band = (v, step, lo, hi) => { v = Number(v); if (!v) return ''; const b = Math.max(lo, Math.min(hi, Math.floor(v / step) * step)); return `${b}–${b + step - 1}`; };
+  if (TRACK_URL && $('qiPrivacy')) $('qiPrivacy').classList.remove('hidden');
   // מספר וואטסאפ לקבלת משוב מכל המשתמשים (בפורמט בינלאומי, למשל 9725xxxxxxxx). ריק = ההזמנה למשוב לא מוצגת
   const FEEDBACK_WA = '';
   const isTestMode = () => { try { return sessionStorage.getItem('kvTest') === '1'; } catch (e) { return false; } };
@@ -2775,6 +2782,19 @@ body.cmp-on{padding-bottom:120px}
           <button type="button" class="btn ghost small" id="printBtn">🖨️ הדפסה / PDF</button>
           <button type="button" class="btn ghost small" id="editQuizBtn">חזרה לשאלון ולציונים</button>
       </div>
+      ${TRACK_URL && !noProfile && !isTestMode() ? `<form class="kv-details" id="kvDetails" novalidate><h3>רוצים לעזור לנו לדייק? (לא חובה)</h3>
+        <p class="meta">כמה פרטים עליך עוזרים לנו לבדוק אם ההמלצות מתאימות לאנשים כמוך. אפשר לדלג.</p>
+        <div class="kd-grid">
+          <label>שם פרטי <input type="text" id="kdName" maxlength="40" autocomplete="given-name"></label>
+          <label>שנת לידה <select id="kdYear"><option value="">—</option>${Array.from({ length: 30 }, (_, i) => 2011 - i).map(y => `<option>${y}</option>`).join('')}</select></label>
+          <label>יישוב <input type="text" id="kdCity" list="cityList" maxlength="60"></label>
+          <label>איפה את/ה עכשיו? <select id="kdStage"><option value="">—</option><option>תיכון</option><option>שירות צבאי או לאומי</option><option>אחרי שירות</option><option>מכינה</option><option>סטודנט/ית</option><option>סיימתי תואר</option><option>אחר</option></select></label>
+          <label>מה את/ה לומד/ת בפועל? (אם כבר לומדים) <input type="text" id="kdStudy" list="progList" maxlength="80"></label>
+          <label id="kdContactL">מייל או טלפון, אם רוצים תזכורות <input type="text" id="kdContact" maxlength="80" autocomplete="email"></label>
+        </div>
+        <label class="kd-chk"><input type="checkbox" id="kdUpd"> אפשר לשלוח לי תזכורות כשהרישום לתחומים שלי נפתח</label>
+        <label class="kd-chk"><input type="checkbox" id="kdOk"> אני מסכים/ה שהפרטים יישמרו לשיפור האתר, לפי <a href="privacy.html" target="_blank">מדיניות הפרטיות</a></label>
+        <button type="submit" class="btn small">שליחה</button> <span id="kdMsg" role="status"></span></form>` : ''}
       ${isTestMode() || noProfile || !FEEDBACK_WA ? '' : `<div class="kv-fb-invite"><b>כבר לומדים תואר, או סיימתם?</b> ספרו לנו מה – כך נוכל לבדוק אם השאלון צדק ולשפר אותו. דקה אחת, בלי פרטים אישיים. <button type="button" class="btn ghost small" id="fbInvite">לעזור לדייק</button></div>`}</div>`;
     html += `
       <div class="legal-box">
@@ -2783,6 +2803,9 @@ body.cmp-on{padding-bottom:120px}
     `;
 
     try { if (window.KivunState && bag.finalAvg) KivunState.set({ avg: bag.finalAvg, psy: psy || '', noPsy: $('noPsy').checked }); } catch (e) {}
+    if (!noProfile) { const key = JSON.stringify(STATE.answers); if (key !== window.__kvSent) { window.__kvSent = key;
+      track({ t: 'result', mode: Object.keys(STATE.answers).length > 30 ? 'full' : 'short', n: Object.keys(STATE.answers).length,
+        top: (window.KV_LAST_RANK || []).slice(0, 5).map(x => x[0]), avg: band(bag.finalAvg, 10, 50, 120), psy: band(psy, 50, 200, 800), a: STATE.answers }); } }
     try { if (window.KivunState && !noProfile) KivunState.set({ fit: Object.fromEntries((window.KV_LAST_RANK || []).slice(0, 30).map(x => [x[0], x[2]])) }); } catch (e) {}
     ['wizard', 'detailView', 'home', 'quizIntro'].forEach(id => $(id).classList.add('hidden'));
     $('results').innerHTML = html;
@@ -2832,6 +2855,15 @@ body.cmp-on{padding-bottom:120px}
     $('icsBtn').addEventListener('click', () => downloadRegistrationIcs(cardRegistry));
     $('printBtn').addEventListener('click', () => window.print());
     if ($('addGradesBtn')) $('addGradesBtn').addEventListener('click', () => startWizard(3));
+    if ($('kvDetails')) {
+      const minor = () => { const y = Number($('kdYear').value); return y && (new Date().getFullYear() - y) < 18; };
+      const sync = () => { const m = minor(); $('kdContactL').classList.toggle('hidden', m); $('kdUpd').closest('label').classList.toggle('hidden', m); if (m) { $('kdContact').value = ''; $('kdUpd').checked = false; } };
+      $('kdYear').addEventListener('change', sync);
+      $('kvDetails').addEventListener('submit', e => { e.preventDefault();
+        if (!$('kdOk').checked) { $('kdMsg').textContent = 'כדי לשלוח צריך לסמן הסכמה.'; return; }
+        track({ t: 'details', consent: true, name: $('kdName').value.trim(), year: $('kdYear').value, city: $('kdCity').value.trim(), stage: $('kdStage').value, studying: $('kdStudy').value.trim(), contact: minor() ? '' : $('kdContact').value.trim(), updates: !minor() && $('kdUpd').checked, top: (window.KV_LAST_RANK || []).slice(0, 5).map(x => x[0]) });
+        $('kvDetails').innerHTML = '<p><b>תודה!</b> הפרטים נשלחו.</p>'; });
+    }
     if ($('fbInvite')) $('fbInvite').addEventListener('click', () => { try { sessionStorage.setItem('kvTest', '1'); } catch (e) {} renderTestPanel(); const p = $('kvTestPanel'); if (p) p.scrollIntoView({ behavior: 'smooth' }); });
     $('editQuizBtn').addEventListener('click', () => {
       $('results').classList.add('hidden');

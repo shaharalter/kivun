@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://shaharalter.github.io/kivun/sitemap.xml

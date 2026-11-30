@@ -435,3 +435,16 @@ body.kv-p-index,body.kv-p-degree{--pc-ink:#fff}
 body.kv-p-plan{--pc:var(--leaf);--pc-soft:var(--t-mint)}
 .kv-nav-n{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--sun);color:#22184A;font:700 .75rem var(--kv-body);border:1.5px solid var(--line)}
 .kv-fb-invite{margin-top:16px;padding:12px 14px;border-radius:14px;background:var(--t-blue);border:1.5px solid var(--line);font-size:.92rem}
+
+body.kv-p-gear{--pc:var(--sky);--pc-soft:var(--t-blue)}
+body.kv-p-legal{--pc:var(--grape);--pc-soft:var(--t-gray)}
+.kv-legal{max-width:1240px;margin:18px auto 28px;padding:0 16px;text-align:center;font-size:.85rem;color:var(--ink)}
+.kv-legal p{margin:2px 0}.kv-legal a{color:var(--ink)}
+@media print{.kv-legal{display:none}}
+
+.kv-details{margin-top:18px;padding:14px 16px;border-radius:16px;border:var(--bw,2px) solid var(--line);background:var(--surface)}
+.kv-details h3{margin:0 0 4px}
+.kd-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 14px;margin:10px 0}
+.kd-grid label{display:flex;flex-direction:column;gap:4px;font-size:.9rem;font-weight:600}
+.kd-grid input,.kd-grid select{padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--field,var(--surface));color:var(--ink);font:500 1rem var(--kv-body)}
+.kd-chk{display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-size:.9rem}

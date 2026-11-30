@@ -12,6 +12,7 @@
     ['compare.html', 'השוואת תחומים', 'שכר ותעסוקה אחרי התואר, 2–3 תחומים בטבלה'],
     ['finance.html', 'כמה זה יעלה', 'סימולטור: עלות התואר ומה מכסה אותה'],
     ['checklist.html', 'רשימת בדיקה להחלטה', 'מה לבדוק לפני שבוחרים תואר – להורדה'],
+    ['gear.html', 'מה צריך לשנה א׳', 'איזה מחשב וציוד לפי תחום'],
   ];
   const TOOLS = FIND.concat(DECIDE);
   const cur = f => (here === f ? ' aria-current="page"' : '');
@@ -44,6 +45,13 @@
       document.body.prepend(sk);
     }
   }
+  // ===== שורת משפטי בתחתית כל עמוד + פרטי קשר =====
+  // CONTACT: כתובת מייל לפניות (ריק = עדיין לא פורסמה)
+  const CONTACT = '';
+  { const f = document.createElement('div'); f.className = 'kv-legal';
+    f.innerHTML = '<p>כיוון הוא אתר עצמאי. ההמלצות לא מושפעות מתשלום של מוסדות.</p><p><a href="privacy.html">מדיניות פרטיות</a> · <a href="terms.html">תנאי שימוש</a> · <a href="accessibility.html">הצהרת נגישות</a>' + (CONTACT ? ' · <a href="mailto:' + CONTACT + '">יצירת קשר</a>' : '') + '</p>';
+    const go = () => { document.body.appendChild(f); document.querySelectorAll('.kv-contact').forEach(el => { if (CONTACT) { el.innerHTML = '<a href="mailto:' + CONTACT + '">' + CONTACT + '</a>'; } }); };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go(); }
   // ===== מסגרת העמוד (עיצוב v2): פאנל, מספר מסך ואייקון =====
   const ICONS = {
     finance: '<svg viewBox="0 0 70 34"><path d="M2 17h14M54 17h14" stroke="#E8761A" stroke-width="2.4" stroke-linecap="round"/><circle cx="35" cy="17" r="14" fill="none" stroke="#E8761A" stroke-width="2.4"/><text x="35" y="22.5" text-anchor="middle" font-size="15" font-weight="800" fill="#E8761A" font-family="Arial">₪</text></svg>',
@@ -57,7 +65,7 @@
   ICONS.compare = '<svg viewBox="0 0 40 34"><path d="M20 3v28M8 31h24M6 9h28" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M6 9l-4 10h8zM34 9l-4 10h8z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>';
   ICONS.checklist = '<svg viewBox="0 0 36 36"><rect x="3" y="3" width="30" height="30" rx="6" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9 13l3 3 5-6M9 24l3 3 5-6M21 13h7M21 24h7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   window.KIVUN_ICONS = ICONS;
-  const PAGES = { 'index.html': ['index', '01'], 'finance.html': ['finance', '02'], 'transit.html': ['transit', '03'], 'curricula.html': ['curricula', '04'], 'combos.html': ['combos', '05'], 'grad.html': ['grad', '06'], 'data.html': ['data', '07'], 'degree.html': ['degree', '08'], 'compare.html': ['compare', '09'], 'checklist.html': ['checklist', '10'], 'plan.html': ['plan', '11'] };
+  const PAGES = { 'index.html': ['index', '01'], 'finance.html': ['finance', '02'], 'transit.html': ['transit', '03'], 'curricula.html': ['curricula', '04'], 'combos.html': ['combos', '05'], 'grad.html': ['grad', '06'], 'data.html': ['data', '07'], 'degree.html': ['degree', '08'], 'compare.html': ['compare', '09'], 'checklist.html': ['checklist', '10'], 'plan.html': ['plan', '11'], 'gear.html': ['gear', '12'], 'privacy.html': ['legal', '13'], 'terms.html': ['legal', '14'], 'accessibility.html': ['legal', '15'] };
   const pg = PAGES[here];
   const main = document.querySelector('main');
   if (pg) document.body.classList.add('kv-p-' + pg[0]);
