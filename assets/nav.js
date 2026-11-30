@@ -3,6 +3,7 @@
   const here = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
   // ניווט לפי מה שרוצים לעשות: למצוא מידע, או להחליט בין אפשרויות
   const FIND = [
+    ['faq.html', 'איך זה עובד', 'איך השאלון מחליט ומאיפה הנתונים'],
     ['data.html', 'מאגר התארים', 'תנאי קבלה, שכר לימוד ואנשי קשר בכל מוסד'],
     ['curricula.html', 'תוכניות לימודים', 'קורסים לפי שנים, השוואה בין מוסדות'],
     ['combos.html', 'שילובי תארים', 'אילו חוגים אפשר ללמוד יחד, תארים כפולים'],
@@ -49,7 +50,7 @@
   // CONTACT: כתובת מייל לפניות (ריק = עדיין לא פורסמה)
   const CONTACT = '';
   { const f = document.createElement('div'); f.className = 'kv-legal';
-    f.innerHTML = '<p>כיוון הוא אתר עצמאי. ההמלצות לא מושפעות מתשלום של מוסדות.</p><p><a href="privacy.html">מדיניות פרטיות</a> · <a href="terms.html">תנאי שימוש</a> · <a href="accessibility.html">הצהרת נגישות</a>' + (CONTACT ? ' · <a href="mailto:' + CONTACT + '">יצירת קשר</a>' : '') + '</p>';
+    f.innerHTML = '<p>כיוון הוא אתר עצמאי. ההמלצות לא מושפעות מתשלום של מוסדות.</p><p><a href="faq.html">איך זה עובד</a> · <a href="privacy.html">מדיניות פרטיות</a> · <a href="terms.html">תנאי שימוש</a> · <a href="accessibility.html">הצהרת נגישות</a>' + (CONTACT ? ' · <a href="mailto:' + CONTACT + '">יצירת קשר</a>' : '') + '</p>';
     const go = () => { document.body.appendChild(f); document.querySelectorAll('.kv-contact').forEach(el => { if (CONTACT) { el.innerHTML = '<a href="mailto:' + CONTACT + '">' + CONTACT + '</a>'; } }); };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go(); }
   // ===== מסגרת העמוד (עיצוב v2): פאנל, מספר מסך ואייקון =====
@@ -65,7 +66,7 @@
   ICONS.compare = '<svg viewBox="0 0 40 34"><path d="M20 3v28M8 31h24M6 9h28" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M6 9l-4 10h8zM34 9l-4 10h8z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>';
   ICONS.checklist = '<svg viewBox="0 0 36 36"><rect x="3" y="3" width="30" height="30" rx="6" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9 13l3 3 5-6M9 24l3 3 5-6M21 13h7M21 24h7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   window.KIVUN_ICONS = ICONS;
-  const PAGES = { 'index.html': ['index', '01'], 'finance.html': ['finance', '02'], 'transit.html': ['transit', '03'], 'curricula.html': ['curricula', '04'], 'combos.html': ['combos', '05'], 'grad.html': ['grad', '06'], 'data.html': ['data', '07'], 'degree.html': ['degree', '08'], 'compare.html': ['compare', '09'], 'checklist.html': ['checklist', '10'], 'plan.html': ['plan', '11'], 'gear.html': ['gear', '12'], 'privacy.html': ['legal', '13'], 'terms.html': ['legal', '14'], 'accessibility.html': ['legal', '15'] };
+  const PAGES = { 'index.html': ['index', '01'], 'finance.html': ['finance', '02'], 'transit.html': ['transit', '03'], 'curricula.html': ['curricula', '04'], 'combos.html': ['combos', '05'], 'grad.html': ['grad', '06'], 'data.html': ['data', '07'], 'degree.html': ['degree', '08'], 'compare.html': ['compare', '09'], 'checklist.html': ['checklist', '10'], 'plan.html': ['plan', '11'], 'gear.html': ['gear', '12'], 'privacy.html': ['legal', '13'], 'terms.html': ['legal', '14'], 'accessibility.html': ['legal', '15'], 'faq.html': ['legal', '16'] };
   const pg = PAGES[here];
   const main = document.querySelector('main');
   if (pg) document.body.classList.add('kv-p-' + pg[0]);
