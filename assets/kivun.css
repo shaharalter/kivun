@@ -370,3 +370,23 @@ body.kv-p-index,body.kv-p-degree{--pc-ink:#fff}
 .kv-term:hover,.kv-term:focus-visible{background:var(--sun);outline:none}
 .kv-term-pop{position:absolute;z-index:1000;background:var(--surface);color:var(--ink);border:var(--bw) solid var(--line);border-radius:14px;padding:10px 14px;box-shadow:var(--pop-s);font-size:.9rem;line-height:1.5;text-align:start}
 .kv-term-pop b{display:block;margin-bottom:2px}.kv-term-pop p{margin:0}
+
+#followWrap{margin-top:26px;padding-top:18px;border-top:2px dashed var(--line)}
+.follow-h{margin:0 0 4px}
+.short-next{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:22px 0 4px;padding:18px;border-radius:18px;background:var(--t-mint);border:var(--bw) solid var(--line)}
+.short-next .qi-small{flex-basis:100%;margin:0}
+
+/* עמוד תוצאות: המלצות קודם, כל המוסדות מקופלים, כלים בסוף */
+#results details.prof>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#results details.prof>summary::-webkit-details-marker{display:none}
+#results details.prof>summary::after{content:"+";margin-inline-start:auto;font:700 1.4rem/1 var(--kv-display);color:var(--ink)}
+#results details.prof[open]>summary::after{content:"−"}
+#results details.prof>summary h3{margin:0}
+#results .prof-n{color:var(--muted,#5b5577);font-size:.9rem}
+#results details.prof:not([open]){padding-bottom:14px}
+.res-all-h{margin:28px 0 2px}
+.kv-addgrades{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:14px 0;padding:16px 18px;border-radius:18px;background:var(--sun-soft);border:var(--bw) solid var(--line)}
+.kv-addgrades p{margin:4px 0 0}
+.res-bottom{margin-top:28px;padding-top:18px;border-top:2px dashed var(--line)}
+.res-bottom h3{margin:0 0 10px}
+.short-next .btn.line{background:var(--surface) !important;color:var(--ink) !important;border:var(--bw) solid var(--line) !important}
