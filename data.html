@@ -267,7 +267,7 @@ function degRow(r){
   dl+=`<div><dt>מקור תנאי הקבלה</dt><dd>${link(r['מקור (קישור)'])} <span class="muted">${esc(r['תאריך בדיקה']||'')}</span></dd></div>`;
   dl+=`<div><dt>שנת הנתונים</dt><dd>ספי מחזור הקבלה האחרון שהמוסד פרסם (ברוב המוסדות תשפ"ז)${r['תאריך בדיקה']?`, נבדקו ב-${esc(r['תאריך בדיקה'])}`:''}. הספים משתנים משנה לשנה.</dd></div>`;
   return `<details class="deg"><summary><div><div class="t">${esc(r['תחום לימוד'])}</div><div class="s">${esc(r['מוסד'])} – ${esc(r["קטגוריה"]||"")} ${st}</div></div>
-  <div class="nums">${num('סף משוקלל',r['סף משוקלל'],1)}${num('בגרות בלבד',r['קבלה ישירה: בגרות'])}${num('פסיכומטרי בלבד',r['קבלה ישירה: פסיכומטרי'])}</div></summary>
+  <div class="nums">${num('סף משוקלל<button type="button" class="kv-term" data-term="thr" aria-label="מה זה סף משוקלל?">?</button>',r['סף משוקלל'],1)}${num('בגרות בלבד',r['קבלה ישירה: בגרות'])}${num('פסיכומטרי בלבד',r['קבלה ישירה: פסיכומטרי'])}</div></summary>
   <dl class="detail">${dl}</dl></details>`;
 }
 function renderDeg(reset){

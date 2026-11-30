@@ -338,6 +338,7 @@ function simulate(){
   return{loanTot,Y,rows,start,dep,grant,totalCost,totalIn,end:bal,debt,pay,firstNeg,monthlyGap:(rows.reduce((a,x)=>a+x.net,0)-loanTot)/(Y*12),rentM,liveM,work,schCash,schTuition,tuition,reg};
 }
 
+var touched=false;
 function recalc(){
   try{localStorage.setItem(FIN_KEY,JSON.stringify(snap()))}catch(e){}
   const S=simulate();
@@ -347,13 +348,15 @@ function recalc(){
   else if(S.firstNeg){const short=-Math.min(...S.rows.map(x=>x.bal));const perM=short/(S.Y*12);v.className=S.end<0?'verdict bad':'verdict mid';
     v.innerHTML=`⚠ הכסף נגמר ב<b>שנה ${'אבגדהוז'[S.firstNeg.y-1]}׳</b>. חסרים בסך הכול כ-<b>${money(short)}</b> – בערך <b>${money(perM)}</b> בחודש לאורך התואר, או כ-${Math.ceil(perM/Math.max(1,num('wage'))/4.33)} שעות עבודה נוספות בשבוע.`}
   if(housing!=='parents'&&$('rent').value===''){v.className='verdict mid';v.innerHTML='⚠ '+(housing==='dorm'?'מחיר המעונות':'שכר הדירה')+` במקום הזה: ${UNK}. הזינו את שכר הדירה החודשי כדי שהחישוב יכלול אותו – בינתיים הוא לא נספר.`}
+  // כניסה ראשונה: פותחים במחיר התואר ובמה שמשפיע עליו, לא באזעקה אדומה על נתוני ברירת מחדל
+  if(!touched){v.className='verdict mid';v.innerHTML=`התואר הזה עולה בסך הכול כ-<b>${money(S.totalCost)}</b> (שכר לימוד, מגורים ומחיה). בנתוני ההתחלה – ${housing==='parents'?'גרים אצל ההורים, ':''}${num('hours')} שעות עבודה בשבוע ב-${num('wage')} ₪ לשעה – ${S.end>=0?`יישארו כ-<b>${money(S.end)}</b> בסוף התואר`:`יחסרו כ-<b>${money(-S.end)}</b> עד סוף התואר`}. שנו את הנתונים למטה כדי לראות את המצב שלכם.`}
   $('kpis').innerHTML=[
     ['עלות כוללת לתואר',money(S.totalCost),''],
     ...(S.start?[['חיסכון בתחילת התואר'+(S.dep||S.grant?' (כולל פיקדון ומענק)':''),money(S.start),'']]:[]),
     ['הכנסות, מלגות ועזרה (בלי הלוואה)',money(S.totalIn),''],
     ...(S.loanTot?[['סך ההלוואות',money(S.loanTot),'']]:[]),
     ['פער חודשי ממוצע',money(S.monthlyGap),S.monthlyGap>=0?'good':'bad'],
-    ['יתרה בסוף התואר',money(S.end),S.end>=0?'good':'bad'],
+    S.end>=0?['יתרה בסוף התואר',money(S.end),'good']:['חסר למימון עד סוף התואר',money(-S.end),touched?'bad':''],
     ...(S.debt?[['חוב הלוואה בסיום',money(S.debt),''],['החזר חודשי אחרי התואר',money(S.pay)+(num('rate')?'':' *'),'']]:[]),
   ].map(([l,b,c])=>`<div class="kpi ${c}"><span>${l}</span><b>${b}</b></div>`).join('');
   $('mobEnd').textContent=money(S.end);
@@ -420,7 +423,7 @@ function dec(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';
 const FIN_KEY='kivun_fin_v1';
 function restore(){const m=location.hash.match(/^#s=([\w-]+)/);let o=null;
   if(!m){if(new URLSearchParams(location.search).get('inst'))return false;try{o=JSON.parse(localStorage.getItem(FIN_KEY)||'null')}catch(e){}if(!o||!o.v)return false}
-  try{if(!o)o=JSON.parse(dec(m[1]));
+  try{touched=true;if(!o)o=JSON.parse(dec(m[1]));
   if(o.inst&&[...$('inst').options].some(x=>x.value===o.inst)){$('inst').value=o.inst;onInst(o.deg)}housing=o.h||'parents';applyHousing(false);
   qsa('#f input,#f select').forEach(el=>{if(!el.id||el.id==='inst'||el.id==='deg')return;if(el.type==='checkbox')el.checked=!!o.v[el.id];else if(o.v[el.id]!==undefined)el.value=o.v[el.id]});
   recalc();return true}catch(e){console.warn('קישור לא תקין',e);return false}}
@@ -458,6 +461,7 @@ function sanity(){
 }
 function bind(){
   $('f').addEventListener('keydown',e=>{const el=e.target;if(el.type!=='number')return;if(['e','E','+','-'].includes(e.key))e.preventDefault();if(INT_ONLY.includes(el.id)&&(e.key==='.'||e.key===','))e.preventDefault()});
+  ['input','change','click'].forEach(t=>$('f').addEventListener(t,e=>{if(e.isTrusted&&(t!=='click'||e.target.closest('button')))touched=true},true));
   $('f').addEventListener('input',e=>checkField(e.target,false),true);
   $('f').addEventListener('change',e=>checkField(e.target,true),true);
   $('f').addEventListener('paste',e=>{const el=e.target;if(el.type!=='number')return;const t=(e.clipboardData||window.clipboardData).getData('text');if(!/^\s*\d+([.,]\d+)?\s*$/.test(t)){e.preventDefault();tip(el,'inval','אפשר להדביק רק מספר')}});

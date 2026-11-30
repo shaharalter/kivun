@@ -103,4 +103,31 @@
       } catch (e) {}
     }
   };
+
+  // מילון מונחי קבלה: <button class="kv-term" data-term="sekhem">?</button> פותח הסבר קצר
+  const TERMS = {
+    sekhem: ['סכם (ציון משוקלל)', 'מספר אחד שמשלב את ממוצע הבגרות והפסיכומטרי לפי נוסחה של המוסד. כל מוסד מחשב אותו אחרת, ולכן אותם ציונים נותנים סכם שונה במקומות שונים.'],
+    thr: ['סף משוקלל', 'הסכם הנמוך ביותר שהתקבל לתואר בשנה שעברה. זה לא מבטיח קבלה השנה: הסף משתנה כל שנה לפי מספר המועמדים והמקומות.'],
+    avg: ['ממוצע בגרות משוקלל', 'ממוצע ציוני הבגרות אחרי בונוסים על מקצועות ברמה גבוהה (4–5 יח״ל). מופיע בגיליון הציונים, או שהאתר יחשב אותו מהציונים שתזינו.'],
+    direct: ['קבלה ישירה', 'מסלול שבו מתקבלים לפי ציון אחד בלבד – בגרות או פסיכומטרי – אם הוא גבוה מספיק, בלי לחשב סכם.'],
+    mechina: ['מכינה', 'שנת לימודים (או סמסטר) לפני התואר שמשלימה ידע או מעלה ציונים. במקומות מסוימים סיום מכינה בהצלחה מחליף חלק מתנאי הקבלה.'],
+  };
+  let pop = null;
+  const closePop = () => { if (pop) { pop.remove(); pop = null; } };
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.kv-term');
+    if (!b) { if (pop && !e.target.closest('.kv-term-pop')) closePop(); return; }
+    e.preventDefault(); e.stopPropagation();
+    const was = pop && pop.dataset.for === b.dataset.term; closePop(); if (was) return;
+    const t = TERMS[b.dataset.term]; if (!t) return;
+    pop = document.createElement('div'); pop.className = 'kv-term-pop'; pop.setAttribute('role', 'tooltip'); pop.dataset.for = b.dataset.term;
+    const h = document.createElement('b'); h.textContent = t[0]; const pp = document.createElement('p'); pp.textContent = t[1];
+    pop.append(h, pp); document.body.appendChild(pop);
+    const r = b.getBoundingClientRect(), w = Math.min(300, innerWidth - 24);
+    pop.style.width = w + 'px';
+    pop.style.top = (scrollY + r.bottom + 8) + 'px';
+    pop.style.left = Math.max(12, Math.min(innerWidth - w - 12, r.left + r.width / 2 - w / 2)) + 'px';
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closePop(); });
+  addEventListener('resize', closePop);
 })();

@@ -29,6 +29,8 @@ button,input,select{font:inherit;color:inherit}
 @media (max-width:900px){.dg-grid{grid-template-columns:1fr}}
 .dg-sec{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:18px 20px;scroll-margin-top:140px}
 .dg-sec.wide{grid-column:1/-1}
+.dg-sec,.dg-sec *{min-width:0}.dg-sec dd,.dg-sec p,.dg-sec li{overflow-wrap:anywhere}
+html,body{max-width:100%;overflow-x:hidden}
 .dg-sec>h2{font-size:1.15rem;margin:0 0 4px;display:flex;align-items:center;gap:10px}
 .dg-sec>h2 .n{display:inline-grid;place-items:center;min-width:30px;height:24px;border-radius:7px;background:var(--navy);color:#fff;font-size:.78rem;font-weight:700}
 .dg-sec>.sub{margin:0 0 14px;color:var(--muted);font-size:.88rem}
@@ -160,8 +162,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     const thr = Number(d['סף משוקלל']) || null;
     S.push(['adm', 'תנאי קבלה', `
       <div class="dg-kv">
-        <div><b>${thr ? esc(d['סף משוקלל']) : '—'}</b><span>סף משוקלל${thr ? esc(sekhemScale(thr)) : ''}</span></div>
-        <div><b>${d['קבלה ישירה: בגרות'] != null ? esc(d['קבלה ישירה: בגרות']) : '—'}</b><span>קבלה לפי בגרות בלבד</span></div>
+        <div><b>${thr ? esc(d['סף משוקלל']) : '—'}</b><span>סף משוקלל${thr ? esc(sekhemScale(thr)) : ''}<button type="button" class="kv-term" data-term="thr" aria-label="מה זה סף משוקלל?">?</button></span></div>
+        <div><b>${d['קבלה ישירה: בגרות'] != null ? esc(d['קבלה ישירה: בגרות']) : '—'}</b><span>קבלה לפי בגרות בלבד<button type="button" class="kv-term" data-term="direct" aria-label="מה זו קבלה ישירה?">?</button></span></div>
         <div><b>${d['קבלה ישירה: פסיכומטרי'] != null ? esc(d['קבלה ישירה: פסיכומטרי']) : '—'}</b><span>קבלה לפי פסיכומטרי בלבד</span></div>
       </div>
       <dl class="dg-dl">

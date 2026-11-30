@@ -73,7 +73,7 @@ table.cp tbody th,table.cp thead th:first-child{position:sticky;right:0;z-index:
   const $ = id => document.getElementById(id);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const UNK = 'לא ידוע. יש לוודא ולבדוק';
-  const COLORS = ['#6C4CF1', '#F2559B', '#14B89A'];
+  const COLORS = ['#6C4CF1', '#C2296A', '#0E7C86'];
   let D = null, OUT = null;
   try { const r = await fetch('data-lite.json'); if (r.ok) D = await r.json(); } catch (e) {}
   if (!D || !D['תארים']) { try { D = await (await fetch('data.json')).json(); } catch (e) { D = { 'תארים': [] }; } }
