@@ -82,6 +82,13 @@ html,body{max-width:100%;overflow-x:hidden}
 .tr-lbtn[aria-pressed="true"]{background:var(--pine-soft)}
 .tr-lbtn small{color:var(--muted)}
 .tr-badge{background:var(--sun-soft);border-radius:99px;padding:0 8px;font-size:.8rem}
+.dg-glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0 16px}
+.dg-glance .gl{padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--surface)}
+.dg-glance .gl b{display:block;font:700 1.25rem var(--kv-display);color:var(--ink)}
+.dg-glance .gl b a{color:inherit}
+.dg-glance .gl span{font-size:.85rem;color:var(--ink)}
+.dg-glance .gl.good{background:var(--t-mint)}.dg-glance .gl.mid{background:var(--t-peach)}.dg-glance .gl.hard{background:var(--t-gray)}.dg-glance .gl.none{background:var(--sun-soft)}
+.dg-glance .gl-src{grid-column:1/-1;margin:0;font-size:.8rem}
 </style>
 <link rel="stylesheet" href="assets/kivun.css">
 <script src="assets/nav.js" defer></script>
@@ -102,10 +109,12 @@ html,body{max-width:100%;overflow-x:hidden}
 
   <div id="dgBody" hidden>
     <div class="dg-meta" id="dgMeta"></div>
+    <div class="dg-glance" id="dgGlance"></div>
     <nav class="dg-toc" id="dgToc" aria-label="מקטעים בדף"></nav>
     <div class="dg-grid" id="dgGrid"></div>
   </div>
 </main>
+<script src="assets/admit.js"></script>
 <script src="transit/transit.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', async () => {
@@ -121,6 +130,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   try { D = await (await fetch('data.json')).json(); }
   catch (e) { $('dgPicker').innerHTML = '<p class="dg-empty" role="alert">טעינת המאגר נכשלה. נסו לרענן את העמוד.</p>'; return; }
   const DEG = D['תארים'].filter(d => d['סטטוס'] !== 'לא קיים במוסד');
+  let OUT = {}; try { const ro = await fetch('outcomes/outcomes.json'); if (ro.ok) OUT = (await ro.json()).fields || {}; } catch (e) {}
+  const myG = () => { try { const k = JSON.parse(localStorage.getItem('kivun_profile_v1') || '{}') || {}; const a = Number(k.avg); return a >= 40 && a <= 127 ? { avg: a, psy: Number(k.psy) || 0 } : null; } catch (e) { return null; } };
   const INST = {}; D['מוסדות'].forEach(i => INST[i['מזהה']] = i);
   const withDeg = [...new Set(DEG.map(d => d['מזהה מוסד']))].filter(id => INST[id]).sort((a, b) => INST[a]['שם המוסד'].localeCompare(INST[b]['שם המוסד'], 'he'));
 
@@ -157,6 +168,17 @@ document.addEventListener('DOMContentLoaded', async () => {
       d['סטטוס'] === 'מאומת' ? '<span class="kv-pill g">תנאי הקבלה אומתו מול המוסד</span>' : d['סטטוס'] === 'מאומת חלקית' ? '<span class="kv-pill o">תנאי הקבלה אומתו חלקית</span>' : '',
       I['סוג'] ? `<span class="kv-pill">${esc(I['סוג'])}</span>` : ''
     ].join('');
+    // במבט אחד: הסיכוי שלך, שכר ותעסוקה אחרי התואר (עבודאטה), משך ושכר לימוד
+    { const o = OUT[degName], G = myG(); let ch = '';
+      if (G && window.KivunAdmit) { try { const a = KivunAdmit.evaluateAdmission(d, { finalAvg: G.avg, mathU: 5, hasPhysics5: true }, G.psy);
+        ch = `<div class="gl ${a.status}"><b>${{ good: 'סיכוי טוב', mid: 'גבולי', hard: 'קשה', none: 'צריך לבדוק' }[a.status]}</b><span>הסיכוי שלך (בגרות ${G.avg}${G.psy ? `, פסיכומטרי ${G.psy}` : ''})</span></div>`; } catch (e) {} }
+      else ch = `<div class="gl"><b><a href="data.html?q=${encodeURIComponent(degName)}">איפה אני מתקבל/ת?</a></b><span>הזינו ציונים במאגר</span></div>`;
+      const tu = Number(d['שכר לימוד שנתי (₪)']) || 0;
+      $('dgGlance').innerHTML = ch
+        + (o && o.sal ? `<div class="gl"><b>${o.sal.toLocaleString('he-IL')} ₪</b><span>שכר ממוצע בחודש, 5–6 שנים אחרי התואר (כל המוסדות)</span></div>` : '<div class="gl"><b>לא ידוע</b><span>שכר אחרי התואר. יש לוודא ולבדוק</span></div>')
+        + (o && o.emp ? `<div class="gl"><b>${o.emp}%</b><span>מהבוגרים מועסקים</span></div>` : '')
+        + (tu ? `<div class="gl"><b>${tu.toLocaleString('he-IL')} ₪</b><span>שכר לימוד לשנה</span></div>` : '')
+        + (o ? `<p class="gl-src">שכר ותעסוקה: עבודאטה, משרד העבודה (נתוני למ"ס, ממוצע לכל בוגרי התחום). <a href="compare.html?f=${encodeURIComponent(degName)}">השוואה לתחומים אחרים</a></p>` : ''); }
     const S = [];
     // 1. קבלה
     const thr = Number(d['סף משוקלל']) || null;

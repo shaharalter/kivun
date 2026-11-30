@@ -313,7 +313,7 @@ body.cmp-on{padding-bottom:120px}
 .dp-list{padding-inline-start:20px}.dp-list li{margin:0 0 10px}
 .dp-cols{columns:2 240px;padding-inline-start:20px}
 .inst-sum{margin:6px 0;color:var(--ink)}
-.why-mini{list-style:none;padding:0;margin:6px 0;font-size:.95rem}.why-mini li.neg{color:var(--hard)}
+.why-mini{list-style:none;padding:0;margin:6px 0;font-size:.95rem}.why-mini li.neg{color:var(--hard)}.why-line{margin:6px 0;font-size:.92rem;line-height:1.55}.why-line .ok,.why-line .chk{font-weight:700;color:var(--ink)}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/kivun.css">
@@ -575,6 +575,7 @@ body.cmp-on{padding-bottom:120px}
           <label>חשיבה מילולית<input type="number" id="secV" min="50" max="150" step="1" inputmode="numeric"></label>
           <label>חשיבה כמותית<input type="number" id="secQ" min="50" max="150" step="1" inputmode="numeric"></label>
         </div>
+        <details class="more eng-more"><summary>מה הציון באנגלית אומר? (כמה קורסים תצטרכו)</summary>
         <table class="eng-table" id="engLevelsTable">
           <thead><tr><th>טווח ציון</th><th>רמת אנגלית</th><th>קורסים עד לפטור</th><th>השפעה על שכר הלימוד</th></tr></thead>
           <tbody>
@@ -586,6 +587,7 @@ body.cmp-on{padding-bottom:120px}
           </tbody>
         </table>
         <p class="eng-src" style="font-size:.84rem;color:var(--muted);margin:8px 0 0">המחיר לקורס משתנה בין המוסדות. לדוגמה, בבר-אילן בתשפ"ז: מתקדמים א׳ 2,344 ₪, בסיסי 3,516 ₪ וטרום בסיסי ב׳ 3,516 ₪. ברייכמן: 1,800 ₪ לכל קורס. מתקדמים ב׳ בדרך כלל בלי תשלום במהלך שנת הלימודים. מקורות: <a href="https://www.biu.ac.il/en/registration-and-admission/tuition/undergraduate-tuition" target="_blank" rel="noopener">בר-אילן</a>, <a href="https://www.runi.ac.il/media/vcmbhedw/%D7%AA%D7%A7%D7%A0%D7%95%D7%9F-%D7%A9%D7%9B%D7%A8-%D7%9C%D7%99%D7%9E%D7%95%D7%93-2026-27.pdf" target="_blank" rel="noopener">רייכמן</a>.</p>
+        </details>
       </div>
     </div>
     <div class="field"><label class="check"><input type="checkbox" id="mech"> סיימתי או אסיים מכינה קדם-אקדמית</label>
@@ -2730,7 +2732,7 @@ body.cmp-on{padding-bottom:120px}
                 <div><span class="inst-name">${d['מוסד']}</span> <span class="meta">(${inst['עיר'] || ''})</span></div>
                 <span class="badge ${adm.status}">${adm.label}</span>
               </div>
-              ${(() => { const w = whyReasons(entry, item, whyCtx); entry.why = w; const pos = w.pos.slice(0, 2), neg = w.neg.slice(0, 1); return (pos.length || neg.length) ? `<ul class="why-mini">${pos.map(x => `<li>✓ ${x}</li>`).join('')}${neg.map(x => `<li class="neg">✗ ${x}</li>`).join('')}</ul>` : ''; })()}
+              ${(() => { const w = whyReasons(entry, item, whyCtx); entry.why = w; const fieldLvl = new Set([...(prof.answered ? fieldWhy(item.field, prof) : []), marketWhy(item.field)]); const pos = w.pos.filter(x => !fieldLvl.has(x) && !/בחרת בתחום|שייך לתחום העניין/.test(x)).slice(0, 2), neg = w.neg.slice(0, 1); return (pos.length || neg.length) ? `<p class="why-line">${pos.length ? `<span class="ok">מתאים:</span> ${pos.join('; ')}.` : ''}${neg.length ? ` <span class="chk">לבדוק:</span> ${neg[0]}.` : ''}</p>` : ''; })()}
               <p class="inst-sum"><b>קבלה:</b> ${!d['ערוצי קבלה'] ? 'לא ידוע. יש לוודא ולבדוק' : d['סטטוס'] === 'מאומת חלקית' ? 'יש לוודא – תנאי הקבלה במוסד זה דינמיים ומשתנים ואינם מפורסמים באתר' : d['ערוצי קבלה']}</p>
               <div class="inst-actions">
                 <button type="button" class="btn small sun plan-housing-btn" data-cidx="${cIdx}">לכל הפרטים על התואר</button>
@@ -2778,6 +2780,7 @@ body.cmp-on{padding-bottom:120px}
     `;
 
     try { if (window.KivunState && bag.finalAvg) KivunState.set({ avg: bag.finalAvg, psy: psy || '', noPsy: $('noPsy').checked }); } catch (e) {}
+    try { if (window.KivunState && !noProfile) KivunState.set({ fit: Object.fromEntries((window.KV_LAST_RANK || []).slice(0, 30).map(x => [x[0], x[2]])) }); } catch (e) {}
     ['wizard', 'detailView', 'home', 'quizIntro'].forEach(id => $(id).classList.add('hidden'));
     $('results').innerHTML = html;
     $('results').classList.remove('hidden');

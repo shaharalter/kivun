@@ -53,6 +53,16 @@ table.cp td.best b::after{content:" ★";color:var(--sun-2)}
 .cp-note{font-size:.82rem;color:var(--muted);max-width:90ch}
 .cp-empty{padding:26px;text-align:center;background:var(--field);border:2px dashed var(--line-2);border-radius:16px;color:var(--slate)}
 table.cp tbody th,table.cp thead th:first-child{position:sticky;right:0;z-index:1}
+ @media (max-width:600px){
+  .cp-tw{overflow:visible}
+  table.cp{min-width:0;border:0;background:none}
+  table.cp thead{display:none}
+  table.cp,table.cp tbody,table.cp tr{display:block;width:100%}
+  table.cp tr{margin:0 0 12px;border:2px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+  table.cp tbody th{display:block;width:auto;position:static;border-bottom:1.5px solid var(--line-2)}
+  table.cp td{display:block;border-bottom:1px dashed var(--line-2);border-inline-start:6px solid var(--fc)}
+  table.cp td::before{content:attr(data-f);display:block;font:700 .8rem var(--kv-body);color:var(--ink);margin-bottom:2px}
+ }
 @media print{.cp-pick,.cp-quick,.cp-actions{display:none!important}table.cp{min-width:0}}
 </style>
 <link rel="stylesheet" href="assets/kivun.css">
@@ -134,11 +144,15 @@ table.cp tbody th,table.cp thead th:first-child{position:sticky;right:0;z-index:
   function row(label, sub, list, cell, num, best) {
     let bi = -1;
     if (best) { const vals = list.map(num); const ok = vals.map((v, i) => [v, i]).filter(x => x[0] != null); if (ok.length > 1) { ok.sort((a, b) => best === 'max' ? b[0] - a[0] : a[0] - b[0]); if (ok[0][0] !== ok[1][0]) bi = ok[0][1]; } }
-    return `<tr><th scope="row">${label}${sub ? `<small>${sub}</small>` : ''}</th>${list.map((s, i) => `<td${i === bi ? ' class="best"' : ''}>${cell(s)}</td>`).join('')}</tr>`;
+    return `<tr><th scope="row">${label}${sub ? `<small>${sub}</small>` : ''}</th>${list.map((s, i) => `<td data-f="${esc(s.f)}" style="--fc:${COLORS[i]}"${i === bi ? ' class="best"' : ''}>${cell(s)}</td>`).join('')}</tr>`;
   }
   const head = list => `<thead><tr><th scope="col"></th>${list.map((s, k) => `<th scope="col" style="--fc:${COLORS[k]}">${esc(s.f)}</th>`).join('')}</tr></thead>`;
   const ser = (s, i) => s.o && s.o.series ? s.o.series[i] : null;
 
+  // התאמה מהשאלון (נשמרת בדפדפן בסוף השאלון)
+  const FIT = (() => { try { const k = JSON.parse(localStorage.getItem('kivun_profile_v1') || '{}') || {}; return k.fit && typeof k.fit === 'object' && Object.keys(k.fit).length ? k.fit : null; } catch (e) { return null; } })();
+  const fitTier = f => { if (!FIT || FIT[f] == null) return '<span class="unk">לא נבדק בשאלון</span>'; const mx = Math.max(...Object.values(FIT)) || 1, r = FIT[f] / mx;
+    return `<b>${r >= .85 ? 'הכי מתאים לך' : r >= .6 ? 'מתאים לך' : r >= .35 ? 'כדאי לבדוק' : 'פחות מתאים'}</b>`; };
   function render(push) {
     const picked = sel.filter(Boolean).filter((f, i, a) => a.indexOf(f) === i);
     try { localStorage.setItem('kv-compare', JSON.stringify(picked)); } catch (e) {}
@@ -149,6 +163,7 @@ table.cp tbody th,table.cp thead th:first-child{position:sticky;right:0;z-index:
     const after = `<section class="cp-sec"><h2>היום שאחרי התואר</h2><p class="sub">שכר חודשי ברוטו ממוצע של בוגרי תואר ראשון בתחום, לפי מספר השנים מסיום התואר. הכוכב מסמן את הערך הגבוה בשורה.</p>
       ${chart(L)}
       <div class="cp-tw" style="margin-top:14px"><table class="cp">${head(L)}<tbody>
+      ${FIT ? row('ההתאמה שלך', 'לפי השאלון, יחסית לתחום שהכי מתאים לך', L, s => fitTier(s.f), null) : ''}
       ${row('שכר בשנה–שנתיים הראשונות', 'כמה מרוויחים בהתחלה', L, s => nis(ser(s, 0)) + proxyNote(s), s => ser(s, 0), 'max')}
       ${row('שכר אחרי 5–6 שנים', 'ההשוואה לממוצע של כל הבוגרים', L, s => nis(s.o && s.o.sal) + vs(s.o && s.o.salVs), s => s.o && s.o.sal, 'max')}
       ${row('שכר אחרי 9–10 שנים', 'לאן השכר מגיע עם הניסיון', L, s => nis(ser(s, 4)), s => ser(s, 4), 'max')}

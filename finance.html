@@ -104,7 +104,7 @@ input[aria-invalid="true"]{border-color:var(--hard)!important}
 </div></header>
 <main class="wrap" id="main">
 <h1>סימולטור פיננסי לתואר</h1>
-<p class="lead">כמה יעלה התואר, כמה צריך לעבוד, ואיך ייראה החיסכון שלכם לאורך השנים. שכר הלימוד, שכר הדירה בעיר, המעונות והמלגות נשלפים מהמאגר. את כל השאר אפשר לשנות לפי המצב שלכם. הסכומים במחירי היום.</p>
+<p class="lead">כמה יעלה התואר ומה יכסה אותו. המספרים מהמאגר, ואפשר לשנות כל אחד מהם.</p>
 
 <div class="layout">
 <form id="f" onsubmit="return false" aria-label="נתוני הסימולציה">
@@ -215,7 +215,7 @@ input[aria-invalid="true"]{border-color:var(--hard)!important}
   </section>
 </div>
 </div>
-<a class="mobbar" id="mobbar" href="#results"><span>יתרה בסוף התואר: <b id="mobEnd">—</b></span><span>לתוצאות ↓</span></a>
+<a class="mobbar" id="mobbar" href="#results"><span><span id="mobLbl">עלות התואר</span>: <b id="mobEnd">—</b></span><span>לתוצאות ↓</span></a>
 <p class="foot">מקורות: שכר לימוד ותשלומים נלווים – אתרי המוסדות (במאגר הנתונים); שכר דירה ממוצע – הלמ״ס 2025; מעונות – מחירוני המוסדות; מלגות, פיקדון ומענק שחרור – האגף לחיילים משוחררים והגופים המעניקים; שכר מינימום – <a href="https://www.btl.gov.il/MEDINIYUT/GENERALDATA/Pages/%D7%A9%D7%9B%D7%A8%20%D7%9E%D7%99%D7%A0%D7%99%D7%9E%D7%95%D7%9D.aspx" target="_blank" rel="noopener">ביטוח לאומי</a>. הסימולציה היא הערכה בלבד ואינה ייעוץ פיננסי. יש לוודא כל סכום מול הגורם הרשמי.</p>
 </main>
 
@@ -359,7 +359,7 @@ function recalc(){
     S.end>=0?['יתרה בסוף התואר',money(S.end),'good']:['חסר למימון עד סוף התואר',money(-S.end),touched?'bad':''],
     ...(S.debt?[['חוב הלוואה בסיום',money(S.debt),''],['החזר חודשי אחרי התואר',money(S.pay)+(num('rate')?'':' *'),'']]:[]),
   ].map(([l,b,c])=>`<div class="kpi ${c}"><span>${l}</span><b>${b}</b></div>`).join('');
-  $('mobEnd').textContent=money(S.end);
+  if(!touched){$('mobLbl').textContent='עלות התואר';$('mobEnd').textContent=money(S.totalCost)}else{$('mobLbl').textContent=S.end>=0?'יתרה בסוף התואר':'חסר עד סוף התואר';$('mobEnd').textContent=money(Math.abs(S.end))}
   drawChart(S);drawTable(S);drawTips(S);sanity();
 }
 
