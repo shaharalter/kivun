@@ -1035,7 +1035,7 @@ body.cmp-on{padding-bottom:120px}
   // עיקרון: שואלים על יום עבודה, לא על סקרנות. "מעניין אותי איך אנשים חושבים" ≠ "אני רוצה לטפל באנשים כל יום".
   // כל תשובה מוסיפה ניקוד ל"ממדים" (סוגי עבודה), ולכל תחום יש פרופיל ממדים משלו. הרציונל המלא במסמך הפנימי.
   const DIMS = {
-    care: { n: 'טיפול ישיר באנשים', c: '#E5484D' }, counsel: { n: 'הקשבה וליווי רגשי', c: '#F76B15' }, teach: { n: 'הוראה והדרכה', c: '#F5A524' },
+    care: { n: 'טיפול ישיר באנשים', c: '#E5484D' }, move: { n: 'תנועה, שיקום וספורט', c: '#F06C1C' }, counsel: { n: 'הקשבה וליווי רגשי', c: '#F76B15' }, teach: { n: 'הוראה והדרכה', c: '#F5A524' }, kids: { n: 'עבודה עם ילדים קטנים', c: '#E6A100' },
     persuade: { n: 'שכנוע וטיעון', c: '#1B4FB8' }, lead: { n: 'ניהול והובלה', c: '#2F9E44' }, insight: { n: 'הבנת אנשים לצורך החלטות', c: '#8E4EC6' },
     code: { n: 'פיתוח תוכנה', c: '#4B3FE0' }, elec: { n: 'חשמל ואלקטרוניקה', c: '#0091FF' }, mech: { n: 'מכונות ותנועה', c: '#0E7C86' },
     build: { n: 'מבנים ותשתיות', c: '#A1523A' }, process: { n: 'ייעול מערכות ותהליכים', c: '#12A594' }, data: { n: 'נתונים וניתוח', c: '#3E63DD' },
@@ -1055,9 +1055,11 @@ body.cmp-on{padding-bottom:120px}
     { id: 'w6', q: 'לשבת על טבלאות נתונים גדולות ולמצוא דפוס שאף אחד לא שם לב אליו', w: { data: 1, math: .3 } },
     { id: 'w7', q: 'לבדוק מטופל, להבין מה יש לו ולהחליט על טיפול', w: { bio: 1, care: .5 } },
     { id: 'w8', q: 'לטפל באנשים פיזית: לשקם, לתרגל, לחבוש, לעזור לחזור לתפקד', w: { care: 1, bio: .3 } },
+    { id: 'w27', q: 'לבנות לאדם תוכנית תרגול ולראות אותו חוזר ללכת, לרוץ או להשתמש ביד אחרי פציעה', w: { move: 1, care: .4 } },
     { id: 'w9', q: 'לשבת שעה מול אדם שקשה לו, להקשיב ולעזור לו להתמודד', w: { counsel: 1 } },
     { id: 'w10', q: 'ללמד קבוצה של תלמידים לאורך שנה ולראות אותם מתקדמים', w: { teach: 1 } },
     { id: 'w11', q: 'לבנות טיעון מתוך חוקים ופסקי דין ולהציג אותו מול הצד השני', w: { rules: 1, persuade: .5 } },
+    { id: 'w28', q: 'לנסח חוזה או מסמך משפטי מדויק שמגן על הלקוח, ולנהל עליו משא ומתן', w: { rules: 1, persuade: .3, audit: .2 } },
     { id: 'w12', q: 'לנהל משא ומתן ולשכנע לקוח או שותף לסגור עסקה', w: { persuade: 1, money: .4 } },
     { id: 'w13', q: 'לנהל צוות ותקציב, ולהיות אחראי/ת שהפרויקט עומד ביעדים', w: { lead: 1, money: .2 } },
     { id: 'w14', q: 'לנתח דוחות כספיים ולהחליט איפה כדאי להשקיע', w: { money: 1, data: .3 } },
@@ -1083,6 +1085,7 @@ body.cmp-on{padding-bottom:120px}
     { id: 'p5', a: 'רוב היום עם אנשים: שיחות, פגישות, צוות', b: 'רוב היום בריכוז: מול מחשב, חומר או מכשיר', wa: { care: .4, counsel: .4, teach: .4, persuade: .4, lead: .4 }, wb: { code: .4, elec: .3, mech: .3, data: .4, lab: .3, math: .3 } },
     { id: 'p6', a: 'עבודה שיש בה תשובה נכונה ואפשר לבדוק אותה', b: 'עבודה של פרשנות: לשכנע, להתווכח, לנסח', wa: { math: .5, code: .4, elec: .3, mech: .3, data: .3, lab: .3 }, wb: { rules: .6, persuade: .5, words: .5 } },
     { id: 'p7', a: 'שבסוף רואים משהו מוחשי שבניתי', b: 'שבסוף יש החלטה, תוכנית או מסמך שהשפיעו', wa: { build: .6, mech: .6, visual: .4, elec: .3 }, wb: { lead: .4, rules: .4, words: .3, money: .3, society: .3 } },
+    { id: 'p9', a: 'ללמד ולטפח ילדים קטנים (גן, כיתות א׳–ג׳)', b: 'ללמד בני נוער או מבוגרים תחום דעת לעומק', wa: { kids: 1 }, wb: { teach: .3, words: .4 } },
     { id: 'p8', a: 'בית חולים או קליניקה', b: 'חברת הייטק או משרד', wa: { bio: .6, care: .6 }, wb: { code: .4, money: .3, data: .3, lead: .2 } }
   ].map(x => ({ ...x, kind: 'pair' }));
   // חלק 3: במה אני חזק/ה (1–5). יכולת לא שווה עניין, אבל היא מנבאת הצלחה ונשירה בתואר.
@@ -1118,29 +1121,29 @@ body.cmp-on{padding-bottom:120px}
   // פרופיל ממדים לכל תחום באתר (1 = הממד המרכזי, משקל נמוך = ממד משני)
   const FIELD_DIMS = {
     'מדעי המחשב': { code: 1, math: .4, data: .3 }, 'הנדסת תוכנה': { code: 1, process: .2, elec: .2 }, 'הנדסאי תוכנה': { code: 1 },
-    'מדעי הנתונים': { data: 1, code: .5, math: .4 }, 'מערכות מידע': { code: .7, process: .5, money: .3, data: .3 },
+    'מדעי הנתונים': { data: 1, code: .6, math: .3 }, 'מערכות מידע': { code: .7, process: .5, money: .3, data: .3 },
     'הנדסת חשמל ואלקטרוניקה': { elec: 1, math: .4, code: .2 }, 'הנדסאי חשמל ואלקטרוניקה': { elec: 1 },
     'הנדסת מכונות': { mech: 1, math: .3, build: .2 }, 'הנדסאי מכונות': { mech: 1 }, 'הנדסת אווירונאוטיקה וחלל': { mech: 1, math: .5, elec: .2 },
     'הנדסה אזרחית': { build: 1, mech: .3, math: .2 }, 'הנדסאי בניין': { build: 1 }, 'הנדסת תעשייה וניהול': { process: 1, data: .5, lead: .3, money: .2 },
     'הנדסה כימית': { lab: .8, mech: .5, process: .4, math: .3 }, 'הנדסת חומרים': { lab: .8, mech: .6, math: .3 },
-    'הנדסה ביו-רפואית': { bio: .7, elec: .6, mech: .5, code: .2 },
+    'הנדסה ביו-רפואית': { elec: .7, mech: .6, life: .5, bio: .4, code: .2 },
     'אדריכלות': { visual: .8, build: .8 }, 'הנדסאי אדריכלות ועיצוב פנים': { visual: .8, build: .6 }, 'עיצוב פנים': { visual: 1, build: .4 },
     'רפואה': { bio: 1, care: .5, lab: .2 }, 'רפואת שיניים': { bio: .9, care: .5, mech: .2 }, 'סיעוד': { care: 1, bio: .6, counsel: .2 },
-    'רפואת חירום (פרמדיק)': { care: 1, bio: .6 }, 'פיזיותרפיה': { care: 1, bio: .5 }, 'ריפוי בעיסוק': { care: .9, counsel: .4, teach: .2 },
-    'הפרעות בתקשורת': { care: .8, teach: .4, counsel: .3, words: .2 }, 'רוקחות': { bio: .7, lab: .7, care: .2 }, 'מדעי המעבדה הרפואית': { lab: .9, bio: .5, life: .4 },
-    'אופטומטריה': { bio: .8, care: .5 }, 'תזונה': { bio: .7, care: .5, counsel: .3 },
-    'פסיכולוגיה': { counsel: 1, insight: .5, lab: .2 }, 'מדעי ההתנהגות': { insight: .8, counsel: .4, lab: .2 }, 'עבודה סוציאלית': { counsel: 1, society: .6 },
+    'רפואת חירום (פרמדיק)': { care: 1, bio: .6 }, 'פיזיותרפיה': { move: 1, care: .7, bio: .4 }, 'ריפוי בעיסוק': { care: .9, counsel: .4, move: .4, teach: .2 },
+    'הפרעות בתקשורת': { care: .8, teach: .4, counsel: .3, words: .2 }, 'רוקחות': { bio: .7, lab: .6, audit: .4, care: .2 }, 'מדעי המעבדה הרפואית': { lab: .9, bio: .5, life: .4 },
+    'אופטומטריה': { bio: .7, care: .5, elec: .2 }, 'תזונה': { bio: .5, counsel: .5, care: .4, life: .3 },
+    'פסיכולוגיה': { counsel: .9, insight: .6, lab: .4, data: .2 }, 'מדעי ההתנהגות': { insight: .8, counsel: .4, lab: .2 }, 'עבודה סוציאלית': { counsel: 1, society: .6 },
     'קרימינולוגיה': { society: .7, rules: .5, insight: .4 }, 'סוציולוגיה ואנתרופולוגיה': { society: .8, insight: .6, words: .3 },
-    'חינוך ולמידה': { teach: 1, counsel: .3 }, 'הוראה בחטיבה ובתיכון': { teach: 1, words: .2 }, 'הוראה בבית הספר היסודי': { teach: 1, counsel: .2 },
-    'חינוך לגיל הרך': { teach: 1, care: .4 }, 'חינוך מיוחד': { teach: .9, care: .5, counsel: .4 }, 'חינוך גופני וספורט': { teach: .9, care: .4 },
-    'משפטים': { rules: 1, persuade: .6, words: .3 }, 'מדע המדינה ויחסים בינלאומיים': { society: .8, persuade: .4, words: .4 },
+    'חינוך ולמידה': { teach: 1, counsel: .3 }, 'הוראה בחטיבה ובתיכון': { teach: 1, words: .3 }, 'הוראה בבית הספר היסודי': { teach: 1, kids: .5, counsel: .2 },
+    'חינוך לגיל הרך': { teach: 1, kids: .9, care: .3 }, 'חינוך מיוחד': { teach: .9, care: .5, counsel: .4 }, 'חינוך גופני וספורט': { teach: .8, move: .8 },
+    'משפטים': { rules: 1, persuade: .5, words: .3 }, 'מדע המדינה ויחסים בינלאומיים': { society: .8, persuade: .4, words: .4 },
     'מנהל ומדיניות ציבורית': { society: .7, lead: .6, process: .3 },
     'כלכלה': { money: .8, data: .6, math: .4, society: .2 }, 'מנהל עסקים': { lead: .8, money: .7, insight: .5, persuade: .4 }, 'חשבונאות': { money: .8, audit: .8 },
     'תקשורת': { stage: 1, persuade: .5, words: .4, insight: .3 },
     'מתמטיקה': { math: 1, data: .3 }, 'פיזיקה': { math: .8, lab: .8 }, 'כימיה': { lab: 1, math: .2 }, 'ביולוגיה': { life: 1, lab: .6, nature: .2 },
     'ביוטכנולוגיה': { life: .8, lab: .8, process: .2 }, 'מדעי המוח': { life: .9, lab: .5, insight: .3, data: .3 },
     'מדעי הסביבה וכדור הארץ': { nature: 1, lab: .5 }, 'חקלאות ומדעי הצמח': { nature: 1, lab: .4 },
-    'היסטוריה': { words: 1 }, 'פילוסופיה': { words: 1, math: .2 }, 'ספרות': { words: 1 }, 'ספרות ושפה אנגלית': { words: 1, teach: .2 },
+    'היסטוריה': { words: 1, teach: .2 }, 'פילוסופיה': { words: 1, math: .2 }, 'ספרות': { words: 1 }, 'ספרות ושפה אנגלית': { words: 1, teach: .2 },
     'שפה וספרות ערבית': { words: .9, teach: .3 }, 'מדעי היהדות, תנ״ך ותלמוד': { words: 1, teach: .3 }, 'מזרח תיכון ואסלאם': { words: .8, society: .5 },
     'גאוגרפיה': { society: .6, nature: .6, data: .3 },
     'אמנות': { visual: 1, stage: .3 }, 'תקשורת חזותית': { visual: 1, stage: .3, code: .1 }, 'עיצוב תעשייתי': { visual: .9, mech: .4 }, 'עיצוב אופנה': { visual: 1 },
@@ -1158,26 +1161,28 @@ body.cmp-on{padding-bottom:120px}
     let answered = 0;
     const aVals = QUIZ_A.map(x => num(x.id)).filter(v => v != null);
     const mean = aVals.length ? aVals.reduce((a, b) => a + b, 0) / aVals.length : 3;
-    QUIZ_A.forEach(x => { const v = num(x.id); const mx = 2; if (v == null) { add(x.w, 0, mx); return; } answered++;
+    QUIZ_A.forEach(x => { const v = num(x.id); const mx = 2; if (v == null) return; answered++; // שאלה שדילגו עליה לא נספרת בכלל
       add(x.w, .55 * (v - 3) + .45 * (v - mean), mx, v >= 4 ? `סימנת ${v} מתוך 5 ל„${x.q}”` : null); });
-    QUIZ_B.forEach(x => { const v = num(x.id); add(x.wa, 0, 2.4, null, false); add(x.wb, 0, 2.4, null, false); if (v == null) return; answered++;
+    QUIZ_B.forEach(x => { const v = num(x.id); if (v == null) return; add(x.wa, 0, 2.4, null, false); add(x.wb, 0, 2.4, null, false); answered++;
       const s = (3 - v) * 1.2; // חיובי = ימין (a)
       add(x.wa, s, 0, s >= 1.2 ? `העדפת „${x.a}” על פני „${x.b}”` : null, false); add(x.wb, -s, 0, -s >= 1.2 ? `העדפת „${x.b}” על פני „${x.a}”` : null, false); });
-    QUIZ_D.forEach(x => { const v = num(x.id); add(x.w, 0, 1); if (v == null) return; answered++;
+    QUIZ_D.forEach(x => { const v = num(x.id); if (v == null) return; add(x.w, 0, 1); answered++;
       add(x.w, (v - 3) * .3, 0, v >= 4 ? `ציינת שאת/ה חזק/ה ב: ${x.q.split(':')[0]}` : null); });
-    const pct = {}; Object.keys(DIMS).forEach(k => { pct[k] = max[k] ? Math.max(0, Math.min(100, Math.round(100 * raw[k] / max[k]))) : 0; });
+    // ממד שאף שאלה שנענתה לא בודקת אותו = לא ידוע (null), ולא 0
+    const pct = {}; Object.keys(DIMS).forEach(k => { pct[k] = max[k] ? Math.max(0, Math.min(100, Math.round(100 * raw[k] / (max[k] + .8)))) : null; }); // +0.8: ממד שנבדק בשאלה אחת בלבד לא קופץ ל-100 מתשובה אחת;
     Object.keys(why).forEach(k => why[k].sort((a, b) => b[0] - a[0]));
-    const top = Object.keys(DIMS).filter(k => pct[k] > 0).sort((a, b) => pct[b] - pct[a]).slice(0, 3);
+    const top = Object.keys(DIMS).filter(k => (pct[k] || 0) > 0).sort((a, b) => pct[b] - pct[a]).slice(0, 3);
     const sd = aVals.length > 5 ? Math.sqrt(aVals.reduce((a, v) => a + (v - mean) ** 2, 0) / aVals.length) : 9;
     return { pct, why, top, answered, dims: true, flat: sd < .6 };
   }
   // התאמה של תחום (0–100): ממוצע משוקלל של הממדים שלו, כשהממד המרכזי שוקל יותר
   function fieldFit(f, prof) {
-    const w = fieldDims(f); const ks = Object.keys(w); if (!ks.length) return 0;
+    const w0 = fieldDims(f); const w = {}; Object.keys(w0).forEach(k => { if (prof.pct[k] != null) w[k] = w0[k]; });
+    const ks = Object.keys(w); if (!ks.length) return 0;
     const tot = ks.reduce((a, k) => a + w[k] * w[k], 0);
     let fit = ks.reduce((a, k) => a + w[k] * w[k] * prof.pct[k], 0) / tot;
     // דמיון בצורה: תחום שחסרים בו ממדים שהמשתמש חזק בהם מקבל פחות (למשל אדריכלות מול עיצוב אופנה למי שגם אוהב בנייה)
-    const U = Object.keys(DIMS).map(k => prof.pct[k]), F = Object.keys(DIMS).map(k => w[k] || 0);
+    const U = Object.keys(DIMS).map(k => prof.pct[k] || 0), F = Object.keys(DIMS).map(k => w[k] || 0);
     const nu = Math.hypot(...U), nf = Math.hypot(...F);
     const cos = nu && nf ? U.reduce((a, u, i) => a + u * F[i], 0) / (nu * nf) : 0;
     fit = fit * (.4 + .6 * cos * cos);
@@ -2597,6 +2602,8 @@ body.cmp-on{padding-bottom:120px}
     const scoredFields = allFields.map(f => {
       const fit = noProfile ? 0 : fieldFit(f, prof);
       let score = fit + (noProfile ? 0 : marketBoost(f, fit));
+      // שכיחות: תחום שנלמד בהרבה מוסדות מקבל תוספת קטנה (עד 4), כשיש התאמה. כך תחום נדיר לא עוקף תחום נפוץ ודומה רק בגלל פרט קטן
+      if (!noProfile && fit >= 30) { const nProg = DB.degrees.filter(d => d['תחום לימוד'] === f && d['סטטוס'] !== 'לא קיים במוסד').length; score += Math.min(4, Math.log2(1 + nProg)); }
       const sample = DB.degrees.find(d => d['תחום לימוד'] === f);
       if (sample && STATE.interests.has(sample['קטגוריה'])) score += 20;
       if (STATE.chosenProgs.has(f) || chosenFields.has(f)) score += 35;
