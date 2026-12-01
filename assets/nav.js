@@ -12,8 +12,7 @@
   const DECIDE = [
     ['compare.html', 'השוואת תחומים', 'שכר ותעסוקה אחרי התואר, 2–3 תחומים בטבלה'],
     ['finance.html', 'כמה זה יעלה', 'סימולטור: עלות התואר ומה מכסה אותה'],
-    ['checklist.html', 'רשימת בדיקה להחלטה', 'מה לבדוק לפני שבוחרים תואר – להורדה'],
-    ['gear.html', 'מה צריך לשנה א׳', 'איזה מחשב וציוד לפי תחום'],
+    ['checklist.html', 'לפני שמתחילים ללמוד', 'מה לבדוק ומה לקנות לשנה א׳'],
   ];
   const TOOLS = FIND.concat(DECIDE);
   const cur = f => (here === f ? ' aria-current="page"' : '');
@@ -26,11 +25,8 @@
     <button class="kv-burger" type="button" aria-expanded="false" aria-controls="kvNav" aria-label="תפריט">☰</button>
     <nav class="kv-nav" id="kvNav" aria-label="ניווט ראשי">
       <a href="index.html"${here === 'index.html' ? ' aria-current="page"' : ''}>מה ללמוד</a>
-      <div class="kv-dd${FIND.some(t => t[0] === here) ? ' cur' : ''}"><button type="button" aria-expanded="false">למצוא מידע</button>
-        <div class="kv-menu">${FIND.map(t => `<a href="${t[0]}"${cur(t[0])}>${t[1]}<small>${t[2]}</small></a>`).join('')}</div></div>
-      <div class="kv-dd${DECIDE.some(t => t[0] === here) ? ' cur' : ''}"><button type="button" aria-expanded="false">להחליט</button>
-        <div class="kv-menu">${DECIDE.map(t => `<a href="${t[0]}"${cur(t[0])}>${t[1]}<small>${t[2]}</small></a>`).join('')}</div></div>
-      <a href="grad.html"${cur('grad.html')}>תואר שני</a>
+      <a href="data.html"${cur('data.html')}>מאגר התארים</a>
+      <a href="compare.html"${cur('compare.html')}>השוואה</a>
       <a href="plan.html"${cur('plan.html')}>התוכנית שלי${(() => { try { const n = (JSON.parse(localStorage.getItem('kivun_short') || '[]') || []).length; return n ? ` <span class="kv-nav-n">${n}</span>` : ''; } catch (e) { return ''; } })()}</a>
     </nav>
     <a class="kv-cta" href="index.html#quiz">לשאלון ההתאמה</a></div>`;
@@ -49,9 +45,13 @@
   // ===== שורת משפטי בתחתית כל עמוד + פרטי קשר =====
   // CONTACT: כתובת מייל לפניות (ריק = עדיין לא פורסמה)
   const CONTACT = '';
-  { const f = document.createElement('div'); f.className = 'kv-legal';
-    f.innerHTML = '<p>כיוון הוא אתר עצמאי. ההמלצות לא מושפעות מתשלום של מוסדות.</p><p><a href="faq.html">איך זה עובד</a> · <a href="privacy.html">מדיניות פרטיות</a> · <a href="terms.html">תנאי שימוש</a> · <a href="accessibility.html">הצהרת נגישות</a>' + (CONTACT ? ' · <a href="mailto:' + CONTACT + '">יצירת קשר</a>' : '') + '</p>';
-    const go = () => { document.body.appendChild(f); document.querySelectorAll('.kv-contact').forEach(el => { if (CONTACT) { el.innerHTML = '<a href="mailto:' + CONTACT + '">' + CONTACT + '</a>'; } }); };
+  { const f = document.createElement('footer'); f.className = 'kv-foot';
+    const more = [['curricula.html', 'תוכניות לימודים'], ['combos.html', 'שילובי תארים'], ['transit.html', 'זמני נסיעה'], ['finance.html', 'כמה זה עולה'], ['grad.html', 'תואר שני'], ['checklist.html', 'לפני שמתחילים ללמוד']];
+    const about = [['faq.html', 'איך זה עובד'], ['privacy.html', 'מדיניות פרטיות'], ['terms.html', 'תנאי שימוש'], ['accessibility.html', 'הצהרת נגישות']];
+    f.innerHTML = '<nav aria-label="עוד באתר"><b>עוד באתר</b>' + more.map(x => '<a href="' + x[0] + '">' + x[1] + '</a>').join('') + '</nav>'
+      + '<nav aria-label="על האתר"><b>על האתר</b>' + about.map(x => '<a href="' + x[0] + '">' + x[1] + '</a>').join('') + (CONTACT ? '<a href="mailto:' + CONTACT + '">יצירת קשר</a>' : '') + '</nav>'
+      + '<p>כיוון הוא אתר עצמאי, וההמלצות לא מושפעות מתשלום של מוסדות. הנתונים מפרסומי המוסדות, המל״ג, הלמ״ס ומשרד העבודה, ונועדו להכוונה בלבד – לפני החלטה כדאי לוודא מול המוסד. © 2026 כיוון</p>';
+    const go = () => { document.body.appendChild(f); document.querySelectorAll('.kv-contact').forEach(el => { if (CONTACT) el.innerHTML = '<a href="mailto:' + CONTACT + '">' + CONTACT + '</a>'; }); };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go(); }
   // ===== מסגרת העמוד (עיצוב v2): פאנל, מספר מסך ואייקון =====
   const ICONS = {
@@ -65,6 +65,7 @@
   ICONS.degree = ICONS.grad.replace(/#1F7A4D/g, 'currentColor');
   ICONS.compare = '<svg viewBox="0 0 40 34"><path d="M20 3v28M8 31h24M6 9h28" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M6 9l-4 10h8zM34 9l-4 10h8z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>';
   ICONS.checklist = '<svg viewBox="0 0 36 36"><rect x="3" y="3" width="30" height="30" rx="6" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9 13l3 3 5-6M9 24l3 3 5-6M21 13h7M21 24h7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  ICONS.plan = '<svg viewBox="0 0 36 36"><path d="M18 4l4.2 8.6 9.4 1.4-6.8 6.6 1.6 9.4L18 25.6 9.6 30l1.6-9.4L4.4 14l9.4-1.4z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>';
   window.KIVUN_ICONS = ICONS;
   const PAGES = { 'index.html': ['index', '01'], 'finance.html': ['finance', '02'], 'transit.html': ['transit', '03'], 'curricula.html': ['curricula', '04'], 'combos.html': ['combos', '05'], 'grad.html': ['grad', '06'], 'data.html': ['data', '07'], 'degree.html': ['degree', '08'], 'compare.html': ['compare', '09'], 'checklist.html': ['checklist', '10'], 'plan.html': ['plan', '11'], 'gear.html': ['gear', '12'], 'privacy.html': ['legal', '13'], 'terms.html': ['legal', '14'], 'accessibility.html': ['legal', '15'], 'faq.html': ['legal', '16'] };
   const pg = PAGES[here];

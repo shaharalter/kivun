@@ -448,3 +448,28 @@ body.kv-p-legal{--pc:var(--grape);--pc-soft:var(--t-gray)}
 .kd-grid label{display:flex;flex-direction:column;gap:4px;font-size:.9rem;font-weight:600}
 .kd-grid input,.kd-grid select{padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--field,var(--surface));color:var(--ink);font:500 1rem var(--kv-body)}
 .kd-chk{display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-size:.9rem}
+
+/* תחתית אחת לכל האתר */
+.kv-foot{max-width:1240px;margin:22px auto 26px;padding:16px 16px 0;border-top:2px dashed var(--line);display:grid;grid-template-columns:1fr 1fr;gap:10px 24px;font-size:.88rem;color:var(--ink)}
+.kv-foot nav{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+.kv-foot nav b{flex-basis:100%;font-size:.9rem}
+.kv-foot a{color:var(--ink)}
+.kv-foot p{grid-column:1/-1;margin:6px 0 0;font-size:.82rem;line-height:1.6}
+@media (max-width:640px){.kv-foot{grid-template-columns:1fr}}
+@media print{.kv-foot{display:none}}
+/* תוצאות: כרטיסים ברוחב מלא, שורת "למה" אחת */
+#results .v2-match{grid-template-columns:1fr !important}
+.v3-why1{margin:0;font-size:.9rem;line-height:1.5}
+.v3-alt{margin:0;font-size:.85rem}
+.v2-rec-body{flex-wrap:wrap}
+.v2-rec-body>div:first-child{min-width:0;flex:1 1 140px}
+.v2-rec .v3-tier{flex:none}
+.rf-d>summary{cursor:pointer;font-weight:700;font-size:1.02rem}
+.rf-d[open]>summary{margin-bottom:8px}
+.v3-stat-line{margin:10px 0 0;font-size:.92rem}
+.v2-tools-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:720px){.v2-tools-3{grid-template-columns:1fr}}
+
+.v3-stat-line{display:flex;flex-wrap:wrap;gap:4px 16px}
+.v3-stat-line span{white-space:nowrap}
+#results .v2-recs{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
