@@ -120,6 +120,11 @@ html,body{max-width:100%;overflow-x:hidden}
 document.addEventListener('DOMContentLoaded', async () => {
   const $ = id => document.getElementById(id);
   const esc = v => v == null ? '' : String(v).replace(/[&<>"'`]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;', '`': '&#96;' }[c]));
+  // כמה מספרים באותו שדה ("*9392 / 03-5317000 / וואטסאפ 052-...") – קישור נפרד לכל אחד; וואטסאפ נפתח ב-wa.me
+  const phoneLinks = v => String(v).split(/\s*\/\s*/).map(part => { const m = part.match(/\*?\d[\d-]{2,}\d/); if (!m) return esc(part);
+    const num = m[0].replace(/-/g, ''), wa = /וואטסאפ/.test(part) && /^05\d{8}$/.test(num);
+    const href = wa ? `https://wa.me/972${num.slice(1)}` : `tel:${num}`;
+    return esc(part.slice(0, m.index)) + `<a href="${href}"${wa ? ' target="_blank" rel="noopener"' : ''}>${esc(m[0])}</a>` + esc(part.slice(m.index + m[0].length)); }).join(' / ');
   const UNK = '<span class="muted">לא ידוע. יש לוודא ולבדוק</span>';
   const nf = n => Number(n).toLocaleString('he-IL');
   const safeUrl = u => { const s = typeof u === 'object' && u ? u.url : u; return /^https?:\/\//.test(String(s || '')) ? String(s) : ''; };
@@ -228,7 +233,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       <dl class="dg-dl">
         <div><dt>מועדי הרשמה</dt><dd>${I['הרשמה – מועדים'] ? esc(I['הרשמה – מועדים']) : UNK}${I['הרשמה – נבדק'] ? ` <small class="muted">(נבדק ${esc(I['הרשמה – נבדק'])})</small>` : ''}</dd></div>
         <div><dt>להרשמה</dt><dd>${ext(I['הרשמה – קישור'], 'מערכת ההרשמה של המוסד') || UNK}</dd></div>
-        <div><dt>ייעוץ ורישום</dt><dd>${esc(d['קשר: יחידה / איש קשר'] || '')}${d['קשר: טלפון'] ? ` · <a href="tel:${esc(String(d['קשר: טלפון']).replace(/[^\d+]/g, ''))}">${esc(d['קשר: טלפון'])}</a>` : ''}${d['קשר: מייל'] ? ` · ${String(d['קשר: מייל']).split(/[ ,;]+/).filter(x => x.includes('@')).map(x => `<a href="mailto:${esc(x)}">${esc(x)}</a>`).join(' ')}` : ''}${!d['קשר: יחידה / איש קשר'] && !d['קשר: טלפון'] && !d['קשר: מייל'] ? (I['טלפון ראשי (מרכזייה)'] ? `מרכזייה: ${esc(I['טלפון ראשי (מרכזייה)'])}` : UNK) : ''}</dd></div>
+        <div><dt>ייעוץ ורישום</dt><dd>${esc(d['קשר: יחידה / איש קשר'] || '')}${d['קשר: טלפון'] ? ` · ${phoneLinks(d['קשר: טלפון'])}` : ''}${d['קשר: מייל'] ? ` · ${String(d['קשר: מייל']).split(/[ ,;]+/).filter(x => x.includes('@')).map(x => `<a href="mailto:${esc(x)}">${esc(x)}</a>`).join(' ')}` : ''}${!d['קשר: יחידה / איש קשר'] && !d['קשר: טלפון'] && !d['קשר: מייל'] ? (I['טלפון ראשי (מרכזייה)'] ? `מרכזייה: ${esc(I['טלפון ראשי (מרכזייה)'])}` : UNK) : ''}</dd></div>
         <div><dt>אתר המוסד</dt><dd>${ext(I['אתר רשמי']) || UNK}</dd></div>
       </dl>`]);
     // 8. תואר שני
