@@ -180,7 +180,7 @@
     S.forEach(f => DEG.filter(d => d['תחום לימוד'] === f).forEach(d => { const a = evalD(d, G0), b = evalD(d, G1); if (a.status !== 'good' && b.status === 'good') opened.push(`${f} – ${d['מוסד']}`); }));
     if (!dp && !db) { $('wRes').textContent = 'הזיזו אחד מהמחוונים.'; return; }
     if (dp && !G0.psy) return;
-    $('wRes').innerHTML = opened.length ? `<b>${opened.length} תארים נוספים</b> יעברו ל„סיכוי טוב”: ${opened.slice(0, 8).map(esc).join('; ')}${opened.length > 8 ? ' ועוד' : ''}.` : 'השיפור הזה לא משנה את הסיכוי באף תואר ברשימה. נסו שיפור גדול יותר, או בדקו מסלולים אחרים (מכינה, קבלה לפי בגרות בלבד).';
+    $('wRes').innerHTML = opened.length ? `<b>${opened.length === 1 ? 'תואר אחד נוסף' : opened.length + ' תארים נוספים'}</b> ${opened.length === 1 ? 'יעבור' : 'יעברו'} ל„סיכוי טוב”: ${opened.slice(0, 8).map(esc).join('; ')}${opened.length > 8 ? ' ועוד' : ''}.` : 'השיפור הזה לא משנה את הסיכוי באף תואר ברשימה. נסו שיפור גדול יותר, או בדקו מסלולים אחרים (מכינה, קבלה לפי בגרות בלבד).';
   }
 
   function steps() {
