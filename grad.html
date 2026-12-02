@@ -117,7 +117,7 @@ button,input,select{font:inherit;color:inherit}
   function baFit(p, ba) {
     if (!ba) return null;
     const req = p.reqBA || '';
-    const ex = (req.match(/(?:מלבד|למעט|שאינם בוגרי|שאינם בעלי)\s*([^)]+)/) || [])[1] || '';
+    const ex = (req.match(/(?:מלבד|למעט|שאינם בוגרי|שאינם בעלי|שאינו מתחום|שאינה מתחום|שלא מתחום|לא מתחום|לא בוגרי)\s*([^)]+)/) || [])[1] || '';
     const words = ba.split(/[\s,/]+/).map(w => w.replace(/^ו(?=[א-ת]{3})/, '')).filter(w => w.length >= 3 && !/^(תואר|ראשון|במדעי|מדעי|לימודי)$/.test(w));
     if (ex && words.some(w => ex.includes(w))) return 'excl';
     if (words.some(w => req.includes(w) || p.name.includes(w))) return 'yes';
@@ -154,7 +154,8 @@ button,input,select{font:inherit;color:inherit}
     const ba = $('fBA').value.trim(), avgRaw = $('fAvg').value.trim(), goal = $('fGoal').value, inst = $('fInst').value;
     const avg = avgRaw === '' ? null : Number(avgRaw);
     $('avgErr').textContent = avg != null && !(avg >= 60 && avg <= 100) ? 'ממוצע תואר הוא מספר בין 60 ל-100.' : '';
-    if ($('avgErr').textContent) return;
+    $('fAvg').setAttribute('aria-invalid', $('avgErr').textContent ? 'true' : 'false');
+    if ($('avgErr').textContent) { const r = $('mRes'); if (r) r.innerHTML = '<p class="muted">תקנו את הממוצע כדי לראות תוכניות מתאימות.</p>'; return; }
     let P = G.programs.filter(p => (!inst || p.inst === inst) && (!st.fac.size || st.fac.has(p.fac)));
     if (goal === 'thesis') P = P.filter(p => p.thesis || !p.nothesis);
     if (goal === 'pro') P = P.filter(p => p.nothesis || !p.thesis);
@@ -163,11 +164,13 @@ button,input,select{font:inherit;color:inherit}
       let grp = 'unk';
       if (avg != null && need) grp = avg >= need ? 'ok' : (avg >= need - 5 ? 'near' : 'no');
       else if (avg != null && p.floor && avg < p.floor) grp = 'no';
-      let score = { ok: 3, near: 2, unk: 1, no: 0 }[grp] * 10 + (fit === 'yes' ? 5 : fit === 'open' ? 3 : fit === 'maybe' ? 0 : fit === 'excl' ? -8 : 1);
+      const same = !!(ba && window.KivunSearch && KivunSearch.match((p.fac || '') + ' ' + (p.fac0 || '') + ' ' + p.name, ba));
+      let score = { ok: 3, near: 2, unk: 1, no: 0 }[grp] * 10 + (fit === 'yes' ? 5 : fit === 'open' ? 3 : fit === 'maybe' ? 0 : fit === 'excl' ? -8 : 1) + (same && fit !== 'excl' ? 9 : 0);
       const notes = [];
       if (avg != null && need) notes.push(avg >= need ? `הממוצע שלך (${avg}) עומד בסף (${need})` : `חסרות ${Math.round((need - avg) * 10) / 10} נקודות לסף (${need})`);
       if (avg != null && !need && p.floor) notes.push(avg >= p.floor ? `עובר את הסף הכללי של המוסד (${p.floor}); סף היחידה לא פורסם` : `מתחת לסף הכללי של המוסד (${p.floor})`);
       if (/בקורסי (?:ה)?(?:פסיכולוגיה|הליבה|התחום|החוג)|ממוצע בפסיכולוגיה/.test((p.note || '') + ' ' + (p.reqBA || ''))) notes.push('שימו לב: הסף כאן הוא ממוצע בקורסי התחום (למשל קורסי הפסיכולוגיה או קורסי הליבה), ולא ממוצע התואר הכללי שהזנתם. ההשוואה היא הערכה בלבד.');
+      if (same && fit !== 'excl') notes.push('המשך ישיר של התואר הראשון שלך');
       if (fit === 'yes') notes.push('התחום שלך מופיע בדרישות');
       else if (fit === 'open') notes.push('התוכנית פתוחה לבוגרי תחומים שונים');
       else if (fit === 'excl') notes.push('התוכנית מיועדת לבוגרי תחומים אחרים – לא לבוגרי התחום שלך');
@@ -185,7 +188,7 @@ button,input,select{font:inherit;color:inherit}
   }
   function renderList() {
     const q = $('q').value.trim(), inst = $('cInst').value, fac = $('cFac').value, deg = $('cDeg').value, th = $('cTh').value;
-    const L = G.programs.filter(p => (!q || (p.name + ' ' + p.fac + ' ' + p.fac0 + ' ' + p.reqBA).includes(q)) && (!inst || p.inst === inst) && (!fac || p.fac === fac) && (!deg || p.deg === deg)
+    const L = G.programs.filter(p => (!q || (window.KivunSearch ? KivunSearch.match(p.name + ' ' + p.fac + ' ' + p.fac0, q) : (p.name + ' ' + p.fac + ' ' + p.fac0 + ' ' + p.reqBA).includes(q))) && (!inst || p.inst === inst) && (!fac || p.fac === fac) && (!deg || p.deg === deg)
       && (!th || (th === 'thesis' ? p.thesis : th === 'pro' ? p.nothesis : p.reg === 'פתוחה'))).sort((a, b) => a.name.localeCompare(b.name, 'he'));
     $('count').textContent = `${L.length} תוכניות`;
     $('list').innerHTML = L.slice(0, shown).map(p => progHtml(p)).join('') || '<p>לא נמצאו תוכניות. נסו מילת חיפוש אחרת או הסירו סינון.</p>';

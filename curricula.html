@@ -101,6 +101,7 @@ details.el[open]>summary::after{content:"–"}
 .semt{display:inline-block;font-size:.72rem;border:1px solid var(--line);border-radius:6px;padding:0 5px;margin-inline-start:6px;color:var(--muted)}
 @media print{.top,.picker,.btn{display:none}.card{border:0}}
 .disc{font-size:.92rem;background:var(--sun-soft);border-radius:10px;padding:10px 14px;margin:10px 0 14px}
+.semnote{font-size:.82em;color:var(--muted);padding:4px 10px 8px}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/kivun.css">
@@ -129,7 +130,7 @@ const YN=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ז׳'];
 let cur={inst:null,deg:null};
 function initInst(){const s=$('inst');const E=Object.entries(DATA.institutions);const full=E.filter(([k,v])=>v.degs.length>(v.linkOnly||[]).length),lk=E.filter(([k,v])=>v.degs.length===(v.linkOnly||[]).length).sort((a,b)=>a[1].name.localeCompare(b[1].name,'he'));
  s.innerHTML=`<optgroup label="עם תוכניות מפורטות">${full.map(([k,v])=>`<option value="${k}">${esc(v.name)}</option>`).join('')}</optgroup><optgroup label="קישורים לדפים הרשמיים (פירוט בהמשך)">${lk.map(([k,v])=>`<option value="${k}">${esc(v.name)}</option>`).join('')}</optgroup>`;}
-function chips(){const I=DATA.institutions[cur.inst];const q=$('q').value.trim();const names=I.degs.filter(n=>!q||n.includes(q)).sort((a,b)=>a.localeCompare(b,'he'));$('chips').innerHTML=names.map(n=>`<button class="chip${(I.linkOnly||[]).includes(n)?' lk':''}" aria-pressed="${n===cur.deg}" data-d="${esc(n)}" ${(I.linkOnly||[]).includes(n)?'title="קישור לדף הרשמי – פירוט הקורסים עוד לא הוזן"':''}>${esc(n)}</button>`).join('')||'<span class="inst">לא נמצא תואר בשם הזה</span>';}
+function chips(){const I=DATA.institutions[cur.inst];const q=$('q').value.trim();const names=I.degs.filter(n=>!q||(window.KivunSearch?KivunSearch.match(n,q):n.includes(q))).sort((a,b)=>a.localeCompare(b,'he'));$('chips').innerHTML=names.map(n=>`<button class="chip${(I.linkOnly||[]).includes(n)?' lk':''}" aria-pressed="${n===cur.deg}" data-d="${esc(n)}" ${(I.linkOnly||[]).includes(n)?'title="קישור לדף הרשמי – פירוט הקורסים עוד לא הוזן"':''}>${esc(n)}</button>`).join('')||'<span class="inst">לא נמצא תואר בשם הזה</span>';}
 function cr(v){return typeof v==='string'?v.replace('/', '–'):(+v).toFixed(1).replace(/\.0$/,'.0')}
 
 function renderYears(I,p){const U=p.unit?p.unit.replace('"','״'):'נ״ז';const semN={'א':'סמ׳ א','ב':'סמ׳ ב','ש':'שנתי','ק':'קיץ'};
@@ -157,7 +158,8 @@ function render(){const I=DATA.institutions[cur.inst];chips();if(cur.deg&&!I.pro
  if(p.mode==='years'){$('out').innerHTML=renderYears(I,p);setUrl();return}
  if(p.mode==='link'){$('out').innerHTML=renderLink(I,p);setUrl();return}
  const url=I.catalogBase+encodeURIComponent(p.file)+I.catalogSuffix+(p.page?'#page='+p.page:'');
- const sems=p.sems;const okN=sems.filter(s=>s.ok).length;const lastSem=Math.max(...sems.map(s=>s.n));const years=Math.max(1,Math.ceil(lastSem/2),Math.round((parseFloat(p.total)||0)/39));
+ const sems=p.sems;const okN=sems.filter(s=>s.ok).length;
+ const semTot=s=>{const tot=parseFloat(s.tot),sum=Number(s.sum)||0;if(!(tot>0))return{v:sum,txt:String(sum)};if(Math.abs(tot-sum)<0.01)return{v:tot,txt:String(s.tot)};if(sum&&tot<sum*0.6)return{v:sum,txt:String(sum),note:'הסיכום בקטלוג לא נקרא כראוי, מוצג סכום הקורסים ברשימה. כדאי לוודא בקטלוג.'};return{v:tot,txt:String(s.tot),note:`בקטלוג: ${s.tot} נק׳. הקורסים ברשימה מסתכמים ב-${sum} (ההפרש הוא בדרך כלל קורס בחירה).`};};const lastSem=Math.max(...sems.map(s=>s.n));const years=Math.max(1,Math.ceil(lastSem/2),Math.round((parseFloat(p.total)||0)/39));
  const cats=(p.cats||[]).filter(c=>/[א-ת]/.test(c[0])&&/\d/.test(c[1]));
  const colors=['var(--c1)','var(--c2)','var(--c3)','var(--c4)','var(--c5)'];
  const tot=parseFloat(p.total)||cats.reduce((a,c)=>a+parseFloat(c[1]),0);
@@ -168,11 +170,11 @@ function render(){const I=DATA.institutions[cur.inst];chips();if(cur.deg&&!I.pro
  h+= okN===sems.length?`<div class="verify">✓ <span>כל ${sems.length} הסמסטרים אומתו: סכום הנקודות של הקורסים בכל סמסטר תואם לסיכום שמופיע בקטלוג.</span></div>`:`<div class="verify warn">⚠ <span>${okN} מתוך ${sems.length} סמסטרים אומתו מול הסיכום שבקטלוג. סמסטרים המסומנים ״לבדיקה״ כוללים בעיקר אפשרויות בחירה – כדאי לבדוק אותם בקטלוג המקורי.</span></div>`;
  if(years>1)h+=`<div class="chips" style="margin-top:14px" role="group" aria-label="סינון לפי שנה"><button type="button" class="chip" data-yr="all" aria-pressed="true">כל השנים</button>${Array.from({length:years},(_,yi)=>`<button type="button" class="chip" data-yr="${yi}" aria-pressed="false">שנה ${YN[yi]||yi+1}</button>`).join('')}</div>`;
  h+='<div class="years">';
- for(let y=1;y<=years;y++){const ss=sems.filter(s=>Math.ceil(s.n/2)===y);if(!ss.length)continue;const ysum=ss.reduce((a,s)=>a+(parseFloat(s.tot)||s.sum||0),0);
+ for(let y=1;y<=years;y++){const ss=sems.filter(s=>Math.ceil(s.n/2)===y);if(!ss.length)continue;const ysum=ss.reduce((a,s)=>a+semTot(s).v,0);
   h+=`<section class="year" data-yi="${y-1}"><h3>שנה ${YN[y-1]||y} <small>${ysum?ysum.toFixed(1)+' נק׳':''}</small></h3><div class="sems">`;
   for(const s of ss){h+=`<div class="sem"><header><b>סמסטר ${s.n} <small style="font-weight:400;color:var(--muted)">(${s.n%2?'חורף':'אביב'})</small></b>${s.ok?'<span class="tag ok" title="סכום הנקודות תואם לקטלוג">אומת</span>':'<span class="tag chk" title="לא ניתן היה לאמת אוטומטית">לבדיקה</span>'}</header><table><tbody>`;
    for(const c of s.c){const el=!c[0];h+=`<tr class="${el?'el':''}"><td>${esc(c[1])}${c[0]?`<span class="num">${esc(c[0])}</span>`:''}${c[3]&&Array.isArray(c[3])?`<span class="alt">או: ${esc(c[3][1])} (${esc(c[3][0])})</span>`:''}</td><td class="cr">${esc(cr(c[2]))}</td></tr>`}
-   h+=`</tbody></table><div class="semsum"><span>סה״כ בסמסטר</span><b>${esc(s.tot||s.sum)} נק׳</b></div></div>`}
+   {const st=semTot(s);h+=`</tbody></table><div class="semsum"><span>סה״כ בסמסטר</span><b>${esc(st.txt)} נק׳</b></div>${st.note?`<div class="semnote">${esc(st.note)}</div>`:''}</div>`}}
   h+='</div></section>'}
  if(lastSem<years*2)h+=`<p class="inst" style="margin:0">בסמסטרים ${lastSem+1}–${years*2} אין קורסי חובה בשיבוץ המומלץ: משלימים בהם קורסי בחירה ופרויקטים לפי כללי התוכנית.</p>`;
  h+='</div>';

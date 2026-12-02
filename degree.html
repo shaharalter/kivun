@@ -89,6 +89,7 @@ html,body{max-width:100%;overflow-x:hidden}
 .dg-glance .gl span{font-size:.85rem;color:var(--ink)}
 .dg-glance .gl.good{background:var(--t-mint)}.dg-glance .gl.mid{background:var(--t-peach)}.dg-glance .gl.hard{background:var(--t-gray)}.dg-glance .gl.none{background:var(--sun-soft)}
 .dg-glance .gl-src{grid-column:1/-1;margin:0;font-size:.8rem}
+.dg-sec[hidden],#dgToc a[hidden]{display:none!important}
 </style>
 <link rel="stylesheet" href="assets/kivun.css">
 <script src="assets/nav.js" defer></script>
@@ -296,8 +297,10 @@ document.addEventListener('DOMContentLoaded', async () => {
       } catch (e) { box.textContent = 'לא ניתן היה לטעון את תוכנית הלימודים כרגע.'; }
     })();
 
+    // טעינה עצלה: מקטע כבד נטען רק כשמתקרבים אליו בגלילה
+    const whenNear = (el, fn) => { if (!el) return; if (!('IntersectionObserver' in window)) { fn(); return; } const o = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { o.disconnect(); fn(); } }, { rootMargin: '800px 0px' }); o.observe(el); };
     // ===== שילובים =====
-    (async () => {
+    whenNear($('cmbBox'), async () => {
       const box = $('cmbBox'); if (!box) return;
       try {
         const J = await (await fetch('combos/combos.json')).json();
@@ -305,16 +308,17 @@ document.addEventListener('DOMContentLoaded', async () => {
         const key = degName.split(/[ ,(]/)[0];
         const tr = C ? C.tracks.filter(t => String(t[1]).includes(degName) || String(t[1]).startsWith(key)) : [];
         const sp = (J._special || []).filter(x => x.inst === instId && String(x.title).includes(key));
+        if (!C && !sp.length) { const sec = $('s-cmb'); if (sec) { sec.hidden = true; const l = document.querySelector('#dgToc a[href="#s-cmb"]'); if (l) l.hidden = true; document.querySelectorAll('.dg-sec:not([hidden]) > h2 .n').forEach((n, i) => { n.textContent = i + 1; }); } return; }
         if (!tr.length && !sp.length) { box.outerHTML = `<p class="dg-empty">${C ? 'לא מצאנו מסלולים משולבים לתואר הזה במאגר הצירופים של המוסד.' : 'מאגר השילובים של המוסד הזה עוד לא במערכת.'}</p>`; return; }
         box.outerHTML = `${sp.length ? `<h3 style="font-size:1rem;margin:0 0 8px">תארים כפולים ותוכניות מיוחדות</h3><ul class="dg-list" style="margin-bottom:12px">${sp.map(x => `<li><span>${esc(x.title)}<br><small>${esc(x.cond || '')}</small></span><small>${esc(x.kind || '')}${x.years ? ' · ' + esc(x.years) + ' שנים' : ''}</small></li>`).join('')}</ul>` : ''}
           ${tr.length ? `<h3 style="font-size:1rem;margin:0 0 8px">מסלולים במאגר הצירופים (${tr.length})</h3><ul class="dg-list">${tr.slice(0, 8).map(t => `<li><span>${esc(t[1])}</span><small>${esc(t[3] || '')}</small></li>`).join('')}</ul>` : ''}
           <a class="dg-more" href="combos.html?inst=${encodeURIComponent(instId)}&q=${encodeURIComponent(key)}">לכל השילובים האפשריים</a>
           ${C && C.sourceName ? `<p class="dg-note">מקור: ${ext(C.source, C.sourceName)}${C.checked ? `, נבדק ${esc(C.checked)}` : ''}</p>` : ''}`;
       } catch (e) { box.textContent = 'לא ניתן היה לטעון את השילובים כרגע.'; }
-    })();
+    });
 
     // ===== תואר שני =====
-    (async () => {
+    whenNear($('gradBox'), async () => {
       const box = $('gradBox'); if (!box) return;
       try {
         const G = await (await fetch('grad/grad.json')).json();
@@ -323,7 +327,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         box.outerHTML = L.length ? `<ul class="dg-list">${L.slice(0, 8).map(p => `<li><span>${esc(p.name)} <small>${esc(p.deg || '')}</small></span><small>${p.minAvg ? 'ממוצע ' + esc(p.minAvg) + ' ומעלה' : 'סף: לא פורסם'}</small></li>`).join('')}</ul><a class="dg-more" href="grad.html">לכל תוכניות התואר השני והתאמה אישית</a>`
           : `<p class="dg-empty">לא מצאנו במוסד הזה תואר שני באותו תחום. <a href="grad.html">לחיפוש בכל המוסדות</a></p>`;
       } catch (e) { box.textContent = 'לא ניתן היה לטעון את תוכניות התואר השני כרגע.'; }
-    })();
+    });
 
     // סימון המקטע הפעיל בתפריט
     const links = [...$('dgToc').querySelectorAll('a')];

@@ -103,6 +103,49 @@
   dds.forEach(dd => { const ddb = dd.querySelector('button'); ddb.addEventListener('click', e => { e.stopPropagation(); closeDd(dd); const o = dd.classList.toggle('open'); ddb.setAttribute('aria-expanded', o); }); });
   document.addEventListener('click', () => closeDd());
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeDd(); h.classList.remove('open'); } });
+
+  // ===== חיפוש סלחני: מקפים, ה' הידיעה, אותיות סופיות, מילים נרדפות ושגיאת הקלדה אחת =====
+  const FIN = { 'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ' };
+  const norm = s => String(s || '').toLowerCase()
+    .replace(/[֑-ׇ]/g, '')
+    .replace(/[ךםןףץ]/g, c => FIN[c])
+    .replace(/[-–—_/\\.,:;()"'״׳`’”„]+/g, ' ')
+    .replace(/\s+/g, ' ').trim()
+    .split(' ').map(w => w.length > 3 && w[0] === 'ה' ? w.slice(1) : w).join(' ');
+  // ביטויים שמוחלפים לפני הפיצול למילים (מפתח מנורמל → מה שמחפשים במקום)
+  const PHRASE = [['עורכ דינ', 'משפטים'], ['עו ד', 'משפטים'], ['רואה חשבונ', 'חשבונאות'], ['רו ח', 'חשבונאות'], ['ב ג', 'בנ גוריונ'], ['ת א', 'תל אביב'], ['מדעי מחשב', 'מדעי המחשב'], ['high tech', 'הייטק']];
+  const SYN = {
+    'רופא': ['רפואה'], 'רופאה': ['רפואה'], 'אחות': ['סיעוד'], 'אח': ['סיעוד'], 'מהנדס': ['הנדסה'], 'מהנדסת': ['הנדסה'],
+    'מתכנת': ['מדעי המחשב', 'תוכנה'], 'מתכנתת': ['מדעי המחשב', 'תוכנה'], 'הייטק': ['מדעי המחשב', 'תוכנה', 'מערכות מידע'], 'תכנות': ['מדעי המחשב', 'תוכנה'],
+    'מחשב': ['מחשבים', 'מדעי המחשב'], 'מחשבים': ['מדעי המחשב', 'מחשבים'], 'cs': ['מדעי המחשב'], 'computer': ['מדעי המחשב'],
+    'פסיכולוג': ['פסיכולוגיה'], 'פסיכולוגית': ['פסיכולוגיה'], 'מורה': ['חינוכ', 'הוראה'], 'גננת': ['גיל הרכ'], 'עוס': ['עבודה סוציאלית'],
+    'וטרינר': ['וטרינרית'], 'אדריכל': ['אדריכלות'], 'ארכיטקטורה': ['אדריכלות'], 'מנהל עסקים': ['ניהול'], 'עסקים': ['ניהול', 'עסקים'],
+    'טכניונ': ['טכניונ'], 'עברית': ['עברית', 'ירושלימ'], 'ירושלים': ['ירושלימ']
+  };
+  const lev = (a, b) => { if (Math.abs(a.length - b.length) > 1) return 2; const m = a.length, n = b.length; let prev = Array.from({ length: n + 1 }, (_, j) => j);
+    for (let i = 1; i <= m; i++) { const cur = [i]; for (let j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); prev = cur; } return prev[n]; };
+  const prepQ = q => { let s = ' ' + norm(q) + ' '; PHRASE.forEach(([k, v]) => { s = s.split(' ' + k + ' ').join(' ' + norm(v) + ' '); }); return s.trim().split(' ').filter(Boolean); };
+  const tokOk = (tok, T, words) => {
+    if (T.includes(tok)) return true;
+    const syn = SYN[tok]; if (syn && syn.some(x => T.includes(norm(x)))) return true;
+    if (tok.length >= 4) return words.some(w => w.length >= 3 && lev(w, tok) <= 1);
+    return false;
+  };
+  window.KivunSearch = {
+    norm,
+    match(text, q) { const toks = prepQ(q); if (!toks.length) return true; const T = norm(text); const words = T.split(' '); return toks.every(t => tokOk(t, T, words)); },
+    // הצעה לתיקון: המונח הקרוב ביותר מתוך רשימה (או null)
+    suggest(q, list) { const nq = norm(q); if (nq.length < 4) return null; let best = null, bd = 9;
+      list.forEach(x => { const nx = norm(x); const d = nx.includes(nq) ? 0 : Math.min(lev(nx, nq), ...nx.split(' ').map(w => lev(w, nq))); if (d < bd) { bd = d; best = x; } });
+      return bd <= 1 ? best : null; }
+  };
+
+  // מונה "התוכנית שלי" בתפריט – מתעדכן מיד כשמוסיפים או מסירים
+  window.kvPlanCount = () => { try { const n = (JSON.parse(localStorage.getItem('kivun_short') || '[]') || []).length; const a = h.querySelector('a[href="plan.html"]'); if (!a) return; let s = a.querySelector('.kv-nav-n'); if (!n) { if (s) s.remove(); return; } if (!s) { s = document.createElement('span'); s.className = 'kv-nav-n'; a.append(' ', s); } s.textContent = n; } catch (e) {} };
+  // הודעה קצרה עם אפשרות ביטול
+  window.kvToast = (msg, actLabel, act) => { let el = document.getElementById('kvToast'); if (!el) { el = document.createElement('div'); el.id = 'kvToast'; el.className = 'kv-toast'; el.setAttribute('role', 'status'); el.setAttribute('aria-live', 'polite'); document.body.appendChild(el); }
+    el.innerHTML = ''; el.append(msg); if (act) { const b = document.createElement('button'); b.type = 'button'; b.textContent = actLabel || 'ביטול'; b.onclick = () => { act(); el.classList.remove('on'); }; el.append(' ', b); }
+    el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 6500); };
   const SKEY = 'kivun_profile_v1';
   window.KivunState = {
     get() {

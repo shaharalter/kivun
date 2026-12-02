@@ -67,6 +67,13 @@
       }
     }
 
+    const rejectThresh = Number(deg['סף דחייה']) || 0;
+    if (sekhemThresh && userSekhem && rejectThresh && rejectThresh < sekhemThresh) {
+      // המוסד מפרסם טווח: מעל סף הקבלה – מתקבלים, בין סף הדחייה לסף הקבלה – גבולי, מתחת לסף הדחייה – לא מתקבלים
+      if (userSekhem >= sekhemThresh) return { status: needsMechina ? 'mid' : 'good', label: needsMechina ? `עומד/ת בסכם (${userSekhem}) + מכינה` : `מעל סף הקבלה של השנה שעברה (סכם ${userSekhem} מול ${sekhemThresh}${sekhemScale(sekhemThresh)})`, notes, needsMechina };
+      if (userSekhem >= rejectThresh) return { status: 'mid', label: `גבולי – בין סף הדחייה (${rejectThresh}) לסף הקבלה (${sekhemThresh}); המוסד מחליט לפי מקומות פנויים`, notes, needsMechina };
+      return { status: 'hard', label: `מתחת לסף הדחייה (סכם ${userSekhem} מול ${rejectThresh}${sekhemScale(sekhemThresh)})`, notes, needsMechina };
+    }
     if (sekhemThresh && userSekhem) {
       if (userSekhem >= sekhemThresh) {
         // סף של שנה קודמת: מרווח קטן מעל הסף הוא עדיין גבולי

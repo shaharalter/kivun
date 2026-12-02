@@ -46,6 +46,7 @@
 .pl-acts{display:flex;flex-wrap:wrap;gap:8px}
 @media (max-width:600px){.pl-tbl .hide-m{display:none}}
 @media print{.kv-head,.pl-noprint,.pl-x,.pl-wi{display:none!important}.pl-sec,.pl-field{break-inside:avoid;box-shadow:none}body{background:#fff!important}}
+.pl-addmsg{margin:8px 0 0;min-height:1.2em;font-size:.95em}.pl-link{background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--pine,#4B3FE0);text-decoration:underline;cursor:pointer}
 </style>
 <link rel="stylesheet" href="assets/kivun.css">
 <script src="assets/nav.js" defer></script>
@@ -72,6 +73,7 @@
       <button type="submit" class="pl-btn">הוספה</button>
       <a class="pl-btn ghost" href="index.html#quiz">לא יודעים? לשאלון הקצר</a>
     </form>
+    <p id="addMsg" class="pl-addmsg" role="status" aria-live="polite"></p>
     <datalist id="fieldList"></datalist>
     <div id="list" style="margin-top:14px"></div>
   </section>
@@ -127,17 +129,19 @@
   // מצב: מהקישור (שותף איתי) או מהדפדפן
   let shared = null;
   const m = location.hash.match(/^#p=([\w-]+)/);
-  if (m) { try { const o = JSON.parse(b64d(m[1])); if (o && Array.isArray(o.s)) shared = { s: o.s.filter(f => FIELDS.includes(f)).slice(0, 8), a: Number(o.a) || '', p: Number(o.p) || '' }; } catch (e) {} }
+  let badLink = false;
+  if (m) { try { const o = JSON.parse(b64d(m[1])); if (o && Array.isArray(o.s)) shared = { s: o.s.filter(f => FIELDS.includes(f)).slice(0, 8), a: Number(o.a) || '', p: Number(o.p) || '' }; else badLink = true; } catch (e) { badLink = true; } }
   const prof = ls(PK, {});
   let S = shared ? shared.s.slice() : ls(SK, []).filter(f => FIELDS.includes(f));
   if (shared) { $('gAvg').value = shared.a || ''; $('gPsy').value = shared.p || ''; }
   else { if (prof.avg) $('gAvg').value = prof.avg; if (prof.psy) $('gPsy').value = prof.psy; }
+  if (badLink) { $('shared').hidden = false; $('shared').textContent = 'הקישור ששותף איתך לא שלם, ולכן אי אפשר להציג את התוכנית שבו. בקשו מהשולח להעתיק ולשלוח אותו שוב. בינתיים מוצגת התוכנית ששמורה אצלך.'; }
   if (shared) {
     $('shared').hidden = false;
     $('shared').innerHTML = 'זו תוכנית ששותפה איתך בקישור. שינויים כאן לא נשמרים אצלך. <button type="button" class="pl-btn" id="adopt">לשמור אותה אצלי</button>';
     $('adopt').addEventListener('click', () => { lsSet(SK, S); const pr = ls(PK, {}); pr.avg = Number($('gAvg').value) || ''; pr.psy = Number($('gPsy').value) || ''; lsSet(PK, pr); history.replaceState(null, '', location.pathname); location.reload(); });
   }
-  const save = () => { if (shared) return; lsSet(SK, S); const pr = ls(PK, {}); pr.avg = Number($('gAvg').value) || ''; pr.psy = Number($('gPsy').value) || ''; lsSet(PK, pr); };
+  const save = () => { if (shared) return; lsSet(SK, S); const pr = ls(PK, {}); pr.avg = Number($('gAvg').value) || ''; pr.psy = Number($('gPsy').value) || ''; lsSet(PK, pr); if (window.kvPlanCount) kvPlanCount(); };
 
   const grades = (dp = 0, db = 0) => { const a = Number($('gAvg').value), p = Number($('gPsy').value) || 0; if (!(a >= 40 && a <= 127)) return null; return { avg: Math.min(127, a + db), psy: p ? Math.min(800, p + dp) : (dp ? 0 : 0) }; };
   const evalD = (d, G) => { try { return KivunAdmit.evaluateAdmission(d, { finalAvg: G.avg, mathU: 5, hasPhysics5: true }, G.psy); } catch (e) { return { status: 'none', label: UNK }; } };
@@ -222,9 +226,15 @@
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([L.join('\r\n')], { type: 'text/calendar;charset=utf-8' })); a.download = 'kivun-plan.ics'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
     $('msg').textContent = `✓ הורד קובץ יומן עם ${ev.length} מועדים (תזכורת 3 ימים לפני). פתחו אותו כדי להוסיף ליומן.`;
   });
-  $('addF').addEventListener('submit', e => { e.preventDefault(); const q = $('addQ').value.trim(); const f = FIELDS.find(x => x === q) || FIELDS.find(x => x.includes(q));
-    if (!q) return; if (!f) { $('msg').textContent = `לא מצאנו תחום בשם „${q}”. נסו לבחור מהרשימה.`; return; }
-    if (!S.includes(f)) S.push(f); $('addQ').value = ''; save(); render(); });
+  $('addF').addEventListener('submit', e => { e.preventDefault(); const q = $('addQ').value.trim(); const KS = window.KivunSearch;
+    const f = FIELDS.find(x => x === q) || FIELDS.find(x => x.includes(q)) || (KS && FIELDS.find(x => KS.match(x, q)));
+    const am = $('addMsg'); am.textContent = '';
+    if (!q) return;
+    if (!f) { const s = KS && KS.suggest(q, FIELDS); am.innerHTML = ''; am.append(`לא מצאנו תחום בשם „${q}”. `);
+      if (s) { const b = document.createElement('button'); b.type = 'button'; b.className = 'pl-link'; b.textContent = `להוסיף את „${s}”?`; b.onclick = () => { $('addQ').value = s; $('addF').requestSubmit(); }; am.append(b); } else am.append('נסו לבחור מהרשימה שנפתחת כשמקלידים.');
+      return; }
+    if (S.includes(f)) { am.textContent = `„${f}” כבר ברשימה.`; return; }
+    S.push(f); $('addQ').value = ''; am.textContent = `✓ „${f}” נוסף לרשימה.`; save(); render(); });
   ['gAvg', 'gPsy'].forEach(id => $(id).addEventListener('input', () => { save(); render(); }));
   ['wP', 'wB'].forEach(id => $(id).addEventListener('input', whatIf));
   render();

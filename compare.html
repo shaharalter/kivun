@@ -96,11 +96,11 @@ table.cp tbody th,table.cp thead th:first-child{position:sticky;right:0;z-index:
   const qp = new URLSearchParams(location.search).get('f');
   if (qp) sel = qp.split('|').filter(f => FIELDS.includes(f));
   else { try { sel = JSON.parse(localStorage.getItem('kv-compare') || '[]').filter(f => FIELDS.includes(f)); } catch (e) {} }
-  sel = sel.slice(0, 3); while (sel.length < 3) sel.push('');
+  sel = [...new Set(sel)].slice(0, 3); while (sel.length < 3) sel.push('');
 
   $('pick').innerHTML = [0, 1, 2].map(i => `<div class="cp-slot" style="--fc:${COLORS[i]}"><label for="f${i}">תחום ${i + 1}${i === 2 ? ' (לא חובה)' : ''}</label>
     <select id="f${i}"><option value="">— בחירת תחום —</option>${FIELDS.map(f => `<option${f === sel[i] ? ' selected' : ''}>${esc(f)}</option>`).join('')}</select></div>`).join('');
-  [0, 1, 2].forEach(i => $('f' + i).addEventListener('change', () => { sel[i] = $('f' + i).value; render(true); }));
+  [0, 1, 2].forEach(i => $('f' + i).addEventListener('change', () => { const v = $('f' + i).value; if (v && sel.some((x, j) => j !== i && x === v)) { $('f' + i).value = sel[i] || ''; if (window.kvToast) kvToast(`„${v}” כבר נבחר להשוואה.`); return; } sel[i] = v; render(true); }));
   const QUICK = [['מדעי המחשב', 'הנדסת חשמל ואלקטרוניקה', 'הנדסת תעשייה וניהול'], ['משפטים', 'כלכלה', 'חשבונאות'], ['רפואה', 'סיעוד', 'פיזיותרפיה'], ['פסיכולוגיה', 'עבודה סוציאלית', 'מדעי ההתנהגות'], ['הנדסה אזרחית', 'אדריכלות', 'הנדסת מכונות']];
   QUICK.forEach(q => { const b = document.createElement('button'); b.type = 'button'; b.textContent = q.join(' · '); b.addEventListener('click', () => { sel = q.slice(); sel.forEach((f, i) => $('f' + i).value = f); render(true); }); $('quick').appendChild(b); });
 

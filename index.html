@@ -569,7 +569,7 @@ body.cmp-on{padding-bottom:120px}
           <button type="button" data-v="3" aria-pressed="false">חובה – רק מוסדות תואמים (3)</button>
         </div>
       </div>
-      <label class="check" style="margin-top:14px"><input type="checkbox" id="sep"> חשובה לי הפרדה מגדרית בכיתות הלימוד</label>
+      <label class="check" style="margin-top:14px"><input type="checkbox" id="sep"> חשובה לי הפרדה מגדרית בכיתות הלימוד (מוסדות עם כיתות נפרדות יופיעו גבוה יותר)</label>
     </div>
 
     <div class="field">
@@ -661,36 +661,6 @@ body.cmp-on{padding-bottom:120px}
       </span>
       <div class="sch-grid" id="schCards"></div>
     </div>
-  </div>
-
-  <!-- שלב 8: אורח חיים ותמיכה -->
-  <div class="step" data-step="8">
-    <h2>9. אורח חיים ותמיכה (לא חובה)</h2>
-    <p class="hint">פרטים אחרונים להתאמת מעונות, שותפים והנגשה אקדמית.</p>
-    <div class="field">
-      <span class="lbl">איזו אווירה בדירה מתאימה לכם?</span>
-      <div class="seg" data-group="mate">
-        <button type="button" data-v="quiet" aria-pressed="false">שקטה ללמידה</button>
-        <button type="button" data-v="mix" aria-pressed="true">מאוזנת (באמצע)</button>
-        <button type="button" data-v="social" aria-pressed="false">חברתית, מבשלים ומארחים</button>
-      </div>
-    </div>
-    <div class="field">
-      <span class="lbl">צרכי נגישות ותמיכה (לא חובה)</span>
-      <label class="check"><input type="checkbox" id="accPhys"> נגישות פיזית בקמפוס</label>
-      <label class="check"><input type="checkbox" id="accLd"> מרכז תמיכה והתאמות ללקויות למידה</label>
-      <label class="check"><input type="checkbox" id="accAsd"> תוכנית תמיכה לסטודנטים על הרצף האוטיסטי</label>
-    </div>
-    <div class="field">
-      <span class="lbl">העדפת מחשב ללימודים</span>
-      <div class="seg" data-group="os">
-        <button type="button" data-v="any" aria-pressed="true">אין העדפה</button>
-        <button type="button" data-v="win" aria-pressed="false">Windows</button>
-        <button type="button" data-v="mac" aria-pressed="false">Mac</button>
-      </div>
-    </div>
-
-
   </div>
 
   <div class="err" id="err" role="alert"></div>
@@ -968,11 +938,11 @@ body.cmp-on{padding-bottom:120px}
 
   const POPULAR_SCHOLARSHIPS = [
     { id: 'mimadim', name: 'ממדים ללימודים (משרד הביטחון)', annual: 12203, amount: 'עד 12,203 ₪ לשנה (100% שכ״ל אוניברסיטאי)', vol: 'ללא התנדבות', desc: 'מיועד ללוחמים/ות משוחררים ולאוכלוסיות זכאיות. ניתן לשלב גם עם מיל-GO.' },
-    { id: 'milgo', name: 'מיל-GO (מלגת משרד החינוך)', annual: 7500, amount: '5,000 – 12,480 ₪ לשנה', vol: 'ללא התנדבות', desc: 'מלגה סוציו-אקונומית ארצית לסטודנטים לתואר ראשון והנדסאים.' },
-    { id: 'perach', name: 'פר״ח – פרויקט חונכות', annual: 8500, amount: '7,000 – 10,000 ₪ לשנה', vol: 'דורש התנדבות: כ-4 שעות שבועיות (כ-120 שעות בשנה)', desc: 'ליווי וחונכות אישית או קבוצתית לתלמידים. ניתנת לשילוב עם רוב המלגות.' },
-    { id: 'impact', name: 'קרן IMPACT! (ידידי צה״ל)', annual: 16000, amount: 'כ-15,000 – 20,000 ₪ לשנה (לכל התואר)', vol: 'דורש התנדבות: כ-130 שעות בשנה', desc: 'מיועדת ללוחמים ותומכי לחימה משוחררים על בסיס מצב סוציו-אקונומי.' },
+    { id: 'milgo', name: 'מיל-GO (מלגת משרד החינוך)', annual: 7500, amount: '5,000 – 12,480 ₪ לשנה', vol: 'ללא התנדבות', desc: 'מלגה סוציו-אקונומית ארצית לסטודנטים לתואר ראשון ולתלמידי מכינות.' },
+    { id: 'perach', name: 'פר״ח – פרויקט חונכות', annual: 8500, amount: '7,000 – 10,000 ₪ לשנה', vol: 'דורש התנדבות: 3 שעות חונכות בשבוע', desc: 'ליווי וחונכות אישית או קבוצתית לתלמידים. ניתנת לשילוב עם רוב המלגות.' },
+    { id: 'impact', name: 'קרן IMPACT! (ידידי צה״ל)', annual: 12500, amount: '15,000 – 60,000 ₪ לכל התואר', vol: 'דורש התנדבות: כ-130 שעות בשנה', desc: 'מיועדת ללוחמים ותומכי לחימה משוחררים על בסיס מצב סוציו-אקונומי.' },
     { id: 'periphery', name: 'לומדים בפריפריה (הקרן לחיילים משוחררים)', annual: 12017, amount: 'עד 12,017 ₪ לשנה', vol: 'ללא התנדבות', desc: 'למשוחררי שירות צבאי/לאומי הלומדים במוסד בפריפריה (צפון/דרום/אריאל) או תושבי פריפריה.' },
-    { id: 'miluim', name: 'מלגות משרתי מילואים / משפיעים בלימודים', annual: 6000, amount: '3,000 – 18,000 ₪ לשנה', vol: 'ללא התנדבות (לפי ימי מילואים)', desc: 'הנחות בשכר לימוד ומענקים ייעודיים למשרתי מילואים פעילים.' }
+    { id: 'miluim', name: 'מלגות משרתי מילואים / משפיעים בלימודים', annual: 12000, amount: '12,000 – 18,000 ₪ לשנה', vol: 'ללא התנדבות (לפי ימי מילואים)', desc: 'הנחות בשכר לימוד ומענקים ייעודיים למשרתי מילואים פעילים.' }
   ];
 
   const STATE = {
@@ -1222,7 +1192,7 @@ body.cmp-on{padding-bottom:120px}
     if (item.kind === 'pair') return `<div class="q q-pair" data-qid="${item.id}"><div class="pr-ends"><span>${item.a}</span><span>${item.b}</span></div>
       <div class="opts" role="group" aria-label="${esc(item.a)} או ${esc(item.b)}">${[1, 2, 3, 4, 5].map(v => `<button type="button" class="opt" data-val="${v}" aria-pressed="false" aria-label="${['ממש הימנית', 'יותר הימנית', 'שתיהן באותה מידה', 'יותר השמאלית', 'ממש השמאלית'][v - 1]}">${v === 3 ? '=' : ''}</button>`).join('')}</div></div>`;
     if (item.kind === 'scale') return `<div class="q q-scale" data-qid="${item.id}"><p>${item.q}</p><div class="sc-row"><span class="sc-end">${item.ends[0]}</span>
-      <div class="opts" role="group" aria-label="${esc(item.q)}">${[1, 2, 3, 4, 5].map(v => `<button type="button" class="opt" data-val="${v}" aria-pressed="false">${v}</button>`).join('')}</div><span class="sc-end">${item.ends[1]}</span></div></div>`;
+      <div class="opts sc-opts" role="group" aria-label="${esc(item.q)} – דרגו מ-1 (${esc(item.ends[0])}) עד 5 (${esc(item.ends[1])}); חיצים לבחירה">${[1, 2, 3, 4, 5].map(v => `<button type="button" class="opt" data-val="${v}" aria-pressed="false" tabindex="${v === 1 ? 0 : -1}" aria-label="${v} מתוך 5${v === 1 ? ' – ' + esc(item.ends[0]) : v === 5 ? ' – ' + esc(item.ends[1]) : ''}">${v}</button>`).join('')}</div><span class="sc-end">${item.ends[1]}</span></div></div>`;
     return `<div class="q" data-qid="${item.id}"><p>${item.q}</p><div class="opts">${item.opts.map(([txt, val]) => `<button type="button" class="opt" data-val="${val}" aria-pressed="false">${txt}</button>`).join('')}</div></div>`;
   }
   function renderQuizBlock(containerId, items) {
@@ -1238,10 +1208,20 @@ body.cmp-on{padding-bottom:120px}
           btn.setAttribute('aria-pressed', 'true');
           STATE.answers[qid] = btn.dataset.val;
         }
-        updateQuizCounters();
+        updateQuizCounters(); scRove(parent);
       });
     });
   }
+  // מקלדת בסולם 1–5: Tab נכנס פעם אחת לשורה, חיצים זזים בין הדרגות
+  function scRove(q) { const bs = qsa('.sc-opts .opt', q); if (!bs.length) return; const on = bs.find(b => b.getAttribute('aria-pressed') === 'true') || bs[0]; bs.forEach(b => b.tabIndex = b === on ? 0 : -1); }
+  document.addEventListener('keydown', e => {
+    const b = e.target.closest && e.target.closest('.sc-opts .opt'); if (!b) return;
+    const bs = qsa('.opt', b.parentElement); let i = bs.indexOf(b);
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') i = Math.min(bs.length - 1, i + 1);
+    else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') i = Math.max(0, i - 1);
+    else if (e.key === 'Home') i = 0; else if (e.key === 'End') i = bs.length - 1; else return;
+    e.preventDefault(); bs.forEach(x => x.tabIndex = -1); bs[i].tabIndex = 0; bs[i].focus();
+  });
   renderQuizBlock('quizG', QUIZ_G);
   renderQuizBlock('quizA', QUIZ_A);
   renderQuizBlock('quizB', QUIZ_B);
@@ -2141,6 +2121,7 @@ body.cmp-on{padding-bottom:120px}
       if (matchRel) bonus += STATE.relWeight * 15;
     }
     if (STATE.budgetWeight > 0 && tuition > 0 && tuition <= 13000) bonus += STATE.budgetWeight * 12;
+    if ($('sep') && $('sep').checked && inst && inst['הפרדה מגדרית'] === 'כן') bonus += 30;
     const home = $('homeCity').value.trim();
     const km = instDistanceKm(inst), tb = transitBest(inst);
     if (STATE.locWeight > 0 && tb) bonus += STATE.locWeight * Math.max(0, 20 - Math.max(0, tb.dur - 15) / 5);
@@ -2393,7 +2374,7 @@ body.cmp-on{padding-bottom:120px}
     qsa('.q[data-qid]').forEach(q => {
       const val = STATE.answers[q.dataset.qid];
       const list = q.classList.contains('q-multi') ? String(val || '').split(',') : null;
-      qsa('.opt', q).forEach(b => b.setAttribute('aria-pressed', String(list ? list.includes(b.dataset.val) : b.dataset.val === val)));
+      qsa('.opt', q).forEach(b => b.setAttribute('aria-pressed', String(list ? list.includes(b.dataset.val) : b.dataset.val === val))); scRove(q);
     });
     updateQuizCounters();
     qsa('#interests .chip').forEach(c => c.setAttribute('aria-pressed', String(STATE.interests.has(c.dataset.cat))));
@@ -2481,6 +2462,7 @@ body.cmp-on{padding-bottom:120px}
       const ok = (STATE.relLevel === 'religious' && /religious/.test(vibe.rel)) || (STATE.relLevel === 'haredi' && /haredi|religious_strict/.test(vibe.rel)) || (STATE.relLevel === 'secular' && vibe.rel === 'secular') || STATE.relLevel === 'traditional';
       (ok ? pos : neg).push(ok ? `הצביון (${vibe.tag}) מתאים למה שביקשת` : `הצביון (${vibe.tag}) פחות מתאים למה שביקשת`);
     }
+    if ($('sep') && $('sep').checked) (inst['הפרדה מגדרית'] === 'כן' ? pos : neg).push(inst['הפרדה מגדרית'] === 'כן' ? 'יש כיתות נפרדות לגברים ולנשים' : 'הפרדה מגדרית בכיתות: לא ידוע. יש לוודא ולבדוק');
     // תקציב
     const t = Number(d['שכר לימוד שנתי (₪)']) || 0;
     if (STATE.budgetWeight > 0) {
@@ -2674,8 +2656,8 @@ body.cmp-on{padding-bottom:120px}
       if (recTop.length < 3 && !(noProfile === false && recTop.length >= 2 && item.fit < Math.min(25, (recTop[0].fit || 0) / 3))) { const best = evaluated.find(x => x.isFallback !== 'stretch') || evaluated[0]; if (best) recTop.push({ field: item.field, best, score: item.score, fit: item.fit }); }
       html += `
         <details class="prof">
-          <summary class="prof-head"><span class="rank">#${idx + 1}</span><h3>${item.field}</h3><span class="prof-n">${evaluated.length} מוסדות${(() => { const g = evaluated.filter(x => x.adm.status === 'good').length; return g ? `, ${g} עם סיכוי גבוה` : ''; })()}</span></summary>
-          ${fallbackAdvice ? `<div class="tip-box">${fallbackAdvice}</div>` : `<p class="why">${evaluated.length} מוסדות שמתאימים לך, לפי מה שעניתם. בכל מוסד: "לכל הפרטים" – קבלה, תוכנית לימודים, שילובים, הגעה, מגורים וכסף.</p>`}
+          <summary class="prof-head"><span class="rank">#${idx + 1}</span><h3>${item.field}</h3><span class="prof-n">${(() => { const n = evaluated.length, tot = allRanked.length; return n === 1 ? 'מוסד אחד' : tot > n ? `${n} מוסדות מובילים מתוך ${tot}` : `${n} מוסדות`; })()}${(() => { const g = evaluated.filter(x => x.adm.status === 'good').length; return g ? `, ${g} עם סיכוי גבוה` : ''; })()}</span></summary>
+          ${fallbackAdvice ? `<div class="tip-box">${fallbackAdvice}</div>` : `<p class="why">${allRanked.length > evaluated.length ? `${evaluated.length} המוסדות שהכי מתאימים לך מתוך ${allRanked.length} שמלמדים את התחום (<a href="data.html?q=${encodeURIComponent(item.field)}">לכל ${allRanked.length} המוסדות</a>)` : `${evaluated.length === 1 ? 'מוסד אחד שמתאים' : evaluated.length + ' מוסדות שמתאימים'} לך`}, לפי מה שעניתם. בכל מוסד: "לכל הפרטים" – קבלה, תוכנית לימודים, שילובים, הגעה, מגורים וכסף.</p>`}
           ${evaluated.map(entry => {
             const cIdx = cardRegistry.length;
             cardRegistry.push(entry);
@@ -2769,10 +2751,12 @@ body.cmp-on{padding-bottom:120px}
       if (g === 'budget') pressSeg('budgetWeight', v === '3' ? '3' : '0');
       if (g === 'loc') pressSeg('locWeight', v);
       buildResults(); keepY();
+      if (g === 'loc' && v !== '0' && !$('homeCity').value.trim()) setTimeout(() => { const c = $('rfCity'); if (c) c.focus(); }, 60);
     }));
     if ($('rfCity')) $('rfCity').addEventListener('change', e => { window.__rfOpen = true; const h = $('homeCity'); h.value = e.target.value.trim(); h.dispatchEvent(new Event('input', { bubbles: true })); h.dispatchEvent(new Event('change', { bubbles: true })); buildResults(); keepY(); });
-    qsa('.v3-like', $('results')).forEach(b => b.addEventListener('click', () => { const f = b.dataset.f; const L = lsGet(SHORT_KEY, []); lsSet(SHORT_KEY, L.includes(f) ? L.filter(x => x !== f) : [...L, f]); buildResults(); keepY(); }));
-    qsa('.v3-nope', $('results')).forEach(b => b.addEventListener('click', () => { const f = b.dataset.f; const L = lsGet(EXCL_KEY, []); if (!L.includes(f)) lsSet(EXCL_KEY, [...L, f]); lsSet(SHORT_KEY, lsGet(SHORT_KEY, []).filter(x => x !== f)); buildResults(); keepY(); }));
+    qsa('.v3-like', $('results')).forEach(b => b.addEventListener('click', () => { const f = b.dataset.f; const L = lsGet(SHORT_KEY, []); lsSet(SHORT_KEY, L.includes(f) ? L.filter(x => x !== f) : [...L, f]); buildResults(); keepY(); if (window.kvPlanCount) kvPlanCount(); }));
+    qsa('.v3-nope', $('results')).forEach(b => b.addEventListener('click', () => { const f = b.dataset.f; const L = lsGet(EXCL_KEY, []); const prevShort = lsGet(SHORT_KEY, []); if (!L.includes(f)) lsSet(EXCL_KEY, [...L, f]); lsSet(SHORT_KEY, prevShort.filter(x => x !== f)); buildResults(); keepY(); if (window.kvPlanCount) kvPlanCount();
+      kvToast(`„${f}” הוסתר מהתוצאות.`, 'ביטול', () => { lsSet(EXCL_KEY, lsGet(EXCL_KEY, []).filter(x => x !== f)); lsSet(SHORT_KEY, prevShort); buildResults(); keepY(); if (window.kvPlanCount) kvPlanCount(); }); }));
     qsa('.rf-unhide', $('results')).forEach(b => b.addEventListener('click', () => { lsSet(EXCL_KEY, lsGet(EXCL_KEY, []).filter(x => x !== b.dataset.f)); buildResults(); keepY(); }));
     qsa('.cmp-box', $('results')).forEach(box => {
       box.addEventListener('change', () => {
