@@ -3,6 +3,8 @@
   const sekhemScale = v => v > 0 && v < 200 ? ', בסולם של המוסד' : '';
   function sekhemFor(instId, method, b, p) {
     method = method || '';
+    // טכניון (נבדק 2/12/2026 באתר הרישום הרשמי): S = 0.5·בגרות מיטבית + 0.075·פסיכומטרי − 19, חוץ מארכיטקטורה ואדריכלות נוף
+    if (instId === 'technion' && /סכם טכניון/.test(method) && !/ארכיטקטורה|אדריכלות/.test(method)) return Math.round((0.5 * b + 0.075 * p - 19) * 100) / 100;
     if (instId === 'haifa') return Math.round(2.5 * b + 0.75 * p - 82.5);
     if (instId === 'tau' && !/ניהול|אדריכלות/.test(method)) return Math.round(5.0024 * Math.min(b, 117) + 0.52 * p - 225.05);
     if (instId === 'bgu' && /סכם כללי/.test(method)) return Math.round(5 * Math.min(b, 120) + 0.5 * p - 165);
