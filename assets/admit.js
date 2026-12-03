@@ -5,6 +5,8 @@
     method = method || '';
     // טכניון (נבדק 2/12/2026 באתר הרישום הרשמי): S = 0.5·בגרות מיטבית + 0.075·פסיכומטרי − 19, חוץ מארכיטקטורה ואדריכלות נוף
     if (instId === 'technion' && /סכם טכניון/.test(method) && !/ארכיטקטורה|אדריכלות/.test(method)) return Math.round((0.5 * b + 0.075 * p - 19) * 100) / 100;
+    // בר-אילן, שקלול כללי (לא מדעים והנדסה): נגזר מהמחשבון הרשמי ב-3/12/2026 מ-4 נקודות, סטייה של עד 0.2
+    if (instId === 'biu' && /שקלול בר-אילן כללי/.test(method)) return Math.round((0.80783 * b + 0.086567 * p - 62.93) * 100) / 100;
     if (instId === 'haifa') return Math.round(2.5 * b + 0.75 * p - 82.5);
     if (instId === 'tau' && !/ניהול|אדריכלות/.test(method)) return Math.round(5.0024 * Math.min(b, 117) + 0.52 * p - 225.05);
     if (instId === 'bgu' && /סכם כללי/.test(method)) return Math.round(5 * Math.min(b, 120) + 0.5 * p - 165);
