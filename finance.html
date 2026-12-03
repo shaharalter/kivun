@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>סימולטור פיננסי – כיוון</title>
+<meta property="og:url" content="https://shaharalter.github.io/kivun/finance.html">
+<meta property="og:image" content="https://shaharalter.github.io/kivun/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="כיוון – לאן הולכים מכאן? מה ללמוד, איפה תתקבלו וכמה זה יעלה">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="סימולטור פיננסי לתואר ראשון: כמה יעלה התואר, כמה צריך לעבוד, אילו מלגות יעזרו ואיך ייראה החיסכון לאורך השנים – לפי המוסד, העיר וסוג המגורים.">
 <meta property="og:title" content="כיוון – סימולטור פיננסי לתואר">
 <meta property="og:description" content="כמה יעלה התואר, כמה צריך לעבוד ואיך ייראה החיסכון – לפי המוסד, העיר וסוג המגורים.">
@@ -11,8 +14,6 @@
 <meta property="og:locale" content="he_IL">
 <meta name="theme-color" content="#1f4d3d">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f4d3d'/%3E%3Cpath d='M32 10 L44 34 L32 28 L20 34 Z' fill='%23f4c542'/%3E%3Ccircle cx='32' cy='44' r='8' fill='none' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
 :root{--paper:#F3F6F1;--surface:#FFFFFF;--ink:#1E2B25;--muted:#5C6B63;--pine:#1F4D3F;--pine-soft:#DCE8E1;--sun:#F0B429;--sun-soft:#FCEFC7;--line:#D3DCD5;--good:#2E7D4F;--mid:#8A5600;--hard:#B3412F;--on-pine:#F3F6F1;
  --c1:#1F4D3F;--c2:#3F8A6E;--c3:#E0A526;--c4:#C2603F;--c5:#7A8C84;--c6:#5B6FB5;color-scheme:light;box-sizing:border-box}
@@ -48,13 +49,14 @@ h1{font-size:clamp(1.6rem,4vw,2.2rem);color:var(--pine);margin:22px 0 6px}
 .seg button{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 12px;cursor:pointer;font-size:.9rem}
 .seg button[aria-pressed="true"]{background:var(--pine);border-color:var(--pine);color:var(--on-pine);font-weight:600}
 .chk{display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-size:.92rem;cursor:pointer}
+.chk input[type=checkbox]{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--ink)}
 .chk input{margin-top:5px;accent-color:var(--pine)}
 .chk small{color:var(--muted);display:block}
 .sticky{position:sticky;top:68px}
 @media (max-width:900px){.sticky{position:static}}
 .kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
 .kpi{background:var(--paper);border-radius:12px;padding:10px 12px}
-.kpi span{display:block;font-size:.8rem;color:var(--muted)}
+.kpi span{display:block;font-size:.8rem;color:#4F4872}
 .kpi b{font-size:1.35rem;font-variant-numeric:tabular-nums}
 .kpi.good b{color:var(--good)}.kpi.bad b{color:var(--hard)}
 .verdict{border-radius:12px;padding:10px 14px;margin:0 0 12px;font-weight:500}
@@ -86,7 +88,7 @@ input[aria-invalid="true"]{border-color:var(--hard)!important}
 @media print{.mobbar{display:none!important}}
 @media print{.top,.actions,#f{display:none}.layout{display:block}.sticky{position:static}}
 </style>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/heebo.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="assets/kivun.css">
 <script src="assets/nav.js" defer></script>
 </head>
@@ -227,7 +229,8 @@ const UNK='לא ידוע. יש לוודא ולבדוק';
 const nf=n=>Math.round(n).toLocaleString('he-IL');
 const money=n=>(n<0?'−':'')+nf(Math.abs(n))+' ₪';
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const num=id=>{const v=parseFloat(($(id)||{}).value);return isFinite(v)?v:0};
+// ערך מספרי בתוך הטווח של השדה (min–max): הקלדה שגויה לא משבשת את החישוב
+const num=id=>{const el=$(id);if(!el)return 0;let v=parseFloat(el.value);if(!isFinite(v))return 0;const mn=el.min!==''?Number(el.min):-Infinity,mx=el.max!==''?Number(el.max):Infinity;if(el.value!=='')v=Math.min(mx,Math.max(mn,v));if(el.step==='1')v=Math.round(v);return v};
 const STUDY_WEEKS=30;
 const DB={degrees:[],institutions:[],living:[],dorms:[],scholarships:[],deposit:[]};
 // מלגות לבחירה: סכום שנתי מייצג (מינימום מהמאגר, או ערך מקסימלי כשאין מינימום). ממדים מכסה שכ״ל בלבד.
@@ -398,7 +401,7 @@ function drawTips(S){
   if(housing!=='parents'&&num('rent')){const save=S.rentM*(num('hMonthsN')||12)*S.Y;t.push(`מגורים אצל ההורים היו חוסכים כ-<b>${money(save)}</b> לאורך התואר${housing!=='dorm'&&dormsFor(instObj()).length?'. גם מעונות יכולים להיות זולים משכירות – בדקו את מחירון המוסד':''}.`)}
   if(!$('sch_milgo').checked||!$('sch_perach').checked)t.push('מלגות שלא סימנתם, כמו מיל-GO ופר״ח, יכולות להוסיף אלפי שקלים בשנה. הרשימה המלאה ותנאי הזכאות נמצאים ב<a href="data.html#scholarships">מאגר המלגות</a>.');
   if($('svcType').value&&!$('sch_mimadim').checked&&$('svcType').value==='combat')t.push('לוחמים משוחררים זכאים בדרך כלל ל<b>ממדים ללימודים</b>, שמממנת את שכר הלימוד. סמנו אותה כדי לראות את ההשפעה.');
-  if(S.monthlyGap<0)t.push(`עוד <b>${Math.ceil(-S.monthlyGap/w/4.33)} שעות</b> עבודה בשבוע בשכר של ${w} ₪ לשעה סוגרות את הפער החודשי.`);
+  if(S.monthlyGap<0)t.push(`עוד <b>${(h=>h===1?'שעה אחת':h===2?'שעתיים':h+' שעות')(Math.ceil(-S.monthlyGap/w/4.33))}</b> עבודה בשבוע בשכר של ${w} ₪ לשעה סוגרות את הפער החודשי.`);
   if(num('summerWeeks')<12&&S.monthlyGap<0)t.push(`כל שבוע עבודה נוסף בקיץ (${num('summerHours')||30} שעות) מוסיף כ-<b>${money((num('summerHours')||30)*w)}</b>.`);
   if(num('loan')&&!num('rate'))t.push('הזינו את ריבית ההלוואה כדי לחשב את ההחזר החודשי האמיתי. בינתיים ההחזר מחושב בלי ריבית (*).');
   if(!num('tuition'))t.push(`שכר הלימוד של התואר הזה במאגר: ${UNK}. הזינו אותו ידנית כדי שהחישוב יהיה מלא.`);

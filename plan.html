@@ -4,11 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>התוכנית שלי – כיוון</title>
+<meta property="og:title" content="התוכנית שלי – כיוון">
+<meta property="og:description" content="הרשימה הקצרה שלי: הסיכוי בכל מוסד, עלות, שכר בוגרים ומועדי הרשמה – במקום אחד, עם תרחישי מה אם.">
+<meta property="og:type" content="website"><meta property="og:locale" content="he_IL">
+<meta property="og:url" content="https://shaharalter.github.io/kivun/plan.html">
+<meta property="og:image" content="https://shaharalter.github.io/kivun/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="כיוון – לאן הולכים מכאן? מה ללמוד, איפה תתקבלו וכמה זה יעלה">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="הרשימה הקצרה שלי: הסיכוי בכל מוסד, עלות, שכר בוגרים ומועדי הרשמה – במקום אחד, עם תרחישי מה אם.">
 <meta name="theme-color" content="#FFC93C">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='27' fill='%23FFC93C' stroke='%2322184A' stroke-width='4'/%3E%3Cpath d='M32 9l6.5 23h-13z' fill='%2322184A'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/heebo.woff" as="font" type="font/woff" crossorigin>
 <style>
 .pl-sec{background:var(--surface);border:var(--bw,2px) solid var(--line);border-radius:18px;padding:16px 18px;margin:0 0 16px}
 .pl-sec h2{margin:0 0 6px;font-size:1.3rem}
@@ -60,8 +65,8 @@
   <section class="pl-sec" aria-labelledby="gH">
     <h2 id="gH">הציונים שלי</h2>
     <div class="pl-row">
-      <label>ממוצע בגרות משוקלל <input type="number" id="gAvg" min="40" max="127" step="0.1" inputmode="decimal" placeholder="למשל 102"></label>
-      <label>פסיכומטרי <input type="number" id="gPsy" min="200" max="800" step="1" inputmode="numeric" placeholder="למשל 640"></label>
+      <label>ממוצע בגרות משוקלל <input type="number" id="gAvg" data-err="ממוצע בגרות משוקלל הוא בין 40 ל-127." min="40" max="127" step="0.1" inputmode="decimal" placeholder="למשל 102"></label>
+      <label>פסיכומטרי <input type="number" id="gPsy" data-err="ציון פסיכומטרי הוא בין 200 ל-800." min="200" max="800" step="1" inputmode="numeric" placeholder="למשל 640"></label>
     </div>
     <p class="sub" style="margin:8px 0 0">הסיכוי מחושב לפי נוסחת הסכם של כל מוסד והסף של השנה שעברה, בהנחה שיש לכם את מקצועות החובה. זה לא מבטיח קבלה.</p>
   </section>
@@ -147,7 +152,7 @@
   const evalD = (d, G) => { try { return KivunAdmit.evaluateAdmission(d, { finalAvg: G.avg, mathU: 5, hasPhysics5: true }, G.psy); } catch (e) { return { status: 'none', label: UNK }; } };
   const CH = { good: 'סיכוי טוב', mid: 'גבולי', hard: 'קשה', none: 'צריך לבדוק' }, ORD = { good: 0, mid: 1, none: 2, hard: 3 };
   const fitTier = f => { const F = prof.fit; if (!F || F[f] == null) return ''; const mx = Math.max(...Object.values(F)) || 1, r = F[f] / mx;
-    const t = r >= .85 ? ['הכי מתאים לך', 3] : r >= .6 ? ['מתאים לך', 2] : r >= .35 ? ['כדאי לבדוק', 1] : ['פחות מתאים לפי השאלון', 0]; return `<span class="pl-tag t${t[1]}">${t[0]}</span>`; };
+    const v = F[f]; const t = v >= 70 && r >= .85 ? ['הכי מתאים לך', 3] : v >= 50 && r >= .6 ? ['מתאים לך', 2] : r >= .35 ? ['כדאי לבדוק', 1] : ['פחות מתאים לפי השאלון', 0]; return `<span class="pl-tag t${t[1]}">${t[0]}</span>`; };
   const today = new Date(); today.setHours(0, 0, 0, 0);
   const nextReg = inst => { const t = (inst && inst['הרשמה – מועדים']) || ''; const re = /(\d{1,2})\.(\d{1,2})\.(\d{4})/g; let mm, best = null;
     while ((mm = re.exec(t))) { const d = new Date(+mm[3], +mm[2] - 1, +mm[1]); if (!isNaN(d) && d >= today && (!best || d < best)) best = d; } return best; };
@@ -190,7 +195,7 @@
   function steps() {
     const G = grades(); const F = prof.fit && Object.keys(prof.fit).length;
     const items = [
-      [!!F, F ? 'עניתם על שאלון ההתאמה' : '<a href="index.html#quiz">למלא את השאלון הקצר</a> (כ-3 דקות) כדי לדעת אילו תחומים מתאימים לכם'],
+      [!!F, F ? 'עניתם על שאלון ההתאמה' : '<a href="index.html#quiz">למלא את השאלון הקצר</a> (כ-3–5 דקות) כדי לדעת אילו תחומים מתאימים לכם'],
       [S.length >= 2, S.length >= 2 ? `ברשימה ${S.length} תחומים` : 'להוסיף לפחות שני תחומים לרשימה, כדי שיהיה מה להשוות'],
       [!!G, G ? 'הזנתם ציונים' : 'להזין ממוצע בגרות ופסיכומטרי (למעלה), כדי לראות איפה מתקבלים'],
       [false, S.length >= 2 ? `<a href="compare.html?f=${encodeURIComponent(S.slice(0, 3).join('|'))}">להשוות בין התחומים</a>: שכר, תעסוקה ומשך הלימודים` : 'להשוות בין התחומים ברשימה'],

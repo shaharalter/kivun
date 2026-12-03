@@ -4,16 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>כיוון – מאגר הנתונים</title>
-<meta name="description" content="מאגר הנתונים של כיוון: תנאי קבלה לכ-500 תארים ב-58 מוסדות, אנשי קשר, עלויות מחיה, מלגות ומעונות – תשפ״ז.">
+<meta property="og:url" content="https://shaharalter.github.io/kivun/data.html">
+<meta property="og:image" content="https://shaharalter.github.io/kivun/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="כיוון – לאן הולכים מכאן? מה ללמוד, איפה תתקבלו וכמה זה יעלה">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="מאגר הנתונים של כיוון: תנאי קבלה ל-502 תארים ב-57 מוסדות, אנשי קשר, עלויות מחיה, מלגות ומעונות – תשפ״ז.">
 <meta property="og:title" content="כיוון – מאגר הנתונים">
-<meta property="og:description" content="מאגר הנתונים של כיוון: תנאי קבלה לכ-500 תארים ב-58 מוסדות, אנשי קשר, עלויות מחיה, מלגות ומעונות – תשפ״ז.">
+<meta property="og:description" content="מאגר הנתונים של כיוון: תנאי קבלה ל-502 תארים ב-57 מוסדות, אנשי קשר, עלויות מחיה, מלגות ומעונות – תשפ״ז.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="he_IL">
 <meta name="theme-color" content="#1f4d3d">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f4d3d'/%3E%3Cpath d='M32 10 L44 34 L32 28 L20 34 Z' fill='%23f4c542'/%3E%3Ccircle cx='32' cy='44' r='8' fill='none' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
 :root{
   --ink:#14213D; --paper:#F6F8FA; --card:#FFFFFF; --teal:#0F766E; --teal-soft:#E3F2F0;
@@ -59,7 +60,8 @@ h2{font-family:var(--kv-display);font-size:30px;margin:0 0 6px;font-weight:700}
 .lead{color:var(--slate);margin:0 0 20px;max-width:70ch}
 .controls{display:grid;grid-template-columns:2fr repeat(3,1fr);gap:10px;margin-bottom:12px}
 .controls input,.controls select,.inline-input{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
-.controls label.chk{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--slate)}
+.controls label.chk{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--slate);min-height:44px;cursor:pointer}
+.chk input[type=checkbox]{width:20px;height:20px;flex:none;accent-color:var(--ink)}
 .count{font-size:14px;color:var(--slate);margin:6px 0 14px}
 .deg{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
 .deg summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:12px;padding:14px 16px;align-items:center}
@@ -169,9 +171,33 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--slate);f
 .my-grades p{flex-basis:100%;margin:0;font-size:.85rem}
 .chance{display:inline-block;margin-inline-start:6px;padding:1px 10px;border-radius:999px;font:700 .78rem/1.6 inherit;border:1.5px solid var(--line);vertical-align:middle;color:var(--ink)}
 .chance.good{background:var(--t-mint,#D6F5EC)}.chance.mid{background:var(--t-peach,#FFE3D3)}.chance.hard{background:var(--t-gray,#eee)}.chance.none{background:var(--sun-soft,#FFF1C2)}
+.chance.t-safe{background:#BDEFD9}.chance.t-reach{background:#F3E1F7}
 .chance-why{font-size:.82rem}
+.srcnote{margin:-4px 0 10px;font-size:.86rem;color:var(--slate)}
+.dbar{margin-bottom:10px}.dbar .q{width:100%}
+.dfilt>summary,.my-grades-d>summary{display:none}
+@media (max-width:700px){
+  .dbar{position:sticky;top:0;z-index:6;background:var(--paper);padding:8px 0;margin:0}
+  .dfilt>summary,.my-grades-d>summary{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;margin:0 0 8px;border:2px solid var(--line);border-radius:12px;background:var(--surface);font-weight:700;cursor:pointer;list-style:none}
+  .dfilt>summary::-webkit-details-marker,.my-grades-d>summary::-webkit-details-marker{display:none}
+  .dfilt>summary::after,.my-grades-d>summary::after{content:"▾";margin-inline-start:auto}
+  .dfilt[open]>summary::after,.my-grades-d[open]>summary::after{content:"▴"}
+  #dfiltN:not(:empty),#gChip:not(:empty){background:var(--sun);border:1.5px solid var(--line);border-radius:999px;padding:0 8px;font-size:.85rem}
+  .mg-h{display:none}
+}
+@media (min-width:1100px){#dlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;align-items:start}}
+.cmp-t{margin-inline-start:6px;padding:2px 10px;min-height:30px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);font:600 .78rem inherit;color:var(--ink);cursor:pointer;vertical-align:middle}
+.cmp-t[aria-pressed=true]{background:var(--sun)}
+.cmp-tray{position:fixed;bottom:12px;inset-inline:12px;z-index:50;max-width:640px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:10px 14px;box-shadow:0 8px 28px rgba(0,0,0,.18)}
+.cmp-tray[hidden]{display:none}.cmp-tray span{flex:1}
+.cmp-tray .kv-btn-n[disabled]{opacity:.45;cursor:not-allowed}
+.cmp-dlg{border:2px solid var(--line);border-radius:18px;padding:16px;max-width:min(96vw,900px);width:100%;background:var(--paper);color:var(--ink)}
+.cmp-dlg::backdrop{background:rgba(20,15,40,.45)}
+.cmp-h{display:flex;justify-content:space-between;align-items:center}.cmp-h h2{margin:0}
+.cmp-tb{width:100%;border-collapse:collapse}.cmp-tb th,.cmp-tb td{padding:8px 10px;border-bottom:1px solid var(--line-2,#ddd);text-align:start;vertical-align:top}
+.cmp-tb thead th{font-weight:800}.cmp-tb tbody th{font-weight:700;color:var(--slate);width:24%}
 </style>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/heebo.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="assets/kivun.css">
 <script src="assets/nav.js" defer></script>
 <script src="assets/admit.js"></script>
@@ -189,24 +215,32 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--slate);f
 <main class="wrap">
 <section class="view" id="v-degrees">
   <h2>תארים ותנאי קבלה</h2>
-  <p class="lead">חפשו תחום או מוסד, והזינו ציונים כדי לראות איפה אתם מתקבלים.</p>
-  <div class="controls">
+  <p class="lead">חפשו תחום או מוסד. הזינו ציונים, ונראה לכם איפה אתם מתקבלים.</p>
+  <div class="dbar">
     <input class="q" id="dq" type="search" placeholder="חיפוש: פסיכולוגיה, הנדסה, טכניון…" aria-label="חיפוש תואר">
-    <select id="dinst" aria-label="מוסד"><option value="">כל המוסדות</option></select>
-    <select id="dcat" aria-label="תחום"><option value="">כל התחומים</option></select>
-    <select id="dreg" aria-label="אזור"><option value="">כל האזורים</option></select>
   </div>
-  <div class="controls" style="grid-template-columns:auto auto 1fr">
-    <label class="chk"><input type="checkbox" id="dhide" checked> הסתר תחומים שלא קיימים במוסד</label>
-    <label class="chk"><input type="checkbox" id="dcontact"> רק עם איש קשר ברמת התואר</label>
-  </div>
+  <details class="dfilt" id="dfilt" open>
+    <summary>סינון <span id="dfiltN"></span></summary>
+    <div class="controls">
+      <select id="dinst" aria-label="מוסד"><option value="">כל המוסדות</option></select>
+      <select id="dcat" aria-label="תחום"><option value="">כל התחומים</option></select>
+      <select id="dreg" aria-label="אזור"><option value="">כל האזורים</option></select>
+    </div>
+    <div class="controls" style="grid-template-columns:auto auto 1fr">
+      <label class="chk"><input type="checkbox" id="dhide" checked> רק תחומים שקיימים במוסד</label>
+      <label class="chk"><input type="checkbox" id="dcontact"> רק עם איש קשר לתואר</label>
+    </div>
+  </details>
+  <details class="my-grades-d" id="myGradesD" open>
+  <summary>איפה אני מתקבל? <span id="gChip"></span></summary>
   <div class="my-grades" id="myGrades">
-    <b>איפה אני מתקבל/ת?</b>
-    <label>ממוצע בגרות משוקלל <input type="number" id="gAvg" min="40" max="127" step="0.1" inputmode="decimal" placeholder="למשל 102"></label>
-    <label>פסיכומטרי <input type="number" id="gPsy" min="200" max="800" step="1" inputmode="numeric" placeholder="למשל 640"></label>
+    <b class="mg-h">איפה אני מתקבל?</b>
+    <label>ממוצע בגרות משוקלל <input type="number" id="gAvg" data-err="ממוצע בגרות משוקלל הוא בין 40 ל-127." min="40" max="127" step="0.1" inputmode="decimal" placeholder="למשל 102"></label>
+    <label>פסיכומטרי <input type="number" id="gPsy" data-err="ציון פסיכומטרי הוא בין 200 ל-800." min="200" max="800" step="1" inputmode="numeric" placeholder="למשל 640"></label>
     <label class="chk"><input type="checkbox" id="gNoPsy"> עוד לא נבחנתי</label>
     <p class="muted" id="gNote">הזינו ציונים, ובכל תואר יופיע הסיכוי שלכם לפי הסף של השנה שעברה. התארים ימוינו מהסיכוי הגבוה לנמוך.</p>
   </div>
+  </details>
   <div class="count" id="dcount"></div>
   <div id="dlist"></div>
   <button class="more" id="dmore" hidden>הצג עוד</button>
@@ -255,6 +289,31 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--slate);f
 (async function(){
 let D;
 try{D=await (await fetch('data.json',{cache:'no-cache'})).json();}catch(e){const v=document.getElementById('v-degrees');if(v)v.insertAdjacentHTML('afterbegin','<p class="lead" role="alert">טעינת המאגר נכשלה. נסו לרענן את העמוד.</p>');return;}
+// שורת "מקור ותאריך" בראש כל מדור – מחושבת מהנתונים עצמם
+(function srcNotes(){
+  const dt=s=>{const m=String(s||'').match(/(\d{1,2})[\/.](\d{1,2})[\/.](20\d\d)/g);if(!m)return 0;return Math.max(...m.map(x=>{const [d,mo,y]=x.split(/[\/.]/).map(Number);return y*10000+mo*100+d;}));};
+  const fmt=n=>n?`${n%100}/${Math.floor(n/100)%100}/${Math.floor(n/10000)}`:'';
+  const has=v=>v!=null&&String(v).trim()!=='';
+  const cfg={
+    'v-degrees':['תארים',['מקור (קישור)'],['תאריך בדיקה'],'סטטוס','מאומת'],
+    'v-institutions':['מוסדות',['הרשמה – מקור','תשלומים – מקור והערות'],['הרשמה – נבדק','תשלומים – מקור והערות','הרשמה – מקור'],'',''],
+    'v-contacts':['אנשי קשר',['מקור'],['מקור'],'סטטוס','מאומת'],
+    'v-living':['עלויות מחיה',['סוג'],['סוג'],'',''],
+    'v-scholarships':['מלגות',['מקור'],['יומן בדיקה','מקור'],'',''],
+    'v-dorms':['מעונות',['מקור'],['מקור','שנה'],'אמינות','מאומת']};
+  Object.entries(cfg).forEach(([id,[tab,srcF,dateF,stF,okV]])=>{
+    const sec=document.getElementById(id),rows=D[tab]||[];if(!sec||!rows.length)return;
+    const withSrc=rows.filter(r=>srcF.some(f=>has(r[f]))).length;
+    const last=Math.max(0,...rows.map(r=>Math.max(...dateF.map(f=>dt(r[f])))));
+    const ok=stF?rows.filter(r=>String(r[stF]||'').trim()===okV).length:null;
+    const parts=[`${rows.length.toLocaleString('he-IL')} רשומות`,`${withSrc===rows.length?'לכולן':withSrc.toLocaleString('he-IL')+' מהן עם'} מקור`];
+    if(ok!=null)parts.push(`${ok.toLocaleString('he-IL')} מאומתות מול המקור`);
+    const yr=Math.max(0,...rows.map(r=>Math.max(0,...dateF.map(f=>Number((String(r[f]||'').match(/\b(20\d\d)\b/)||[])[1]||0)))));
+    parts.push(last?`בדיקה אחרונה: ${fmt(last)}`:yr?`נתוני שנת ${yr}`:'תאריך בדיקה: לא ידוע. יש לוודא ולבדוק');
+    const h=sec.querySelector('h2');if(h)h.insertAdjacentHTML('afterend',`<p class="srcnote">${parts.join(' · ')}</p>`);
+  });
+})();
+
 if(!window.KivunSearch)await new Promise(r=>document.readyState==='loading'?document.addEventListener('DOMContentLoaded',r):r());
 const $=s=>document.querySelector(s);
 const M=(text,q)=>window.KivunSearch?window.KivunSearch.match(text,q):String(text).includes(q);
@@ -267,7 +326,7 @@ const unk='<span class="muted" title="לא ידוע. יש לוודא ולבדו�
 const mail=v=>v?String(v).split(/[ ,;]+/).filter(x=>x.includes('@')).map(x=>`<a href="mailto:${esc(x)}">${esc(x)}</a>`).join(' ')||esc(v):'';
 const inst={}; D['מוסדות'].forEach(i=>inst[i['מזהה']]=i);
 const regOf=id=>(inst[id]||{})['אזור']||'';
-const dash=v=>v==null||v===''?'<span class="muted">—</span>':fmt(v);
+const dash=v=>v==null||v===''?unk:fmt(v);
 const cleanSrc=v=>v?String(v).replace(/\s*[–-]\s*(ישן,\s*)?לאמת/g,'').replace(/,\s*לאמת/g,'').trim():'';
 const instNames=s=>s?String(s).split(',').map(x=>x.trim()).filter(Boolean).map(raw=>{const m=raw.match(/^([a-z0-9_-]+)\s*(\(.*\))?$/i);const id=m?m[1]:raw;const name=(inst[id]&&inst[id]['שם המוסד'])||id;return m&&m[2]?`${name} ${m[2]}`:name;}).join(', '):'';
 // facts
@@ -290,35 +349,67 @@ function degRow(r){
   dl+=`<div><dt>דף התואר</dt><dd><a href="degree.html?inst=${encodeURIComponent(r['מזהה מוסד'])}&deg=${encodeURIComponent(r['תחום לימוד'])}">כל המידע על התואר במקום אחד: קבלה, תוכנית לימודים, עלות, הגעה ומגורים</a></dd></div>`;
   dl+=`<div><dt>מקור תנאי הקבלה</dt><dd>${link(r['מקור (קישור)'])} <span class="muted">${esc(r['תאריך בדיקה']||'')}</span></dd></div>`;
   dl+=`<div><dt>שנת הנתונים</dt><dd>ספי מחזור הקבלה האחרון שהמוסד פרסם (ברוב המוסדות תשפ"ז)${r['תאריך בדיקה']?`, נבדקו ב-${esc(r['תאריך בדיקה'])}`:''}. הספים משתנים משנה לשנה.</dd></div>`;
-  const ch=r._adm?`<span class="chance ${r._adm.status}" title="${esc(r._adm.label)}">${CH_LBL[r._adm.status]}</span>`:'';
-  return `<details class="deg"><summary><div><div class="t">${esc(r['תחום לימוד'])} ${ch}</div><div class="s">${esc(r['מוסד'])} – ${esc(r["קטגוריה"]||"")} ${st}</div>${r._adm?`<div class="s chance-why">${esc(r._adm.label)}</div>`:''}</div>
+  const ch=r._adm?`<span class="chance ${r._adm.status} t-${r._adm.tier}" title="${esc(r._adm.label)}">${TIER_LBL[r._adm.tier]}${r._adm.margin!=null?` <bdi dir="ltr">${r._adm.margin>=0?'+':''}${r._adm.margin}</bdi>`:''}</span>`:'';
+  const ck=r['מזהה מוסד']+'|'+r['תחום לימוד'],on=CMP.has(ck);
+  return `<details class="deg"><summary><div><div class="t">${esc(r['תחום לימוד'])}${r['שם רשמי']?` <small class="muted">(בשם הרשמי: ${esc(r['שם רשמי'])})</small>`:''} ${ch} <button type="button" class="cmp-t" data-k="${esc(ck)}" aria-pressed="${on}">${on?'✓ בהשוואה':'+ להשוואה'}</button></div><div class="s">${esc(r['מוסד'])} – ${esc(r["קטגוריה"]||"")} ${st}</div>${r._adm?`<div class="s chance-why">${esc(r._adm.label)}${r._adm.noFormula&&r['מקור (קישור)']?` <a href="${esc(r['מקור (קישור)'])}" target="_blank" rel="noopener">לאתר המוסד ↗</a>`:''}</div>`:''}</div>
   <div class="nums">${num('סף משוקלל<button type="button" class="kv-term" data-term="thr" aria-label="מה זה סף משוקלל?">?</button>',r['סף משוקלל'],1)}${num('בגרות בלבד<button type="button" class="kv-term" data-term="direct" aria-label="מה זו קבלה ישירה?">?</button>',r['קבלה ישירה: בגרות'])}${num('פסיכומטרי בלבד',r['קבלה ישירה: פסיכומטרי'])}</div></summary>
   <dl class="detail">${dl}</dl></details>`;
 }
 function renderDeg(reset){
   if(reset) dShown=40;
   const q=$('#dq').value.trim(), i=$('#dinst').value, c=$('#dcat').value, g=$('#dreg').value, hide=$('#dhide').checked, ct=$('#dcontact').checked;
+  {const n=[i,c,g].filter(Boolean).length+(ct?1:0)+(hide?0:1);$('#dfiltN').textContent=n?String(n):'';const G0=myGrades();$('#gChip').textContent=G0?`${G0.avg}${G0.psy?' · '+G0.psy:''} ✎`:'';}
   const res=D['תארים'].filter(r=>(!hide||r['סטטוס']!=='לא קיים במוסד')&&(!i||r['מוסד']===i)&&(!c||r['קטגוריה']===c)&&(!g||regOf(r['מזהה מוסד'])===g)&&(!ct||r['קשר: רמת פירוט']==='תואר')&&(!q||M(r['תחום לימוד']+' '+r['מוסד']+' '+(r['קטגוריה']||'')+' '+((inst[r['מזהה מוסד']]||{})['עיר']||''),q)));
   const G=myGrades();
   res.forEach(r=>{r._adm=null});
-  if(G){res.forEach(r=>{if(r['סטטוס']==='לא קיים במוסד')return;try{r._adm=window.KivunAdmit.evaluateAdmission(r,{finalAvg:G.avg,mathU:5,hasPhysics5:true},G.psy)}catch(e){}});
-    const ORD={good:0,mid:1,none:2,hard:3};res.sort((a,b)=>(a._adm?ORD[a._adm.status]:4)-(b._adm?ORD[b._adm.status]:4));}
-  const nGood=G?res.filter(r=>r._adm&&r._adm.status==='good').length:0;
+  // בלי ציונים: לפי שם התחום (כך שאף מוסד לא מופיע ראשון תמיד). עם ציונים: לפי קבוצת סיכוי ואז לפי המרווח מהסף
+  res.sort((a,b)=>String(a['תחום לימוד']).localeCompare(String(b['תחום לימוד']),'he')||String(a['מוסד']).localeCompare(String(b['מוסד']),'he'));
+  if(G){res.forEach(r=>{if(r['סטטוס']==='לא קיים במוסד')return;try{const A=window.KivunAdmit;r._adm=A.evaluateAdmission(r,{finalAvg:G.avg,mathU:5,hasPhysics5:true},G.psy);
+      const T=Number(r['סף משוקלל'])||0,S=G.psy?A.sekhemFor(r['מזהה מוסד'],r['שיטת חישוב']||'',G.avg,G.psy):null;
+      r._adm.margin=T&&S?Math.round((S-T)*100)/100:null;r._adm.norm=r._adm.margin==null?null:r._adm.margin*(T<=150?8:1);
+      r._adm.tier=r._adm.status==='good'?(r._adm.norm!=null&&r._adm.norm<40?'match':'safe'):r._adm.status==='mid'?'border':r._adm.status==='hard'?'reach':'unk';}catch(e){}});
+    const ORD={safe:0,match:1,border:2,reach:3,unk:4};res.sort((a,b)=>(a._adm?ORD[a._adm.tier]:5)-(b._adm?ORD[b._adm.tier]:5)||((b._adm&&b._adm.norm!=null?b._adm.norm:-1e9)-(a._adm&&a._adm.norm!=null?a._adm.norm:-1e9)));}
+  const nT=k=>res.filter(r=>r._adm&&r._adm.tier===k).length;const nGood=G?nT('safe')+nT('match'):0;
   const sug=!res.length&&q&&window.KivunSearch?window.KivunSearch.suggest(q,uniq(D['תארים'].map(r=>r['תחום לימוד'])).concat(uniq(D['מוסדות'].map(x=>x['שם המוסד'])))):null;
-  $('#dcount').innerHTML=res.length?esc(`${res.length} תארים`+(G?`, ב-${nGood} מהם סיכוי טוב לפי הסף של השנה שעברה`:'')):'לא נמצאו תארים. '+(sug?`אולי התכוונתם ל<button type="button" class="linkbtn" id="dsug">${esc(sug)}</button>? `:'')+'נסו מילת חיפוש אחרת או הסירו סינון.';
+  $('#dcount').innerHTML=res.length?esc(`${res.length} תארים`+(G?`: ${nT('safe')} כמעט בטוח, ${nT('match')} סביר, ${nT('border')} גבולי, ${nT('reach')} שאפתני (לפי הסף של השנה שעברה)`:'')):'לא נמצאו תארים. '+(sug?`אולי התכוונתם ל<button type="button" class="linkbtn" id="dsug">${esc(sug)}</button>? `:'')+'נסו מילת חיפוש אחרת או הסירו סינון.';
   if(sug)$('#dsug').onclick=()=>{$('#dq').value=sug;renderDeg(true)};
   $('#dlist').innerHTML=res.slice(0,dShown).map(degRow).join('');
   $('#dmore').hidden=res.length<=dShown;
 }
 // הציונים שלי: נשמרים בדפדפן ומשותפים עם השאלון
 const CH_LBL={good:'סיכוי טוב',mid:'גבולי',hard:'קשה',none:'צריך לבדוק'};
+const CMP=new Set((()=>{try{return JSON.parse(sessionStorage.getItem('kv-dcmp')||'[]')}catch(e){return[]}})());
+const TIER_LBL={safe:'✓✓ כמעט בטוח',match:'✓ סביר',border:'≈ גבולי',reach:'↑ שאפתני',unk:'? צריך לבדוק'};
 function myGrades(){const a=Number($('#gAvg').value),p=$('#gNoPsy').checked?0:Number($('#gPsy').value)||0;if(!(a>=40&&a<=127))return null;return{avg:a,psy:p>=200&&p<=800?p:0}}
 const KS={get(){try{return JSON.parse(localStorage.getItem('kivun_profile_v1')||'{}')||{}}catch(e){return{}}},set(p){try{localStorage.setItem('kivun_profile_v1',JSON.stringify(Object.assign(this.get(),p)))}catch(e){}}};
 {const ks=KS.get();if(ks.avg)$('#gAvg').value=ks.avg;if(ks.psy)$('#gPsy').value=ks.psy;if(ks.noPsy)$('#gNoPsy').checked=true;}
 ['#gAvg','#gPsy','#gNoPsy'].forEach(s=>$(s).addEventListener('input',()=>{const G=myGrades();KS.set({avg:G?G.avg:'',psy:G?G.psy:'',noPsy:$('#gNoPsy').checked});
   $('#gNote').textContent=G?'הסיכוי מחושב לפי נוסחת הסכם של כל מוסד והסף של השנה שעברה, בהנחה שיש לכם את מקצועות החובה. זה לא מבטיח קבלה – לפרטים פתחו את התואר.':'הזינו ציונים, ובכל תואר יופיע הסיכוי שלכם לפי הסף של השנה שעברה. התארים ימוינו מהסיכוי הגבוה לנמוך.';renderDeg(true)}));
 ['#dq','#dinst','#dcat','#dreg','#dhide','#dcontact'].forEach(s=>$(s).addEventListener('input',()=>renderDeg(true)));
+if(matchMedia('(max-width:700px)').matches){$('#dfilt').open=false;if(myGrades())$('#myGradesD').open=false;}
 $('#dmore').addEventListener('click',()=>{dShown+=60;renderDeg()});
+// מגש השוואה: עד 3 תארים ממוסדות שונים, זה לצד זה
+function cmpSave(){try{sessionStorage.setItem('kv-dcmp',JSON.stringify([...CMP]))}catch(e){}}
+function cmpTray(){let tr=$('#cmpTray');if(!tr){tr=document.createElement('div');tr.id='cmpTray';tr.className='cmp-tray';tr.setAttribute('role','region');tr.setAttribute('aria-label','מגש השוואה');document.body.appendChild(tr);}
+  if(!CMP.size){tr.hidden=true;return;}tr.hidden=false;
+  tr.innerHTML=`<span><b>${CMP.size}</b> ${CMP.size===1?'תואר נבחר':'תארים נבחרו'} להשוואה${CMP.size<2?' – בחרו עוד אחד לפחות':''}</span><button type="button" class="kv-btn-n" id="cmpGo"${CMP.size<2?' disabled':''}>השוואה</button><button type="button" class="linkbtn" id="cmpClr">ניקוי</button>`;
+  $('#cmpClr').onclick=()=>{CMP.clear();cmpSave();cmpTray();renderDeg();};$('#cmpGo').onclick=cmpShow;}
+let OUTC=null;
+async function cmpShow(){if(!OUTC){try{OUTC=(await (await fetch('outcomes/outcomes.json')).json()).fields||{}}catch(e){OUTC={}}}
+  const rows=[...CMP].map(k=>{const [i,f]=k.split('|');return D['תארים'].find(r=>r['מזהה מוסד']===i&&r['תחום לימוד']===f)}).filter(Boolean);
+  const G=myGrades();
+  const cell=(r,k)=>{const v=r[k];return v==null||v===''?unk:fmt(v)};
+  const L=[['מוסד',r=>esc(r['מוסד'])],['סף משוקלל',r=>{const T=r['סף משוקלל'];if(!T)return unk;let s=fmt(T)+(T<200?' <small class="muted">(סולם המוסד)</small>':'');if(G&&G.psy){const S=window.KivunAdmit.sekhemFor(r['מזהה מוסד'],r['שיטת חישוב']||'',G.avg,G.psy);if(S)s+=`<br><small>הסכם שלך: ${S}</small>`}return s}],
+    ['בגרות בלבד',r=>cell(r,'קבלה ישירה: בגרות')],['שכר לימוד לשנה',r=>r['שכר לימוד שנתי (₪)']?fmt(r['שכר לימוד שנתי (₪)'])+' ₪':unk],['משך (שנים)',r=>cell(r,'משך (שנים)')],
+    ['שכר אחרי 5–6 שנים',r=>{const o=OUTC[r['תחום לימוד']];return o&&o.sal?fmt(o.sal)+' ₪ <small class="muted">(כל בוגרי התחום)</small>':unk}],['אזור',r=>esc(regOf(r['מזהה מוסד']))||unk],
+    ['',r=>`<a href="degree.html?inst=${encodeURIComponent(r['מזהה מוסד'])}&deg=${encodeURIComponent(r['תחום לימוד'])}">לדף התואר</a>`]];
+  let dlg=$('#cmpDlg');if(!dlg){dlg=document.createElement('dialog');dlg.id='cmpDlg';dlg.className='cmp-dlg';document.body.appendChild(dlg);dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});}
+  dlg.innerHTML=`<div class="cmp-h"><h2>השוואת תארים</h2><button type="button" class="linkbtn" id="cmpX">סגירה</button></div><div class="tablewrap"><table class="cmp-tb"><thead><tr><th></th>${rows.map(r=>`<th scope="col">${esc(r['תחום לימוד'])}</th>`).join('')}</tr></thead><tbody>${L.map(([l,fn])=>`<tr><th scope="row">${l}</th>${rows.map(r=>`<td>${fn(r)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  $('#cmpX').onclick=()=>dlg.close();dlg.showModal();}
+$('#dlist').addEventListener('click',e=>{const b=e.target.closest('.cmp-t');if(!b)return;e.preventDefault();e.stopPropagation();const k=b.dataset.k;
+  if(CMP.has(k))CMP.delete(k);else{if(CMP.size>=3){window.kvToast&&kvToast('אפשר להשוות עד 3 תארים. הסירו אחד קודם.');return;}CMP.add(k);}
+  cmpSave();const on=CMP.has(k);b.setAttribute('aria-pressed',on);b.textContent=on?'✓ בהשוואה':'+ להשוואה';cmpTray();});
+cmpTray();
 // institutions
 function renderInst(){
   const q=$('#iq').value.trim(), g=$('#ireg').value, p=$('#ipark').value;

@@ -101,7 +101,7 @@
     const [r, cp] = await Promise.all([forCity(homeName).catch(() => null), loadCampus().catch(() => null)]);
     const C = cp && cp.campus[instId];
     let h = '<div class="tr-box">'; let routeKey = '', homeLL = '';
-    if (!r) { const pi = homeName ? await placeInfo(homeName) : null; h += `<p class="tr-note">לא מצאנו את „${esc(homeName || '')}” בלוח הזמנים של התחבורה הציבורית.${pi ? ` היישוב שייך ${pi.council ? 'למועצה האזורית ' + esc(pi.council) : 'לנפת ' + esc(pi.nafa)}.` : ''} זמני הנסיעה: לא ידוע. יש לוודא ולבדוק – אפשר להשתמש בקישורים למטה.</p>`; }
+    if (!r) { const pi = homeName ? await placeInfo(homeName) : null; const sg = homeName && !pi ? await suggestCity(homeName).catch(() => null) : null; h += `<p class="tr-note">לא מצאנו את „${esc(homeName || '')}” בלוח הזמנים של התחבורה הציבורית.${sg ? ` אולי התכוונתם ל„${esc(sg)}”?` : ''}${pi ? ` היישוב שייך ${pi.council ? 'למועצה האזורית ' + esc(pi.council) : 'לנפת ' + esc(pi.nafa)}.` : ''} זמני הנסיעה: לא ידוע. יש לוודא ולבדוק – אפשר להשתמש בקישורים למטה.</p>`; }
     else {
       h += proxyNote(r.city); homeLL = r.city.lat + ',' + r.city.lon;
       const e = r.data[instId];
@@ -253,5 +253,16 @@
     const box = el.querySelector('.tr-mapbox'); initMap(box);
     el.addEventListener('click', e => { const b = e.target.closest('.tr-showline'); if (b && box && box._showLine) box._showLine(b.dataset.line); });
   }
-  window.KivunTransit = { mount, initMap, loadCities, loadCampus, loadPlaces, placeInfo, allPlaceNames, proxyNote, findCity, forCity, best, shortText, fullHtml, optionHtml, carEstimate, hm, norm };
+  // הצעה ליישוב קרוב בכתיב ("אלקנא" → "אלקנה"): מרחק אותיות עד 2, אחרי השוואת א/ה בסוף מילה
+  async function suggestCity(name) {
+    const list = await loadCities(); const pl = await loadPlaces().catch(() => null);
+    const names = list.map(c => c[0]).concat(pl && pl.missing ? pl.missing.map(x => x[0]) : []);
+    const k = s => norm(s).replace(/[אה]$/, 'ה');
+    const n = k(name); if (n.length < 3) return null;
+    const lev = (a, b) => { if (Math.abs(a.length - b.length) > 2) return 9; let p = Array.from({ length: b.length + 1 }, (_, j) => j);
+      for (let i = 1; i <= a.length; i++) { const c = [i]; for (let j = 1; j <= b.length; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c; } return p[b.length]; };
+    let best = null, bd = 9; names.forEach(x => { const d = lev(n, k(x)); if (d < bd) { bd = d; best = x; } });
+    return bd <= (n.length >= 5 ? 2 : 1) ? best : null;
+  }
+  window.KivunTransit = { suggestCity, mount, initMap, loadCities, loadCampus, loadPlaces, placeInfo, allPlaceNames, proxyNote, findCity, forCity, best, shortText, fullHtml, optionHtml, carEstimate, hm, norm };
 })();

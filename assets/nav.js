@@ -1,20 +1,6 @@
 /* כיוון – תפריט אחיד לכל העמודים */
 (function () {
   const here = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
-  // ניווט לפי מה שרוצים לעשות: למצוא מידע, או להחליט בין אפשרויות
-  const FIND = [
-    ['faq.html', 'איך זה עובד', 'איך השאלון מחליט ומאיפה הנתונים'],
-    ['data.html', 'מאגר התארים', 'תנאי קבלה, שכר לימוד ואנשי קשר בכל מוסד'],
-    ['curricula.html', 'תוכניות לימודים', 'קורסים לפי שנים, השוואה בין מוסדות'],
-    ['combos.html', 'שילובי תארים', 'אילו חוגים אפשר ללמוד יחד, תארים כפולים'],
-    ['transit.html', 'זמני נסיעה', 'תחבורה ציבורית, קווים וחניונים'],
-  ];
-  const DECIDE = [
-    ['compare.html', 'השוואת תחומים', 'שכר ותעסוקה אחרי התואר, 2–3 תחומים בטבלה'],
-    ['finance.html', 'כמה זה יעלה', 'סימולטור: עלות התואר ומה מכסה אותה'],
-    ['checklist.html', 'לפני שמתחילים ללמוד', 'מה לבדוק ומה לקנות לשנה א׳'],
-  ];
-  const TOOLS = FIND.concat(DECIDE);
   const cur = f => (here === f ? ' aria-current="page"' : '');
   const COMPASS = '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="27" fill="none" stroke="currentColor" stroke-width="3.2"/><path d="M32 5v54M5 32h54" stroke="currentColor" stroke-width="1.6" opacity=".55"/><path d="M32 9l6.5 23h-13z" fill="#E8761A"/><path d="M32 55l-6.5-23h13z" fill="currentColor"/><circle cx="32" cy="32" r="2.6" fill="#fff" stroke="currentColor" stroke-width="1.4"/></svg>';
   window.KIVUN_COMPASS = COMPASS;
@@ -22,14 +8,14 @@
   h.className = 'kv-head';
   h.innerHTML = `<div class="in">
     <a class="kv-brand" href="index.html" aria-label="כיוון – לדף הבית">${COMPASS}כיוון</a>
-    <button class="kv-burger" type="button" aria-expanded="false" aria-controls="kvNav" aria-label="תפריט">☰</button>
+    <button class="kv-burger" type="button" aria-expanded="false" aria-controls="kvNav" aria-label="תפריט"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
     <nav class="kv-nav" id="kvNav" aria-label="ניווט ראשי">
       <a href="index.html"${here === 'index.html' ? ' aria-current="page"' : ''}>מה ללמוד</a>
       <a href="data.html"${cur('data.html')}>מאגר התארים</a>
       <a href="compare.html"${cur('compare.html')}>השוואה</a>
       <a href="plan.html"${cur('plan.html')}>התוכנית שלי${(() => { try { const n = (JSON.parse(localStorage.getItem('kivun_short') || '[]') || []).length; return n ? ` <span class="kv-nav-n">${n}</span>` : ''; } catch (e) { return ''; } })()}</a>
     </nav>
-    <a class="kv-cta" href="index.html#quiz">לשאלון ההתאמה</a></div>`;
+    <a class="kv-cta" href="index.html#quiz">לשאלון הקצר</a></div>`;
   const old = document.querySelector('header.top');
   if (old) old.before(h); else document.body.prepend(h);
   if (!document.querySelector('a.skip')) {
@@ -47,7 +33,7 @@
   const CONTACT = '';
   { const f = document.createElement('footer'); f.className = 'kv-foot';
     const more = [['curricula.html', 'תוכניות לימודים'], ['combos.html', 'שילובי תארים'], ['transit.html', 'זמני נסיעה'], ['finance.html', 'כמה זה עולה'], ['grad.html', 'תואר שני'], ['checklist.html', 'לפני שמתחילים ללמוד']];
-    const about = [['faq.html', 'איך זה עובד'], ['privacy.html', 'מדיניות פרטיות'], ['terms.html', 'תנאי שימוש'], ['accessibility.html', 'הצהרת נגישות']];
+    const about = [['about.html', 'מי אנחנו'], ['faq.html', 'איך זה עובד'], ['privacy.html', 'מדיניות פרטיות'], ['terms.html', 'תנאי שימוש'], ['accessibility.html', 'הצהרת נגישות']];
     f.innerHTML = '<nav aria-label="עוד באתר"><b>עוד באתר</b>' + more.map(x => '<a href="' + x[0] + '">' + x[1] + '</a>').join('') + '</nav>'
       + '<nav aria-label="על האתר"><b>על האתר</b>' + about.map(x => '<a href="' + x[0] + '">' + x[1] + '</a>').join('') + (CONTACT ? '<a href="mailto:' + CONTACT + '">יצירת קשר</a>' : '') + '</nav>'
       + '<p>כיוון הוא אתר עצמאי, וההמלצות לא מושפעות מתשלום של מוסדות. הנתונים מפרסומי המוסדות, המל״ג, הלמ״ס ומשרד העבודה, ונועדו להכוונה בלבד – לפני החלטה כדאי לוודא מול המוסד. © 2026 כיוון</p>';
@@ -98,11 +84,10 @@
   }
   const burger = h.querySelector('.kv-burger');
   burger.addEventListener('click', () => { const o = h.classList.toggle('open'); burger.setAttribute('aria-expanded', o); });
-  const dds = [...h.querySelectorAll('.kv-dd')];
-  const closeDd = except => dds.forEach(d => { if (d !== except) { d.classList.remove('open'); d.querySelector('button').setAttribute('aria-expanded', 'false'); } });
-  dds.forEach(dd => { const ddb = dd.querySelector('button'); ddb.addEventListener('click', e => { e.stopPropagation(); closeDd(dd); const o = dd.classList.toggle('open'); ddb.setAttribute('aria-expanded', o); }); });
-  document.addEventListener('click', () => closeDd());
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeDd(); h.classList.remove('open'); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && h.classList.contains('open')) { h.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); burger.focus(); } });
+  // בדף הבית: כפתור השאלון בכותרת מוסתר כשהכפתור הראשי של הדף נראה על המסך, כדי שלא יהיו שניים
+  { const cta = h.querySelector('.kv-cta'), hero = document.getElementById('startBtn');
+    if (cta && hero && 'IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => cta.classList.toggle('kv-cta-off', e.isIntersecting))).observe(hero); }
 
   // ===== חיפוש סלחני: מקפים, ה' הידיעה, אותיות סופיות, מילים נרדפות ושגיאת הקלדה אחת =====
   const FIN = { 'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ' };
@@ -146,6 +131,22 @@
   window.kvToast = (msg, actLabel, act) => { let el = document.getElementById('kvToast'); if (!el) { el = document.createElement('div'); el.id = 'kvToast'; el.className = 'kv-toast'; el.setAttribute('role', 'status'); el.setAttribute('aria-live', 'polite'); document.body.appendChild(el); }
     el.innerHTML = ''; el.append(msg); if (act) { const b = document.createElement('button'); b.type = 'button'; b.textContent = actLabel || 'ביטול'; b.onclick = () => { act(); el.classList.remove('on'); }; el.append(' ', b); }
     el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 6500); };
+
+  // בדיקת טווח לכל שדה מספר באתר: ערך מחוץ לטווח מסומן בגבול אדום ובהודעה מתחת לשדה
+  (() => {
+    const fmt = n => Number(n).toLocaleString('he-IL');
+    const box = el => { let s = el._kvErr; if (!s) { s = document.createElement('small'); s.className = 'kv-err'; s.setAttribute('role', 'alert'); s.id = (el.id || 'f' + Math.random().toString(36).slice(2, 7)) + '-err'; const host = el.closest('label') || el; host.insertAdjacentElement('afterend', s); el._kvErr = s; } return s; };
+    const check = el => {
+      if (!el.matches('input[type=number][min][max]') || el.hasAttribute('data-own-err') || el.closest('#wizard')) return;
+      const v = el.value.trim(), min = Number(el.min), max = Number(el.max);
+      const n = Number(v), bad = v !== '' && (!isFinite(n) || n < min || n > max || (el.step === '1' && !Number.isInteger(n)));
+      el.setAttribute('aria-invalid', bad ? 'true' : 'false');
+      if (bad) { const s = box(el); s.textContent = el.dataset.err || `הערך צריך להיות בין ${fmt(min)} ל-${fmt(max)}${el.step === '1' ? ', במספר שלם' : ''}.`; el.setAttribute('aria-describedby', s.id); }
+      else if (el._kvErr) el._kvErr.textContent = '';
+    };
+    document.addEventListener('input', e => check(e.target), true);
+    document.addEventListener('change', e => check(e.target), true);
+  })();
   const SKEY = 'kivun_profile_v1';
   window.KivunState = {
     get() {

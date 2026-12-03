@@ -4,11 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>תואר שני – כיוון</title>
+<meta property="og:title" content="תואר שני – כיוון">
+<meta property="og:description" content="תואר שני: אילו תוכניות מתאימות לתואר הראשון ולממוצע שלך, תנאי קבלה, מסלול עם תזה או בלי, ולימודי השלמה.">
+<meta property="og:type" content="website"><meta property="og:locale" content="he_IL">
+<meta property="og:url" content="https://shaharalter.github.io/kivun/grad.html">
+<meta property="og:image" content="https://shaharalter.github.io/kivun/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="כיוון – לאן הולכים מכאן? מה ללמוד, איפה תתקבלו וכמה זה יעלה">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="תואר שני: אילו תוכניות מתאימות לתואר הראשון ולממוצע שלך, תנאי קבלה, מסלול עם תזה או בלי, ולימודי השלמה.">
 <meta name="theme-color" content="#1D4E89">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 40'%3E%3Crect width='24' height='13' fill='%23fff' stroke='%23ccc'/%3E%3Crect y='13' width='24' height='14' fill='%231D4E89'/%3E%3Crect y='27' width='24' height='13' fill='%23E8761A'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/heebo.woff" as="font" type="font/woff" crossorigin>
 <style>
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;line-height:1.6}
@@ -78,7 +83,7 @@ button,input,select{font:inherit;color:inherit}
     <p class="muted">ממלאים מה שידוע – כל שדה רשות. ככל שתמלאו יותר, ההתאמה תהיה מדויקת יותר.</p>
     <div class="form">
       <label>תחום התואר הראשון<input id="fBA" list="baList" placeholder="למשל: פסיכולוגיה, כלכלה, מדעי המחשב"><small>או שם החוגים, אם למדת דו-חוגי</small></label>
-      <label>ממוצע התואר הראשון<input id="fAvg" type="number" inputmode="decimal" min="60" max="100" step="0.1" placeholder="60–100"><small>אם עוד לא סיימת – הממוצע הנוכחי</small><span class="err" id="avgErr" role="alert"></span></label>
+      <label>ממוצע התואר הראשון<input id="fAvg" data-own-err type="number" inputmode="decimal" min="60" max="100" step="0.1" placeholder="60–100"><small>אם עוד לא סיימת – הממוצע הנוכחי</small><span class="err" id="avgErr" role="alert"></span></label>
       <label>מה המטרה<select id="fGoal"><option value="">לא משנה / עוד לא יודע</option><option value="thesis">מחקר – מסלול עם תזה</option><option value="pro">מקצועי – מסלול בלי תזה</option></select></label>
       <label>מוסד<select id="fInst"><option value="">כל המוסדות</option></select></label>
     </div>

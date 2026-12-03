@@ -4,13 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>דף תואר – כיוון</title>
+<meta property="og:description" content="כל מה שצריך לדעת על תואר אחד במוסד אחד: תנאי קבלה, תוכנית לימודים, שילובים, עלות, הגעה, מגורים והרשמה.">
+<meta property="og:url" content="https://shaharalter.github.io/kivun/degree.html">
+<meta property="og:image" content="https://shaharalter.github.io/kivun/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="כיוון – לאן הולכים מכאן? מה ללמוד, איפה תתקבלו וכמה זה יעלה">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="כל מה שצריך לדעת על תואר אחד במוסד אחד: תנאי קבלה, תוכנית לימודים, שילובים, עלות, הגעה, מגורים והרשמה.">
 <meta property="og:title" content="כיוון – דף תואר">
 <meta property="og:type" content="website"><meta property="og:locale" content="he_IL">
 <meta name="theme-color" content="#1D4E89">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='27' fill='white' stroke='%231D4E89' stroke-width='4'/%3E%3Cpath d='M32 9l6.5 23h-13z' fill='%23E8761A'/%3E%3Cpath d='M32 55l-6.5-23h13z' fill='%231D4E89'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/heebo.woff" as="font" type="font/woff" crossorigin>
 <style>
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;font-size:16px;line-height:1.6}
@@ -90,6 +93,18 @@ html,body{max-width:100%;overflow-x:hidden}
 .dg-glance .gl.good{background:var(--t-mint)}.dg-glance .gl.mid{background:var(--t-peach)}.dg-glance .gl.hard{background:var(--t-gray)}.dg-glance .gl.none{background:var(--sun-soft)}
 .dg-glance .gl-src{grid-column:1/-1;margin:0;font-size:.8rem}
 .dg-sec[hidden],#dgToc a[hidden]{display:none!important}
+#dgPickD>summary{display:none}
+#dgPickD.has>summary{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 14px;border:2px solid var(--line);border-radius:999px;background:var(--surface);font-weight:700;cursor:pointer;list-style:none}
+#dgPickD.has>summary::-webkit-details-marker{display:none}
+#dgPickD.has>summary::after{content:"▾"}#dgPickD.has[open]>summary::after{content:"▴"}
+#dgPickD.has[open]>summary{margin-bottom:10px}
+#dgPicker:has(#dgPickD.has){background:none;border:0;box-shadow:none;padding:0}
+.gl-ch .gl-in{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-top:6px}
+.gl-ch .gl-in label{display:flex;flex-direction:column;font-size:.85rem;gap:2px}
+.gl-ch .gl-in input{width:92px;padding:6px 8px;border-radius:10px;border:1.5px solid var(--line)}
+.gl-ch .gl-in .kv-btn-n{padding:8px 14px}
+.gl-g{font-size:.82rem}
+.gl-ch>span{display:block}
 </style>
 <link rel="stylesheet" href="assets/kivun.css">
 <script src="assets/nav.js" defer></script>
@@ -101,11 +116,13 @@ html,body{max-width:100%;overflow-x:hidden}
   <p id="dgSub">כל מה שצריך לדעת על תואר אחד: קבלה, תוכנית לימודים, שילובים, עלות, הגעה, מגורים והרשמה.</p>
 
   <section class="dg-sec wide" id="dgPicker" style="margin-bottom:16px">
+    <details id="dgPickD" open><summary>החלפת תואר</summary>
     <div class="dg-pick">
       <div><label for="pInst">מוסד</label><select id="pInst"><option value="">טוען…</option></select></div>
       <div><label for="pDeg">תואר</label><select id="pDeg"><option value="">בחרו מוסד קודם</option></select></div>
       <button type="button" class="kv-btn-n" id="pGo">לדף התואר</button>
     </div>
+    </details>
   </section>
 
   <div id="dgBody" hidden>
@@ -130,7 +147,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   const nf = n => Number(n).toLocaleString('he-IL');
   const safeUrl = u => { const s = typeof u === 'object' && u ? u.url : u; return /^https?:\/\//.test(String(s || '')) ? String(s) : ''; };
   const ext = (u, t) => { const s = safeUrl(u); return s ? `<a href="${esc(s)}" target="_blank" rel="noopener">${esc(t || s.replace(/^https?:\/\/(www\.)?/, '').split('/')[0])} ↗</a>` : ''; };
-  const sekhemScale = v => v >= 200 ? ' (סולם 200–800)' : v > 0 ? ' (בסולם של המוסד – ראו שיטת החישוב)' : '';
+  const sekhemScale = v => v >= 200 ? ' (סולם אחיד, 200–800)' : v > 0 ? ' (סולם המוסד, בערך עד 100)' : '';
 
   let D;
   try { D = await (await fetch('data.json')).json(); }
@@ -165,8 +182,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (window.KivunState) KivunState.set({ inst: instId, deg: degName });
     document.title = `${degName} – ${I['שם המוסד'] || ''} – כיוון`;
     $('dgTitle').textContent = degName;
-    $('dgSub').textContent = `${I['שם המוסד'] || d['מוסד']}${I['עיר'] ? ' · ' + I['עיר'] : ''}`;
+    $('dgSub').textContent = `${I['שם המוסד'] || d['מוסד']}${I['עיר'] ? ' · ' + I['עיר'] : ''}${d['שם רשמי'] ? ' · בשם הרשמי: ' + d['שם רשמי'] : ''}`;
     $('pInst').value = instId; fillDeg(instId, degName);
+    $('dgPickD').open = false; $('dgPickD').classList.add('has');
     const years = d['משך (שנים)'];
     $('dgMeta').innerHTML = [
       d['קטגוריה'] ? `<span class="kv-pill b">${esc(d['קטגוריה'])}</span>` : '',
@@ -175,24 +193,34 @@ document.addEventListener('DOMContentLoaded', async () => {
       I['סוג'] ? `<span class="kv-pill">${esc(I['סוג'])}</span>` : ''
     ].join('');
     // במבט אחד: הסיכוי שלך, שכר ותעסוקה אחרי התואר (עבודאטה), משך ושכר לימוד
-    { const o = OUT[degName], G = myG(); let ch = '';
-      if (G && window.KivunAdmit) { try { const a = KivunAdmit.evaluateAdmission(d, { finalAvg: G.avg, mathU: 5, hasPhysics5: true }, G.psy);
-        ch = `<div class="gl ${a.status}"><b>${{ good: 'סיכוי טוב', mid: 'גבולי', hard: 'קשה', none: 'צריך לבדוק' }[a.status]}</b><span>הסיכוי שלך (בגרות ${G.avg}${G.psy ? `, פסיכומטרי ${G.psy}` : ''})</span></div>`; } catch (e) {} }
-      else ch = `<div class="gl"><b><a href="data.html?q=${encodeURIComponent(degName)}">איפה אני מתקבל/ת?</a></b><span>הזינו ציונים במאגר</span></div>`;
+    { const o = OUT[degName], ch = '<div class="gl gl-ch" id="glCh"></div>';
       const tu = Number(d['שכר לימוד שנתי (₪)']) || 0;
       $('dgGlance').innerHTML = ch
         + (o && o.sal ? `<div class="gl"><b>${o.sal.toLocaleString('he-IL')} ₪</b><span>שכר ממוצע בחודש, 5–6 שנים אחרי התואר (כל המוסדות)</span></div>` : '<div class="gl"><b>לא ידוע</b><span>שכר אחרי התואר. יש לוודא ולבדוק</span></div>')
         + (o && o.emp ? `<div class="gl"><b>${o.emp}%</b><span>מהבוגרים מועסקים</span></div>` : '')
         + (tu ? `<div class="gl"><b>${tu.toLocaleString('he-IL')} ₪</b><span>שכר לימוד לשנה</span></div>` : '')
-        + (o ? `<p class="gl-src">שכר ותעסוקה: עבודאטה, משרד העבודה (נתוני למ"ס, ממוצע לכל בוגרי התחום). <a href="compare.html?f=${encodeURIComponent(degName)}">השוואה לתחומים אחרים</a></p>` : ''); }
+        + (o ? `<p class="gl-src">שכר ותעסוקה: עבודאטה, משרד העבודה (נתוני למ"ס, ממוצע לכל בוגרי התחום). <a href="compare.html?f=${encodeURIComponent(degName)}">השוואה לתחומים אחרים</a></p>` : '');
+      // כרטיס "איפה אני מתקבל": שדות ציון ישירות בכרטיס, ותוצאה באותו סולם של המוסד
+      const drawCh = edit => { const box = $('glCh'); if (!box) return; const G = myG(); const T = Number(d['סף משוקלל']) || 0;
+        if (!G || edit) { box.className = 'gl gl-ch'; box.innerHTML = `<b>איפה אני מתקבל?</b><div class="gl-in"><label>בגרות<input type="number" id="glA" min="40" max="127" step="0.1" inputmode="decimal" value="${G ? G.avg : ''}" placeholder="102" data-err="ממוצע בגרות משוקלל הוא בין 40 ל-127."></label><label>פסיכומטרי<input type="number" id="glP" min="200" max="800" step="1" inputmode="numeric" value="${G && G.psy ? G.psy : ''}" placeholder="640" data-err="ציון פסיכומטרי הוא בין 200 ל-800."></label><button type="button" class="kv-btn-n" id="glGo">בדיקה</button></div>`;
+          const go = () => { const a = Number($('glA').value), p = Number($('glP').value) || 0; if (!(a >= 40 && a <= 127) || (p && (p < 200 || p > 800))) { $('glA').dispatchEvent(new Event('change', { bubbles: true })); $('glP').dispatchEvent(new Event('change', { bubbles: true })); return; }
+            try { const k = JSON.parse(localStorage.getItem('kivun_profile_v1') || '{}') || {}; k.avg = a; k.psy = p || ''; localStorage.setItem('kivun_profile_v1', JSON.stringify(k)); } catch (e) {} drawCh(false); };
+          $('glGo').onclick = go; ['glA', 'glP'].forEach(id => $(id).addEventListener('keydown', e => { if (e.key === 'Enter') go(); })); return; }
+        let a = null; try { a = KivunAdmit.evaluateAdmission(d, { finalAvg: G.avg, mathU: 5, hasPhysics5: true }, G.psy); } catch (e) {}
+        const S = G.psy ? KivunAdmit.sekhemFor(instId, d['שיטת חישוב'] || '', G.avg, G.psy) : null;
+        const st = a ? a.status : 'none';
+        box.className = 'gl gl-ch ' + st;
+        box.innerHTML = `<b>${{ good: '✓ סיכוי טוב', mid: '≈ גבולי', hard: '↑ קשה', none: '? צריך לבדוק' }[st]}</b><span>${S && T ? `הסכם שלך: <bdi>${S}</bdi><br>הסף: <bdi>${T}</bdi> ${T < 200 ? '(סולם המוסד)' : '(מתוך 800)'}` : esc(a ? a.label : '')}</span><span class="gl-g">בגרות ${G.avg}${G.psy ? ` · פסיכומטרי ${G.psy}` : ''} <button type="button" class="linkbtn" id="glEd">שינוי</button></span>`;
+        $('glEd').onclick = () => drawCh(true); };
+      drawCh(false); }
     const S = [];
     // 1. קבלה
     const thr = Number(d['סף משוקלל']) || null;
     S.push(['adm', 'תנאי קבלה', `
       <div class="dg-kv">
-        <div><b>${thr ? esc(d['סף משוקלל']) : '—'}</b><span>סף משוקלל${thr ? esc(sekhemScale(thr)) : ''}<button type="button" class="kv-term" data-term="thr" aria-label="מה זה סף משוקלל?">?</button></span></div>
-        <div><b>${d['קבלה ישירה: בגרות'] != null ? esc(d['קבלה ישירה: בגרות']) : '—'}</b><span>קבלה לפי בגרות בלבד<button type="button" class="kv-term" data-term="direct" aria-label="מה זו קבלה ישירה?">?</button></span></div>
-        <div><b>${d['קבלה ישירה: פסיכומטרי'] != null ? esc(d['קבלה ישירה: פסיכומטרי']) : '—'}</b><span>קבלה לפי פסיכומטרי בלבד</span></div>
+        <div><b>${thr ? esc(d['סף משוקלל']) : '<span class="muted" title="לא ידוע. יש לוודא ולבדוק">לא ידוע</span>'}</b><span>סף משוקלל${thr ? esc(sekhemScale(thr)) : ''}<button type="button" class="kv-term" data-term="thr" aria-label="מה זה סף משוקלל?">?</button></span></div>
+        <div><b>${d['קבלה ישירה: בגרות'] != null ? esc(d['קבלה ישירה: בגרות']) : '<span class="muted" title="לא ידוע. יש לוודא ולבדוק">לא ידוע</span>'}</b><span>קבלה לפי בגרות בלבד<button type="button" class="kv-term" data-term="direct" aria-label="מה זו קבלה ישירה?">?</button></span></div>
+        <div><b>${d['קבלה ישירה: פסיכומטרי'] != null ? esc(d['קבלה ישירה: פסיכומטרי']) : '<span class="muted" title="לא ידוע. יש לוודא ולבדוק">לא ידוע</span>'}</b><span>קבלה לפי פסיכומטרי בלבד</span></div>
       </div>
       <dl class="dg-dl">
         <div><dt>ערוצי קבלה</dt><dd>${d['סטטוס'] === 'מאומת חלקית' ? 'תנאי הקבלה במוסד הזה משתנים ואינם מפורסמים במלואם. ' : ''}${d['ערוצי קבלה'] ? esc(d['ערוצי קבלה']) : UNK}</dd></div>

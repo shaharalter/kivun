@@ -4,13 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>השוואת תחומים – כיוון</title>
+<meta property="og:description" content="השוואה בין 2–3 תחומי לימוד: שכר הבוגרים לאורך השנים, תעסוקה, במה עובדים, משך הלימודים, תנאי קבלה ושכר לימוד.">
+<meta property="og:url" content="https://shaharalter.github.io/kivun/compare.html">
+<meta property="og:image" content="https://shaharalter.github.io/kivun/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="כיוון – לאן הולכים מכאן? מה ללמוד, איפה תתקבלו וכמה זה יעלה">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="השוואה בין 2–3 תחומי לימוד: שכר הבוגרים לאורך השנים, תעסוקה, במה עובדים, משך הלימודים, תנאי קבלה ושכר לימוד.">
 <meta property="og:title" content="כיוון – השוואת תחומים">
 <meta property="og:type" content="website"><meta property="og:locale" content="he_IL">
 <meta name="theme-color" content="#FFC93C">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='27' fill='%23FFC93C' stroke='%2322184A' stroke-width='4'/%3E%3Cpath d='M32 9l6.5 23h-13z' fill='%2322184A'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/heebo.woff" as="font" type="font/woff" crossorigin>
 <style>
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;font-size:16px;line-height:1.6}
@@ -71,12 +74,12 @@ table.cp tbody th,table.cp thead th:first-child{position:sticky;right:0;z-index:
 <body>
 <main class="wrap" id="main">
   <h1>השוואת תחומים</h1>
-  <p>בוחרים 2–3 תחומים ורואים אותם זה לצד זה: כמה מרוויחים הבוגרים לאורך השנים, כמה מהם עובדים ובמה, וכמה קשה ויקר להגיע לשם.</p>
+  <p>שכר, תעסוקה וקושי – 2–3 תחומים זה לצד זה.</p>
 
   <div class="cp-pick" id="pick"></div>
   <div class="cp-quick" id="quick"><span class="muted">השוואות נפוצות:</span></div>
 
-  <div id="out"><div class="cp-empty">בחרו לפחות שני תחומים כדי לראות השוואה.</div></div>
+  <div id="out" aria-live="polite"><div class="cp-empty">בחרו לפחות שני תחומים כדי לראות השוואה.</div></div>
 </main>
 <script>
 (async () => {
@@ -122,22 +125,27 @@ table.cp tbody th,table.cp thead th:first-child{position:sticky;right:0;z-index:
   }
 
   function chart(list) {
-    const W = 760, H = 300, L = 64, R = 46, T = 18, B = 40;
+    // ברוחב צר הגרף נבנה קטן יותר, כדי שהטקסט יישאר בגודל קריא (12px לפחות) ולא יתכווץ עם התמונה
+    const narrow = (document.getElementById('out') || document.body).clientWidth < 620;
+    const W = narrow ? 400 : 760, H = narrow ? 260 : 300, L = narrow ? 58 : 70, R = narrow ? 16 : 150, T = 34, B = 40;
     const xs = ['1–2', '3–4', '5–6', '7–8', '9–10'];
     const all = list.flatMap(s => (s.o && s.o.series || []).filter(Boolean));
     if (!all.length) return '';
     const max = Math.ceil(Math.max(...all) / 5000) * 5000, min = 0;
     const X = i => L + i * (W - L - R) / 4, Y = v => T + (H - T - B) * (1 - (v - min) / (max - min));
     let g = '';
-    for (let v = 0; v <= max; v += 5000) g += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line-2)" stroke-width="1"/><text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end" font-size="12" fill="var(--muted)">${v ? (v / 1000) + 'K' : '0'}</text>`;
-    xs.forEach((x, i) => { g += `<text x="${X(i)}" y="${H - 14}" text-anchor="middle" font-size="12" fill="var(--muted)">${x} שנים</text>`; });
+    for (let v = 0; v <= max; v += 5000) g += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line-2)" stroke-width="1"/><text x="${L - 8}" y="${Y(v) + 4}" text-anchor="start" direction="rtl" font-size="13" fill="var(--muted)">${v ? (v / 1000) + ' אלף' : '0'}</text>`;
+    xs.forEach((x, i) => { if (narrow && i % 2) return; g += `<text x="${X(i)}" y="${H - 14}" text-anchor="middle" direction="rtl" font-size="13" fill="var(--muted)">${x} שנים</text>`; });
+    g += `<text x="${L - 8}" y="14" text-anchor="start" direction="rtl" font-size="12" fill="var(--muted)">₪ לחודש</text>`;
     list.forEach((s, k) => {
       const ser = (s.o && s.o.series) || []; const pts = ser.map((v, i) => v ? [X(i), Y(v), v] : null).filter(Boolean);
       if (pts.length > 1) g += `<polyline points="${pts.map(p => p[0] + ',' + p[1]).join(' ')}" fill="none" stroke="${COLORS[k]}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>`;
       pts.forEach(p => { g += `<circle cx="${p[0]}" cy="${p[1]}" r="5.5" fill="${COLORS[k]}" stroke="var(--line)" stroke-width="1.5"><title>${esc(s.f)}: ${fmt(p[2])} ₪</title></circle>`; });
+      // שם התחום ליד סוף הקו (במקום מקרא נפרד)
+      if (!narrow && pts.length) { const lp = pts[pts.length - 1]; const nm = s.f.length > 16 ? s.f.slice(0, 15) + '…' : s.f; g += `<text x="${lp[0] + 10}" y="${lp[1] + 4}" font-size="13" font-weight="700" fill="${COLORS[k]}" text-anchor="start">${esc(nm)}</text>`; }
     });
     return `<div class="cp-chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="שכר חודשי ממוצע לפי שנים מסיום התואר" direction="ltr">${g}</svg>
-      <div class="cp-leg">${list.map((s, k) => `<span><i style="background:${COLORS[k]}"></i>${esc(s.f)}</span>`).join('')}</div></div>`;
+      ${narrow ? `<div class="cp-leg">${list.map((s, k) => `<span><i style="background:${COLORS[k]}"></i>${esc(s.f)}</span>`).join('')}</div>` : ''}</div>`;
   }
 
   // שורה בטבלה; best: 'max'/'min' מסמן את הערך הטוב בשורה
@@ -152,7 +160,7 @@ table.cp tbody th,table.cp thead th:first-child{position:sticky;right:0;z-index:
   // התאמה מהשאלון (נשמרת בדפדפן בסוף השאלון)
   const FIT = (() => { try { const k = JSON.parse(localStorage.getItem('kivun_profile_v1') || '{}') || {}; return k.fit && typeof k.fit === 'object' && Object.keys(k.fit).length ? k.fit : null; } catch (e) { return null; } })();
   const fitTier = f => { if (!FIT || FIT[f] == null) return '<span class="unk">לא נבדק בשאלון</span>'; const mx = Math.max(...Object.values(FIT)) || 1, r = FIT[f] / mx;
-    return `<b>${r >= .85 ? 'הכי מתאים לך' : r >= .6 ? 'מתאים לך' : r >= .35 ? 'כדאי לבדוק' : 'פחות מתאים'}</b>`; };
+    const v = FIT[f]; return `<b>${v >= 70 && r >= .85 ? 'הכי מתאים לך' : v >= 50 && r >= .6 ? 'מתאים לך' : r >= .35 ? 'כדאי לבדוק' : 'פחות מתאים'}</b>`; };
   function render(push) {
     const picked = sel.filter(Boolean).filter((f, i, a) => a.indexOf(f) === i);
     try { localStorage.setItem('kv-compare', JSON.stringify(picked)); } catch (e) {}

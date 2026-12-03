@@ -4,13 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>שילובי תארים – כיוון</title>
+<meta property="og:url" content="https://shaharalter.github.io/kivun/combos.html">
+<meta property="og:image" content="https://shaharalter.github.io/kivun/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="כיוון – לאן הולכים מכאן? מה ללמוד, איפה תתקבלו וכמה זה יעלה">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="אילו חוגים אפשר לשלב יחד בתואר דו-חוגי, תוכניות משולבות ותואר כפול, ומסלולים ישירים לתואר שני – לפי המוסד.">
 <meta property="og:title" content="כיוון – שילובי תארים">
 <meta property="og:description" content="צירופי חוגים מותרים, תארים כפולים ומסלולים ישירים לתואר שני.">
 <meta property="og:type" content="website"><meta property="og:locale" content="he_IL">
 <meta name="theme-color" content="#1f4d3d">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f4d3d'/%3E%3Cpath d='M32 10 L44 34 L32 28 L20 34 Z' fill='%23f4c542'/%3E%3Ccircle cx='32' cy='44' r='8' fill='none' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
 :root{--paper:#F3F6F1;--surface:#FFFFFF;--ink:#1E2B25;--muted:#5C6B63;--pine:#1F4D3F;--pine-soft:#DCE8E1;--sun:#F0B429;--sun-soft:#FCEFC7;--line:#D3DCD5;--good:#2E7D4F;--mid:#8A5600;--hard:#B3412F;--on-pine:#F3F6F1;color-scheme:light;box-sizing:border-box}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#121A16;--surface:#1A241F;--ink:#E7EEE9;--muted:#A3B2AA;--pine:#8FD1B2;--pine-soft:#22352C;--sun:#F5C452;--sun-soft:#3A3115;--line:#2D3B34;--good:#7ED3A0;--mid:#F0B86B;--hard:#F08C78;--on-pine:#121A16;color-scheme:dark}}
@@ -41,6 +43,7 @@ h1{font-size:clamp(1.6rem,4vw,2.2rem);color:var(--pine);margin:22px 0 6px}
 .prog{display:block;width:100%;text-align:start;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:7px 10px;margin:4px 0;cursor:pointer;font-size:.92rem;color:inherit}
 .prog[aria-pressed="true"]{background:var(--pine-soft);border-color:var(--pine);font-weight:600}
 .prog small{color:var(--muted);display:block;font-weight:400}
+.prog[aria-pressed="true"] small{color:#4F4872}
 .tag{display:inline-block;font-size:.75rem;border-radius:99px;padding:0 8px;margin-inline-start:4px;background:var(--sun-soft);color:var(--ink);white-space:nowrap}
 .tag.d{background:var(--pine-soft)}
 .partners{columns:2 240px;column-gap:18px;padding:0;margin:8px 0;list-style:none}
@@ -53,8 +56,9 @@ h1{font-size:clamp(1.6rem,4vw,2.2rem);color:var(--pine);margin:22px 0 6px}
 .empty{color:var(--muted)}
 .foot{font-size:.8rem;color:var(--muted);margin:16px 0 40px}
 .foot a,.note a{color:inherit}
+.prev-note{font-size:.88rem;color:var(--muted);margin:4px 0 10px}.linkbtn{background:none;border:0;padding:4px 2px;font:inherit;font-weight:700;color:var(--ink);text-decoration:underline;cursor:pointer;min-height:32px}
 </style>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/heebo.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="assets/kivun.css">
 <script src="assets/nav.js" defer></script>
 </head>
@@ -94,7 +98,10 @@ fetch('combos/combos.json').then(r=>r.json()).then(j=>{D=j;
   const wantInst=sp.get('inst')||ks.inst;
   if(wantInst&&insts.includes(wantInst))$('inst').value=wantInst;
   if(sp.get('q'))$('q').value=sp.get('q'); else if(!sp.get('inst')&&ks.deg)$('q').value=ks.deg;
+  const fromPrev=!sp.get('inst')&&!sp.get('q')&&(ks.inst||ks.deg);
   onInst();
+  if(fromPrev){const n=document.createElement('p');n.className='prev-note';n.innerHTML='ממשיכים מהחיפוש הקודם. <button type="button" class="linkbtn" id="prevClr">ניקוי</button>';$('q').closest('div').parentElement.after(n);
+    $('prevClr').onclick=()=>{$('q').value='';$('inst').selectedIndex=0;onInst();n.remove();};}
 });
 function onInst(){cur=$('inst').value;sel=null;const I=D[cur];
   if(window.KivunState)KivunState.set({inst:cur});

@@ -99,6 +99,9 @@
       return { status: 'hard', label: `חסרות ${(bagOnly - bag.finalAvg).toFixed(1)} נק׳ בממוצע`, notes, needsMechina };
     }
 
+    if (sekhemThresh && psy && bag.finalAvg && !userSekhem) {
+      return { status: 'none', label: 'עוד אין לנו את נוסחת הסכם של המוסד הזה, אז אי אפשר לחשב סיכוי. אפשר לבדוק במחשבון הרשמי של המוסד', notes, needsMechina, noFormula: true };
+    }
     if (!psy && (sekhemThresh || psyOnly)) {
       notes.push('אפשר לבדוק אם יש מסלול קבלה ללא פסיכומטרי (מכינה, בגרות בלבד או מסלול הוכחת יכולת)');
       return { status: 'none', label: sekhemThresh ? `נדרש ציון פסיכומטרי (סף הסכם בשנה שעברה: ${sekhemThresh})` : `נדרש ציון פסיכומטרי (${psyOnly} ומעלה)`, notes, needsMechina };

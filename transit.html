@@ -4,13 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>זמני נסיעה – כיוון</title>
+<meta property="og:url" content="https://shaharalter.github.io/kivun/transit.html">
+<meta property="og:image" content="https://shaharalter.github.io/kivun/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="כיוון – לאן הולכים מכאן? מה ללמוד, איפה תתקבלו וכמה זה יעלה">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="כמה זמן לוקח להגיע מהבית לכל מוסד אקדמי בתחבורה ציבורית: קווים, תחנות, החלפות ושעות – מחושב מלוח הזמנים הרשמי של משרד התחבורה.">
 <meta property="og:title" content="כיוון – זמני נסיעה לכל מוסד">
 <meta property="og:description" content="קווים, תחנות, החלפות וזמני נסיעה מהבית לכל מוסד אקדמי בישראל.">
 <meta property="og:type" content="website"><meta property="og:locale" content="he_IL">
 <meta name="theme-color" content="#1f4d3d">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f4d3d'/%3E%3Cpath d='M32 10 L44 34 L32 28 L20 34 Z' fill='%23f4c542'/%3E%3Ccircle cx='32' cy='44' r='8' fill='none' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
 :root{--paper:#F3F6F1;--surface:#FFFFFF;--ink:#1E2B25;--muted:#5C6B63;--pine:#1F4D3F;--pine-soft:#DCE8E1;--sun:#F0B429;--sun-soft:#FCEFC7;--line:#D3DCD5;--good:#2E7D4F;--mid:#8A5600;--hard:#B3412F;--on-pine:#F3F6F1;color-scheme:light;box-sizing:border-box}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#121A16;--surface:#1A241F;--ink:#E7EEE9;--muted:#A3B2AA;--pine:#8FD1B2;--pine-soft:#22352C;--sun:#F5C452;--sun-soft:#3A3115;--line:#2D3B34;--good:#7ED3A0;--mid:#F0B86B;--hard:#F08C78;--on-pine:#121A16;color-scheme:dark}}
@@ -70,8 +72,9 @@ h1{font-size:clamp(1.6rem,4vw,2.2rem);color:var(--pine);margin:22px 0 6px}
 .leaflet-container{font-family:inherit}
 .tr-badge{background:var(--sun-soft);border-radius:99px;padding:0 8px;font-size:.8rem}
 .foot{font-size:.8rem;color:var(--muted);margin:16px 0 40px}
+.linkbtn{background:none;border:0;padding:4px 2px;font:inherit;font-weight:700;color:inherit;text-decoration:underline;cursor:pointer}
 </style>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/heebo.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="assets/kivun.css">
 <script src="assets/nav.js" defer></script>
 </head>
@@ -80,7 +83,7 @@ h1{font-size:clamp(1.6rem,4vw,2.2rem);color:var(--pine);margin:22px 0 6px}
 <nav class="tabs" aria-label="ניווט"><a href="index.html">התאמה אישית</a><a href="curricula.html">תוכניות לימודים</a><a href="finance.html">סימולטור פיננסי</a><a href="transit.html" aria-current="page">זמני נסיעה</a><a href="combos.html">שילובי תארים</a><a href="data.html">מאגר הנתונים</a></nav></div></header>
 <main class="wrap">
 <h1>זמני נסיעה לכל מוסד</h1>
-<p class="lead">כמה זמן לוקח להגיע מהבית לכל מוסד בתחבורה ציבורית, לפי לוח הזמנים של משרד התחבורה (יום חול, יציאה ב-7:00).</p>
+<p class="lead">כמה זמן לוקח להגיע מהבית לכל מוסד בתחבורה ציבורית, לפי לוח הזמנים של משרד התחבורה (יום חול, יציאה בשעה <bdi dir="ltr">7:00</bdi>).</p>
 <section class="card">
   <div class="pick">
     <div><label for="home">מאיפה יוצאים?</label><input id="home" list="cityList" placeholder="עיר או יישוב, למשל אלקנה"></div>
@@ -123,7 +126,7 @@ async function go(){
   const home=$('home').value.trim();if(!home){$('msg').textContent='הקלידו מאיפה יוצאים.';return}
   $('msg').textContent='מחשב…';
   const r=await KivunTransit.forCity(home).catch(()=>null);
-  if(!r){$('res').hidden=true;DATA=null;const pi=await KivunTransit.placeInfo(home).catch(()=>null);$('msg').innerHTML=`לא מצאנו את „${esc(home)}” בלוח הזמנים של התחבורה הציבורית.${pi?` היישוב שייך ${pi.council?'למועצה האזורית '+esc(pi.council):'לנפת '+esc(pi.nafa)}, ואין לנו נתוני תחבורה ציבורית ליישוב הזה.`:' נסו לבחור מהרשימה שנפתחת כשמקלידים.'}`;$('res').hidden=true;return}
+  if(!r){$('res').hidden=true;DATA=null;const sg=await KivunTransit.suggestCity(home).catch(()=>null);if(sg&&sg!==home){$('msg').innerHTML=`לא מצאנו את „${esc(home)}”. התכוונתם ל<button type="button" class="linkbtn" id="sgBtn">${esc(sg)}</button>?`;$('sgBtn').onclick=()=>{$('home').value=sg;go()};return}const pi=await KivunTransit.placeInfo(home).catch(()=>null);$('msg').innerHTML=`לא מצאנו את „${esc(home)}” בלוח הזמנים של התחבורה הציבורית.${pi?` היישוב שייך ${pi.council?'למועצה האזורית '+esc(pi.council):'לנפת '+esc(pi.nafa)}, ואין לנו נתוני תחבורה ציבורית ליישוב הזה.`:' נסו לבחור מהרשימה שנפתחת כשמקלידים.'}`;$('res').hidden=true;return}
   try{localStorage.setItem('kivun-home',r.city.asked||r.city.name)}catch(e){}
   DATA=r.data;CITY=r.city;$('msg').innerHTML=(r.city.proxy?KivunTransit.proxyNote(r.city):'')+`יוצאים מ${esc(r.city.name)}. לחצו על מוסד כדי לראות את כל האפשרויות, הקווים והתחנות.`;
   const u=new URL(location);u.searchParams.set('home',r.city.asked||r.city.name);if($('inst').value)u.searchParams.set('inst',$('inst').value);else u.searchParams.delete('inst');history.replaceState(null,'',u);

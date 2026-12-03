@@ -4,13 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>לפני שמתחילים ללמוד – כיוון</title>
+<meta property="og:description" content="כל מה שכדאי לבדוק לפני שבוחרים תואר: התאמה אישית, מה לומדים בפועל, היום שאחרי התואר, תנאי קבלה, מוסד, כסף והחלטה. לסמן באתר או להוריד כ-PDF.">
+<meta property="og:url" content="https://shaharalter.github.io/kivun/checklist.html">
+<meta property="og:image" content="https://shaharalter.github.io/kivun/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="כיוון – לאן הולכים מכאן? מה ללמוד, איפה תתקבלו וכמה זה יעלה">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="כל מה שכדאי לבדוק לפני שבוחרים תואר: התאמה אישית, מה לומדים בפועל, היום שאחרי התואר, תנאי קבלה, מוסד, כסף והחלטה. לסמן באתר או להוריד כ-PDF.">
 <meta property="og:title" content="כיוון – רשימת בדיקה לבחירת תואר">
 <meta property="og:type" content="website"><meta property="og:locale" content="he_IL">
 <meta name="theme-color" content="#FFC93C">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='27' fill='%23FFC93C' stroke='%2322184A' stroke-width='4'/%3E%3Cpath d='M32 9l6.5 23h-13z' fill='%2322184A'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/heebo.woff" as="font" type="font/woff" crossorigin>
 <style>
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;font-size:16px;line-height:1.6}
@@ -61,6 +64,7 @@ button,input,textarea{font:inherit;color:inherit}
 .gr-jump a{padding:5px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;font-weight:600;font-size:.9rem}
 .gear-part{margin-top:28px;scroll-margin-top:110px}.gear-part .gr h2{font-size:1.1rem;line-height:1.35}.gear-part .gr li,.gear-part .gr p{font-size:.95rem}.gear-h{font-size:1.5rem;margin:0 0 10px}
 @media print{.gear-part{break-before:page}}
+.linkbtn{background:none;border:0;padding:6px 4px;font:600 .95rem inherit;color:var(--ink);text-decoration:underline;cursor:pointer;min-height:44px}
 </style>
 <link rel="stylesheet" href="assets/kivun.css">
 <script src="assets/nav.js" defer></script>
@@ -68,13 +72,13 @@ button,input,textarea{font:inherit;color:inherit}
 <body>
 <main class="wrap" id="main">
   <h1>לפני שמתחילים ללמוד</h1>
-  <p>מה לבדוק לפני שבוחרים תואר, ומה לקנות לשנה הראשונה. אפשר לסמן כאן או להוריד ולהדפיס. <a href="#gear">לדלג למחשב וציוד</a></p>
+  <p>מה לבדוק לפני שבוחרים תואר, ומה לקנות לשנה הראשונה. <span class="no-print">אפשר לסמן כאן או להוריד ולהדפיס.</span> <a href="#gear">לדלג למחשב וציוד</a></p>
 
   <div class="ck-top">
     <div class="ck-prog"><span id="ckCount">0 מתוך 0</span><span class="kv-track" aria-hidden="true"><i id="ckBar" style="width:0%"></i></span></div>
     <a class="kv-btn-o" href="assets/kivun-checklist.pdf" download>הורדת הרשימה (PDF)</a>
-    <button type="button" class="kv-btn-n" id="ckPrint">הדפסה עם הסימונים שלי</button>
-    <button type="button" class="btn ghost" id="ckReset" style="padding:10px 16px">ניקוי הסימונים</button>
+    <button type="button" class="linkbtn" id="ckPrint">הדפסה עם הסימונים שלי</button>
+    <button type="button" class="linkbtn" id="ckReset">ניקוי הסימונים</button>
   </div>
 
   <div class="ck-grid" id="ck"></div>
@@ -158,7 +162,9 @@ button,input,textarea{font:inherit;color:inherit}
   box.addEventListener('change', e => { const k = e.target.dataset.k; if (!k) return; st[k] = e.target.type === 'checkbox' ? e.target.checked : e.target.value; save(); upd(); });
   box.addEventListener('input', e => { if (e.target.tagName === 'TEXTAREA') { st[e.target.dataset.k] = e.target.value; save(); } });
   document.getElementById('ckPrint').addEventListener('click', () => window.print());
-  document.getElementById('ckReset').addEventListener('click', () => { st = {}; save(); box.querySelectorAll('input').forEach(i => i.checked = false); box.querySelectorAll('textarea').forEach(t => t.value = ''); upd(); });
+  const applySt = () => { box.querySelectorAll('input[data-k]').forEach(i => i.checked = !!st[i.dataset.k]); box.querySelectorAll('textarea[data-k]').forEach(x => x.value = st[x.dataset.k] || ''); upd(); };
+  document.getElementById('ckReset').addEventListener('click', () => { const prev = JSON.parse(JSON.stringify(st)); st = {}; save(); box.querySelectorAll('input').forEach(i => i.checked = false); box.querySelectorAll('textarea').forEach(t => t.value = ''); upd();
+    if (window.kvToast) kvToast('הסימונים נוקו.', 'ביטול', () => { st = prev; save(); applySt(); }); });
   upd();
 })();
 </script>

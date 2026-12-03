@@ -1,9 +1,9 @@
-name: Build data-lite.json
+name: Build data-lite.json and degree pages
 
 on:
   push:
     branches: [main]
-    paths: ['data.json', 'tools/build_lite.py']
+    paths: ['data.json', 'tools/build_lite.py', 'tools/build_degrees.py']
   workflow_dispatch:
 
 permissions:
@@ -18,10 +18,12 @@ jobs:
         with:
           python-version: '3.11'
       - name: Build
-        run: python tools/build_lite.py
+        run: |
+          python tools/build_lite.py
+          python tools/build_degrees.py
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data-lite.json
-          git diff --cached --quiet || (git commit -m "עדכון אוטומטי של data-lite.json" && git push)
+          git add data-lite.json d sitemap.xml
+          git diff --cached --quiet || (git commit -m "עדכון אוטומטי של data-lite.json ודפי התארים" && git push)

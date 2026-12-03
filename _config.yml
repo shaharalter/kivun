@@ -1,0 +1,6 @@
+exclude:
+  - MAAGAR.md
+  - README.md
+  - scraper.py
+  - tools
+  - assets/legacy

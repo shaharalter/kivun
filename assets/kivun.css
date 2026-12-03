@@ -1,3 +1,6 @@
+/* גופנים מקומיים (OFL) – במקום Google Fonts */
+@font-face{font-family:"Heebo";src:url("fonts/heebo.woff") format("woff");font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Fredoka";src:url("fonts/fredoka.woff") format("woff");font-weight:500 700;font-style:normal;font-display:swap}
 /* כיוון – מערכת עיצוב v3 ("ספר מדבקות")
    צבעוני, הרבה צהוב, קווי דיו עבים וצל מוזז כמו מדבקה.
    כל משפחת תחומים וכל עמוד מקבלים צבע משלהם.
@@ -99,7 +102,7 @@ header.top{display:none !important}
 .kv-burger{display:none;margin-inline-start:auto;background:var(--sun);border:var(--bw) solid var(--line);border-radius:10px;padding:5px 11px;font-size:1.15rem;color:var(--ink);box-shadow:var(--pop-s)}
 @media (max-width:860px){
   .kv-head .in{position:relative;gap:10px}
-  .kv-burger{display:block}
+  .kv-burger{display:inline-flex}
   .kv-cta{display:none}
   .kv-nav{display:none;position:absolute;top:calc(100% + 8px);inset-inline:0;background:var(--surface);border:var(--bw) solid var(--line);border-radius:16px;box-shadow:var(--pop);flex-direction:column;align-items:stretch;padding:8px;gap:2px;margin:0}
   .kv-head.open .kv-nav{display:flex}
@@ -148,12 +151,12 @@ main.kv-panel{max-width:1240px;margin:22px auto 34px;padding:26px clamp(16px,3vw
 :root[data-theme="dark"] .badge{color:#22184A !important}
 /* שדות */
 input[type=text],input[type=search],input[type=number],input[type=email],select,textarea{font-family:var(--kv-body);border-radius:var(--r-ctl) !important;border:var(--bw) solid var(--line) !important;background:var(--surface);color:var(--ink)}
-input[type=text]:focus,input[type=search]:focus,input[type=number]:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px var(--sun);outline:none}
+input[type=text]:focus,input[type=search]:focus,input[type=number]:focus,input[type=email]:focus,select:focus,textarea:focus{box-shadow:0 0 0 2px var(--ink),0 0 0 5px var(--sun);outline:none}
 input[type=range]{accent-color:var(--grape)}
 input[type=checkbox],input[type=radio]{accent-color:var(--grape)}
 /* מדדים */
 .kpi{background:var(--surface) !important;border:var(--bw) solid var(--line) !important;border-radius:var(--r-card) !important;padding:14px 18px !important;box-shadow:var(--pop-s)}
-.kpi span{color:var(--muted) !important;font-weight:600;font-size:.82rem !important}
+.kpi span{color:#4F4872 !important;font-weight:600;font-size:.82rem !important}
 .kpi b{color:var(--ink);font:700 1.6rem var(--kv-display) !important}
 .kpi.good{background:var(--t-mint) !important}
 .kpi.bad{background:var(--t-peach) !important}
@@ -423,6 +426,8 @@ body.kv-p-index,body.kv-p-degree{--pc-ink:#fff}
 @media (max-width:820px){
   .v3-stickers{order:1;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;gap:8px;padding:4px 2px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .v3-stickers::-webkit-scrollbar{display:none}
+  .v3-stickers{-webkit-mask-image:linear-gradient(to left,#000 80%,transparent);mask-image:linear-gradient(to left,#000 80%,transparent);scroll-snap-type:x proximity;padding-inline-end:40px}
+  .v3-stickers>a{scroll-snap-align:start}
   .v3-stickers>a{flex:none;font-size:.9rem;padding:6px 12px;transform:none;box-shadow:2px 2px 0 #22184A}
   .v3-hero-copy>p{font-size:1rem;margin-bottom:14px}
 }
@@ -481,3 +486,55 @@ body.kv-p-legal{--pc:var(--grape);--pc-soft:var(--t-gray)}
 @media (prefers-reduced-motion:reduce){.kv-toast{transition:none}}
 
 @media print{button,input[type=search],.kv-toast,#kvToast{display:none!important}}
+
+/* אזור לחיצה של 34px לכפתור ההסבר הקטן (מסכי מגע) */
+.kv-term{position:relative}.kv-term::after{content:"";position:absolute;inset:-7px;border-radius:50%}
+.kv-term:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+/* שגיאת טווח בשדה מספר */
+.kv-err{display:block;color:#B42318;font-size:.86rem;font-weight:600;margin:4px 0 0}
+.kv-err:empty{display:none}
+input[aria-invalid=true]{border-color:#B42318!important;box-shadow:0 0 0 2px rgba(180,35,24,.18)}
+
+/* אזורי לחיצה: תפריט, פוטר וקישורים קטנים (44px במגע) */
+.kv-burger{min-width:44px;min-height:44px;display:none;align-items:center;justify-content:center}
+@media (max-width:860px){.kv-burger{display:inline-flex}}
+.kv-foot a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
+.v3-hero-alt a{display:inline-flex;align-items:center;min-height:44px}
+.kv-cta.kv-cta-off{visibility:hidden}
+
+/* היררכיית כפתורים: צבע מלא שמור לפעולה הראשית; העמוד הפעיל בתפריט מסומן בקו תחתון */
+.kv-nav>a[aria-current="page"]{background:none !important;border-color:transparent !important;box-shadow:inset 0 -3px 0 var(--ink);border-radius:6px}
+.v3-srch .kv-btn-n{background:var(--surface) !important;color:var(--ink) !important;border:2px solid var(--line) !important;box-shadow:none !important}
+.v3-srch .kv-btn-n:hover{transform:none;background:var(--sun-soft) !important}
+/* כרטיסי כלים: רמז שכל הכרטיס לחיץ */
+.v2-tools a{position:relative}
+.v2-tools a::after{content:"←";position:absolute;inset-inline-end:16px;bottom:12px;font:700 1.2rem var(--kv-body);color:var(--ink);transition:transform .15s}
+.v2-tools a:hover::after,.v2-tools a:focus-visible::after{transform:translateX(-4px)}
+.v2-tools a small{padding-inline-end:28px}
+/* מצב כהה: טקסט משני וכפתורים שקיבלו צבע קבוע לרקע בהיר */
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .v3-hero-time{color:var(--slate) !important}
+  :root:not([data-theme="light"]) .v3-stat-line a{color:#22184A !important}
+  :root:not([data-theme="light"]) .kv-phead a{color:#C9BDFF !important}
+  :root:not([data-theme="light"]) .kv-nav>a[aria-current="page"]{color:var(--ink) !important}
+  :root:not([data-theme="light"]) .kpi span,:root:not([data-theme="light"]) .prog[aria-pressed="true"] small{color:var(--slate) !important}
+  :root:not([data-theme="light"]) .pl-btn:not(.ghost),:root:not([data-theme="light"]) .dg-sec h2 .n{color:#17122E !important}
+  :root:not([data-theme="light"]) .pl-btn.ghost{color:var(--ink) !important}
+}
+:root[data-theme="dark"] .kv-nav>a[aria-current="page"]{color:var(--ink) !important}
+.v3-stat-line a{color:#22184A;font-weight:700}
+/* שאלות "זה או זה": עיגולים גדולים בקצוות וקטנים באמצע, בצבע הצד שלהם */
+.q-pair .pr-opts{align-items:center}
+.q-pair .opt.pr-1,.q-pair .opt.pr-5{width:48px;height:48px}
+.q-pair .opt.pr-2,.q-pair .opt.pr-4{width:38px;height:38px}
+.q-pair .opt.pr-3{width:30px;height:30px;font-size:.85rem !important}
+.q-pair .opt.pr-1,.q-pair .opt.pr-2{border-color:var(--grape) !important;background:color-mix(in srgb,var(--grape) 18%,var(--surface))}
+.q-pair .opt.pr-4,.q-pair .opt.pr-5{border-color:var(--mint) !important;background:color-mix(in srgb,var(--mint) 22%,var(--surface))}
+.q-pair .opt[aria-pressed="true"]{background:var(--sun) !important}
+.pr-ends span:first-child{color:var(--grape)}.pr-ends span:last-child{color:#0B7A64}
+.pr-lbl{display:flex;justify-content:center;gap:6px;margin-top:4px;font-size:.72rem;color:var(--muted)}
+.pr-lbl span{width:48px;text-align:center}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pr-ends span:last-child{color:var(--mint)}}
+.pr-lbl span:nth-child(2),.pr-lbl span:nth-child(4){width:38px}.pr-lbl span:nth-child(3){width:30px}
+button:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
