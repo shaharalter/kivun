@@ -1123,3 +1123,49 @@ body.kv-p-finance #chart:not(.drawn) rect{transform-box:fill-box;transform-origi
 @media (prefers-reduced-motion:reduce){.dg-gauge .nd{animation:none}}
 .gl b,.dg-kv b,.fx-paper b{font-family:var(--kv-body) !important;font-weight:900 !important}
 .fx-h b{font-family:var(--kv-display) !important;font-weight:700 !important}
+
+/* ===== התוכנית שלי ===== */
+.pl-field{border:1px solid var(--line) !important;border-radius:18px !important;box-shadow:var(--pop-s);border-inline-start:6px solid #2FAE72 !important;animation:kv4-rise .5s var(--kv-ease) both}
+.pl-fh{display:flex;align-items:center;gap:14px}
+.pl-fh h3{flex:1}
+.pl-donut{flex:none;width:64px;height:64px;border-radius:50%;background:var(--g);display:grid;place-items:center;align-content:center;position:relative;animation:pl-spin .9s var(--kv-ease) both}
+.pl-donut::before{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--surface)}
+.pl-donut b,.pl-donut small{position:relative;line-height:1}.pl-donut b{font:900 1.2rem var(--kv-body)}.pl-donut small{font-size:.6rem;font-weight:700;color:var(--muted)}
+@keyframes pl-spin{from{transform:rotate(-120deg) scale(.6);opacity:0}to{transform:none;opacity:1}}
+.pl-wb{display:grid;gap:8px;margin:6px 0 12px}
+.pl-wb>div{display:grid;grid-template-columns:96px 1fr 40px;align-items:center;gap:10px;font-size:.88rem;font-weight:700}
+.pl-wb i{display:block;height:14px;border-radius:999px;background:linear-gradient(270deg,#9AA59F,#C9D3CC);width:var(--w);transition:width .7s var(--kv-ease);min-width:4px}
+.pl-wb i.up{background:linear-gradient(270deg,#2FAE72,#7FD3A6)}
+.pl-wb b{font:900 1.2rem var(--kv-body);font-variant-numeric:tabular-nums}
+.pl-wb small{color:var(--muted)}
+.pl-prog{position:relative;height:30px;border-radius:999px;background:var(--t-gray);overflow:hidden;margin:6px 0 12px}
+.pl-prog i{position:absolute;inset:0 0 0 auto;width:var(--w);background:linear-gradient(270deg,var(--sun),#F5B62C);border-radius:999px;animation:kv4-grow 1s var(--kv-ease) both;transform-origin:right}
+.pl-prog span{position:relative;display:block;text-align:center;line-height:30px;font-weight:800;font-size:.86rem;color:#2A1F00}
+#steps li{animation:kv4-rise .5s var(--kv-ease) both;animation-delay:calc(var(--i,0) * 60ms)}
+@media (prefers-reduced-motion:reduce){.pl-donut,.pl-prog i,#steps li,.pl-field{animation:none}}
+/* תואר שני: מד ממוצע מינימלי */
+body.kv-p-grad article.prog{border:1px solid var(--line) !important;border-radius:16px !important;box-shadow:var(--pop-s);border-inline-start:5px solid #2FAE72 !important;transition:transform .45s var(--kv-ease),box-shadow .3s}
+body.kv-p-grad article.prog:hover{transform:translateY(-3px);box-shadow:var(--pop)}
+.gr-m{max-width:340px;margin:8px 0 2px !important}
+.gr-ml{margin:2px 0 8px;font-size:.82rem;color:var(--muted);font-weight:700}
+.dv4-meter b.t-safe{border-color:#1F8F4E}.dv4-meter b.t-reach{border-color:#C8322B}
+
+/* ===== תוכניות לימודים: השנים כמדרגות שעולים בהן ===== */
+body.kv-p-curricula .year{position:relative;border:1px solid var(--line) !important;border-radius:18px !important;background:var(--surface) !important;box-shadow:var(--pop-s);border-top:6px solid #2FAE72 !important;animation:kv4-rise .6s var(--kv-ease) both}
+body.kv-p-curricula .year:nth-child(2){animation-delay:.08s;border-top-color:#3B8FE0 !important}
+body.kv-p-curricula .year:nth-child(3){animation-delay:.16s;border-top-color:#F07A2B !important}
+body.kv-p-curricula .year:nth-child(4){animation-delay:.24s;border-top-color:#E5484D !important}
+body.kv-p-curricula .year>h3{display:flex;align-items:center;gap:10px}
+body.kv-p-curricula .year>h3::before{content:"";flex:none;width:34px;height:28px;background:
+  linear-gradient(var(--stp),var(--stp)) 0 100%/33% 33% no-repeat,linear-gradient(var(--stp),var(--stp)) 50% 100%/33% 66% no-repeat,linear-gradient(var(--stp),var(--stp)) 100% 100%/33% 100% no-repeat;opacity:.25;border-radius:3px}
+body.kv-p-curricula .year:nth-child(1)>h3::before{background:linear-gradient(var(--stp),var(--stp)) 100% 100%/33% 33% no-repeat;opacity:.9}
+body.kv-p-curricula .year:nth-child(2)>h3::before{background:linear-gradient(var(--stp),var(--stp)) 100% 100%/33% 33% no-repeat,linear-gradient(var(--stp),var(--stp)) 50% 100%/33% 66% no-repeat;opacity:.9}
+body.kv-p-curricula .year:nth-child(n+3)>h3::before{opacity:.9}
+body.kv-p-curricula .bar{border-radius:999px;overflow:hidden;display:flex;height:16px}
+body.kv-p-curricula .bar i{transform-origin:right;animation:kv4-grow .9s var(--kv-ease) both}
+body.kv-p-curricula .bar i:nth-child(2){animation-delay:.1s}body.kv-p-curricula .bar i:nth-child(3){animation-delay:.2s}body.kv-p-curricula .bar i:nth-child(4){animation-delay:.3s}
+body.kv-p-curricula .stat{border-radius:16px !important;border:1px solid var(--line) !important;box-shadow:var(--pop-s);background:var(--surface) !important}
+body.kv-p-curricula .stat b{font:900 1.8rem var(--kv-body) !important}
+body.kv-p-curricula .grpc tr{transition:background .2s}body.kv-p-curricula .grpc tr:hover{background:var(--t-sun)}
+body.kv-p-curricula .gt.m{background:#E2F4EA;color:#0B4A2A}body.kv-p-curricula .gt.e{background:#E7F1FC;color:#0E3B66}
+@media (prefers-reduced-motion:reduce){body.kv-p-curricula .year,body.kv-p-curricula .bar i{animation:none}}

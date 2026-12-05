@@ -167,7 +167,9 @@
       if (G) rows.sort((x, y) => ORD[x.a.status] - ORD[y.a.status]);
       const nGood = G ? rows.filter(r => r.a.status === 'good').length : 0;
       const shown = open.has(f) ? rows : rows.slice(0, 5);
-      return `<article class="pl-field"><div class="pl-fh"><h3>${esc(f)}</h3><button type="button" class="pl-x pl-noprint" data-rm="${esc(f)}">להסיר</button></div>
+      const cnt = G ? ['good', 'mid', 'hard', 'none'].map(k => rows.filter(r => r.a.status === k).length) : null, tot = rows.length || 1;
+      const donut = cnt ? (() => { let acc = 0; const C = ['#2FAE72', '#F5B62C', '#E5484D', '#C9D3CC']; const st = cnt.map((n, i) => { const a = acc; acc += n / tot * 100; return `${C[i]} ${a.toFixed(1)}% ${acc.toFixed(1)}%`; }).join(','); return `<span class="pl-donut" style="--g:conic-gradient(${st})" role="img" aria-label="${cnt[0]} סיכוי טוב, ${cnt[1]} גבולי, ${cnt[2]} קשה, ${cnt[3]} צריך לבדוק"><b>${cnt[0]}</b><small>מתוך ${rows.length}</small></span>`; })() : '';
+      return `<article class="pl-field"><div class="pl-fh">${donut}<h3>${esc(f)}</h3><button type="button" class="pl-x pl-noprint" data-rm="${esc(f)}">להסיר</button></div>
         <div class="pl-tags" style="margin-top:6px">${fitTier(f)}${o && o.sal ? `<span class="pl-tag">שכר אחרי 5–6 שנים: ${nis(o.sal)}</span>` : ''}${o && o.emp ? `<span class="pl-tag">${o.emp}% מועסקים</span>` : ''}<span class="pl-tag">${rows.length} מוסדות${G ? `, ב-${nGood} סיכוי טוב` : ''}</span></div>
         <table class="pl-tbl"><thead><tr><th>מוסד</th>${G ? '<th>הסיכוי שלך</th>' : ''}<th class="hide-m">שכר לימוד לשנה</th><th>הרשמה נפתחת/נסגרת</th></tr></thead><tbody>
         ${shown.map(r => { const nr = nextReg(r.inst); return `<tr><td><a href="degree.html?inst=${encodeURIComponent(r.d['מזהה מוסד'])}&deg=${encodeURIComponent(f)}">${esc(r.d['מוסד'])}</a></td>${G ? `<td><span class="ch ${r.a.status}" title="${esc(r.a.label)}">${CH[r.a.status]}</span></td>` : ''}<td class="hide-m">${nis(r.d['שכר לימוד שנתי (₪)'])}</td><td>${nr ? nr.toLocaleDateString('he-IL') : '<span title="' + esc(UNK) + '">לא פורסם</span>'}</td></tr>`; }).join('')}
@@ -185,11 +187,12 @@
     if (!G0) { $('wRes').textContent = 'הזינו ממוצע בגרות (ופסיכומטרי אם יש) כדי לראות.'; return; }
     if (!S.length) { $('wRes').textContent = 'הוסיפו תחומים לרשימה כדי לראות מה נפתח.'; return; }
     if (dp && !G0.psy) { $('wRes').textContent = 'כדי לחשב שיפור בפסיכומטרי צריך להזין את הציון הנוכחי.'; }
-    const opened = [];
-    S.forEach(f => DEG.filter(d => d['תחום לימוד'] === f).forEach(d => { const a = evalD(d, G0), b = evalD(d, G1); if (a.status !== 'good' && b.status === 'good') opened.push(`${f} – ${d['מוסד']}`); }));
+    const opened = []; let nAll = 0, n0 = 0;
+    S.forEach(f => DEG.filter(d => d['תחום לימוד'] === f).forEach(d => { const a = evalD(d, G0), b = evalD(d, G1); nAll++; if (a.status === 'good') n0++; if (a.status !== 'good' && b.status === 'good') opened.push(`${f} – ${d['מוסד']}`); }));
+    const bars = nAll ? `<div class="pl-wb" aria-hidden="true"><div><span>היום</span><i style="--w:${(n0 / nAll * 100).toFixed(1)}%"></i><b>${n0}</b></div><div><span>אחרי השיפור</span><i class="up" style="--w:${((n0 + opened.length) / nAll * 100).toFixed(1)}%"></i><b>${n0 + opened.length}</b></div><small>תארים עם סיכוי טוב, מתוך ${nAll} ברשימה</small></div>` : '';
     if (!dp && !db) { $('wRes').textContent = 'הזיזו אחד מהמחוונים.'; return; }
     if (dp && !G0.psy) return;
-    $('wRes').innerHTML = opened.length ? `<b>${opened.length === 1 ? 'תואר אחד נוסף' : opened.length + ' תארים נוספים'}</b> ${opened.length === 1 ? 'יעבור' : 'יעברו'} ל„סיכוי טוב”: ${opened.slice(0, 8).map(esc).join('; ')}${opened.length > 8 ? ' ועוד' : ''}.` : 'השיפור הזה לא משנה את הסיכוי באף תואר ברשימה. נסו שיפור גדול יותר, או בדקו מסלולים אחרים (מכינה, קבלה לפי בגרות בלבד).';
+    $('wRes').innerHTML = bars + (opened.length ? `<b>${opened.length === 1 ? 'תואר אחד נוסף' : opened.length + ' תארים נוספים'}</b> ${opened.length === 1 ? 'יעבור' : 'יעברו'} ל„סיכוי טוב”: ${opened.slice(0, 8).map(esc).join('; ')}${opened.length > 8 ? ' ועוד' : ''}.` : 'השיפור הזה לא משנה את הסיכוי באף תואר ברשימה. נסו שיפור גדול יותר, או בדקו מסלולים אחרים (מכינה, קבלה לפי בגרות בלבד).');
   }
 
   function steps() {
@@ -203,7 +206,9 @@
       [false, '<a href="checklist.html">לעבור על „לפני שמתחילים ללמוד”</a>: מה לבדוק לפני שמחליטים ומה לקנות לשנה א׳: יום פתוח, שיחה עם סטודנטים, תוכנית הלימודים'],
       [false, '<a href="finance.html">לבדוק כמה התואר יעלה</a> ומה יכסה אותו'],
     ];
-    $('steps').innerHTML = items.map(([d, t]) => `<li class="${d ? 'done' : ''}">${t}</li>`).join('');
+    $('steps').innerHTML = items.map(([d, t], i) => `<li class="${d ? 'done' : ''}" style="--i:${i}">${t}</li>`).join('');
+    { const nd = items.filter(x => x[0]).length; let pb = document.getElementById('stepsBar'); if (!pb) { pb = document.createElement('div'); pb.id = 'stepsBar'; pb.className = 'pl-prog'; $('steps').before(pb); }
+      pb.innerHTML = `<i style="--w:${(nd / items.length * 100).toFixed(1)}%"></i><span>${nd} מתוך ${items.length} צעדים</span>`; }
   }
 
   function shareUrl() { return location.origin + location.pathname + '#p=' + b64e(JSON.stringify({ s: S, a: Number($('gAvg').value) || '', p: Number($('gPsy').value) || '' })); }

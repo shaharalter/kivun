@@ -150,6 +150,7 @@ button,input,select{font:inherit;color:inherit}
     return `<article class="prog ${cls || ''}"><h3>${esc(p.name)} <small>${esc(p.deg)} · ${esc(I.name || p.inst)}${p.fac0 ? ' · ' + esc(p.fac0) : ''}</small></h3>
       ${extra ? `<p><b>${extra}</b></p>` : ''}
       <p>ממוצע מינימלי: <b>${p.minAvg ? p.minAvg : UNK}</b>${tr ? ` <span class="muted">(${tr})</span>` : ''}${!p.minAvg && p.floor ? ` <span class="muted">(הסף הכללי של המוסד: ${p.floor}; היחידה רשאית לדרוש יותר)</span>` : ''}</p>
+      ${p.minAvg ? (() => { const ua = Number(($('fAvg') || {}).value) || 0, pos = v => Math.max(0, Math.min(100, (v - 60) / 40 * 100)), ok = ua && ua >= p.minAvg; return `<div class="dv4-meter gr-m" aria-hidden="true"><i style="--x:${pos(p.minAvg)}%"></i>${ua >= 60 && ua <= 100 ? `<b class="${ok ? 't-safe' : 't-reach'}" style="--x:${pos(ua)}%"></b>` : ''}</div><p class="gr-ml">${ua >= 60 && ua <= 100 ? (ok ? `הממוצע שלך (${ua}) מעל המינימום` : `חסרות ${Math.round((p.minAvg - ua) * 10) / 10} נקודות למינימום`) : 'סולם 60–100 · הקו השחור = הממוצע המינימלי'}</p>`; })() : ''}
       ${p.reqBA ? `<p class="muted">דרישה: ${esc(p.reqBA)}</p>` : ''}
       ${p.note ? `<p class="muted">ⓘ ${esc(p.note)}</p>` : ''}${p.updated ? `<p class="muted">המידע באתר המוסד עודכן ב-${esc(p.updated)}</p>` : ''}
       <div class="tags">${tags.join('')}</div>
