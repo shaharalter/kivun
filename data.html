@@ -241,7 +241,13 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--slate);f
     <p class="muted" id="gNote">הזינו ציונים, ובכל תואר יופיע הסיכוי שלכם לפי הסף של השנה שעברה. התארים ימוינו מהסיכוי הגבוה לנמוך.</p>
   </div>
   </details>
-  <div class="count" id="dcount"></div>
+  <div class="dv4-chips" id="dchips" role="group" aria-label="סינון מהיר לפי תחום"></div>
+  <div class="dv4-tiers" id="dtiers" hidden></div>
+  <div class="dv4-bar">
+    <div class="count" id="dcount" aria-live="polite"></div>
+    <label class="dv4-sort">מיון <select id="dsort" aria-label="מיון התארים"><option value="">אוטומטי</option><option value="name">לפי שם התחום</option><option value="thrUp">סף משוקלל: מהנמוך לגבוה</option><option value="thrDown">סף משוקלל: מהגבוה לנמוך</option><option value="inst">לפי מוסד</option></select></label>
+  </div>
+  <div class="dv4-active" id="dactive"></div>
   <div id="dlist"></div>
   <button class="more" id="dmore" hidden>הצג עוד</button>
 </section>
@@ -253,7 +259,10 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--slate);f
     <select id="ireg" aria-label="אזור"><option value="">כל האזורים</option></select>
     <select id="ipark" aria-label="חניה"><option value="">כל רמות החניה</option><option>קלה</option><option>בינונית</option><option>קשה</option><option>לבדיקה</option></select>
   </div>
-  <div class="tablewrap"><table id="itable"></table></div>
+  <div class="dv4-bar"><div class="count" id="icount" aria-live="polite"></div><div class="dv4-view" role="group" aria-label="תצוגה"><button type="button" data-v="cards" aria-pressed="true">כרטיסים</button><button type="button" data-v="table" aria-pressed="false">טבלה</button></div></div>
+  <div class="dv4-chips" id="itype" role="group" aria-label="סוג מוסד"></div>
+  <div class="dv4-grid" id="icards"></div>
+  <div class="tablewrap" id="iwrap" hidden><table id="itable"></table></div>
 </section>
 <section class="view" id="v-contacts">
   <h2>אנשי קשר</h2>
@@ -262,19 +271,23 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--slate);f
     <input id="cq" type="search" placeholder="חיפוש: מוסד, יחידה, שם" aria-label="חיפוש איש קשר">
     <select id="clevel" aria-label="רמה"><option value="">כל הרמות</option><option>מוסד</option><option>יחידה</option><option>פקולטה</option></select>
   </div>
-  <div class="count" id="ccount"></div>
-  <div class="tablewrap"><table id="ctable"></table></div>
+  <div class="dv4-bar"><div class="count" id="ccount"></div><div class="dv4-view" role="group" aria-label="תצוגה"><button type="button" data-v="cards" aria-pressed="true">לפי מוסד</button><button type="button" data-v="table" aria-pressed="false">טבלה</button></div></div>
+  <div id="cgroups"></div>
+  <div class="tablewrap" id="cwrap" hidden><table id="ctable"></table></div>
 </section>
 <section class="view" id="v-living">
   <h2>עלויות מחיה</h2>
   <p class="lead">שכר דירה ממוצע לדירה לפי עיר. שנו את מספר השותפים כדי לראות הערכה לאדם.</p>
-  <div class="roomies"><label for="rm">כמה גרים בדירה (כולל אתכם)</label><input class="inline-input" id="rm" type="number" inputmode="numeric" min="1" max="8" step="1" value="3" aria-describedby="rmErr"><small id="rmErr" class="err" aria-live="polite"></small></div>
-  <div class="tablewrap"><table id="ltable"></table></div>
+  <div class="roomies"><label for="rm">כמה גרים בדירה (כולל אתכם)</label><input class="dv4-range" id="rmr" type="range" min="1" max="8" step="1" value="3" aria-label="כמה גרים בדירה, סרגל"><input class="inline-input" id="rm" type="number" inputmode="numeric" min="1" max="8" step="1" value="3" aria-describedby="rmErr"><small id="rmErr" class="err" aria-live="polite"></small></div>
+  <div class="dv4-bar"><div class="count" id="lcount"></div><div class="dv4-view" role="group" aria-label="תצוגה"><button type="button" data-v="cards" aria-pressed="true">גרף</button><button type="button" data-v="table" aria-pressed="false">טבלה</button></div></div>
+  <div class="dv4-rent" id="lchart"></div>
+  <div class="tablewrap" id="lwrap" hidden><table id="ltable"></table></div>
   <p class="muted">מקור ערים גדולות: הלמ״ס, ממוצע 2025. ערים קטנות: הערכה מאתר נדל״ן. שוכרים חדשים משלמים בממוצע כ-6% יותר מהממוצע.</p>
 </section>
 <section class="view" id="v-scholarships">
   <h2>מלגות וזכאויות</h2>
   <p class="lead">מלגות ארציות מרכזיות, ובנוסף הפיקדון ומענק השחרור לחיילים משוחררים.</p>
+  <div class="dv4-chips" id="sfilt" role="group" aria-label="סינון מלגות"></div>
   <div class="grid2" id="sgrid"></div>
   <h2 style="margin-top:30px;font-size:24px">פיקדון ומענק שחרור</h2>
   <div class="tablewrap"><table id="deptable"></table></div>
@@ -282,7 +295,8 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--slate);f
 <section class="view" id="v-dorms">
   <h2>מעונות</h2>
   <p class="lead">מחירים לאדם לחודש, רק ממקורות עם תאריך. המידע חלקי – ברוב המוסדות עוד לא נאסף.</p>
-  <div class="tablewrap"><table id="mtable"></table></div>
+  <div class="dv4-grid" id="mcards"></div>
+  <details class="dv4-tbl"><summary>להציג כטבלה</summary><div class="tablewrap"><table id="mtable"></table></div></details>
 </section>
 </main>
 <script>
@@ -339,7 +353,9 @@ const fill=(sel,vals)=>{const el=$(sel); vals.forEach(v=>{const o=document.creat
 fill('#dinst',uniq(D['תארים'].map(r=>r['מוסד']))); fill('#dcat',uniq(D['תארים'].map(r=>r['קטגוריה'])));
 const regs=uniq(D['מוסדות'].map(i=>i['אזור'])); fill('#dreg',regs); fill('#ireg',regs);
 // degrees
-let dShown=40;
+let dShown=40, dTier='';
+const hl=(t,q)=>{t=esc(t);if(!q)return t;const ws=q.split(/\s+/).filter(w=>w.length>1).map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));if(!ws.length)return t;try{return t.replace(new RegExp('('+ws.join('|')+')','g'),'<mark>$1</mark>')}catch(e){return t}};
+const meter=r=>{const T=Number(r['סף משוקלל']);if(!T)return '';const lo=T<=150?50:200,hi=T<=150?130:800,pos=v=>Math.max(0,Math.min(100,(v-lo)/(hi-lo)*100));const S=r._adm&&r._adm.S;return `<div class="dv4-meter" aria-hidden="true"><i style="--x:${pos(T)}%"></i>${S?`<b class="t-${r._adm.tier}" style="--x:${pos(S)}%"></b>`:''}</div>`};
 function degRow(r){
   const num=(lab,v,key)=>v==null||v===''?'':`<div class="num${key?' key':''}"><strong>${fmt(v)}</strong>${lab}</div>`;
   const st=r['סטטוס']==='לא קיים במוסד'?'<span class="pill gray">לא קיים במוסד</span>':(r['סטטוס']==='מאומת'?'<span class="pill">מאומת</span>':'<span class="pill warn">מאומת חלקית</span>');
@@ -351,8 +367,8 @@ function degRow(r){
   dl+=`<div><dt>שנת הנתונים</dt><dd>ספי מחזור הקבלה האחרון שהמוסד פרסם (ברוב המוסדות תשפ"ז)${r['תאריך בדיקה']?`, נבדקו ב-${esc(r['תאריך בדיקה'])}`:''}. הספים משתנים משנה לשנה.</dd></div>`;
   const ch=r._adm?`<span class="chance ${r._adm.status} t-${r._adm.tier}" title="${esc(r._adm.label)}">${TIER_LBL[r._adm.tier]}${r._adm.margin!=null?` <bdi dir="ltr">${r._adm.margin>=0?'+':''}${r._adm.margin}</bdi>`:''}</span>`:'';
   const ck=r['מזהה מוסד']+'|'+r['תחום לימוד'],on=CMP.has(ck);
-  return `<details class="deg"><summary><div><div class="t">${esc(r['תחום לימוד'])}${r['שם רשמי']?` <small class="muted">(בשם הרשמי: ${esc(r['שם רשמי'])})</small>`:''} ${ch} <button type="button" class="cmp-t" data-k="${esc(ck)}" aria-pressed="${on}">${on?'✓ בהשוואה':'+ להשוואה'}</button></div><div class="s">${esc(r['מוסד'])} – ${esc(r["קטגוריה"]||"")} ${st}</div>${r._adm?`<div class="s chance-why">${esc(r._adm.label)}${r._adm.noFormula&&r['מקור (קישור)']?` <a href="${esc(r['מקור (קישור)'])}" target="_blank" rel="noopener">לאתר המוסד ↗</a>`:''}</div>`:''}</div>
-  <div class="nums">${num('סף משוקלל<button type="button" class="kv-term" data-term="thr" aria-label="מה זה סף משוקלל?">?</button>',r['סף משוקלל'],1)}${num('בגרות בלבד<button type="button" class="kv-term" data-term="direct" aria-label="מה זו קבלה ישירה?">?</button>',r['קבלה ישירה: בגרות'])}${num('פסיכומטרי בלבד',r['קבלה ישירה: פסיכומטרי'])}</div></summary>
+  return `<details class="deg" style="--i:${r._i||0}"><summary><div><div class="t">${hl(r['תחום לימוד'],$('#dq').value.trim())}${r['שם רשמי']?` <small class="muted">(בשם הרשמי: ${esc(r['שם רשמי'])})</small>`:''} ${ch} <button type="button" class="cmp-t" data-k="${esc(ck)}" aria-pressed="${on}">${on?'✓ בהשוואה':'+ להשוואה'}</button></div><div class="s">${hl(r['מוסד'],$('#dq').value.trim())} – ${esc(r["קטגוריה"]||"")} ${st}</div>${r._adm?`<div class="s chance-why">${esc(r._adm.label)}${r._adm.noFormula&&r['מקור (קישור)']?` <a href="${esc(r['מקור (קישור)'])}" target="_blank" rel="noopener">לאתר המוסד ↗</a>`:''}</div>`:''}</div>
+  <div class="nums">${meter(r)}${num('סף משוקלל<button type="button" class="kv-term" data-term="thr" aria-label="מה זה סף משוקלל?">?</button>',r['סף משוקלל'],1)}${num('בגרות בלבד<button type="button" class="kv-term" data-term="direct" aria-label="מה זו קבלה ישירה?">?</button>',r['קבלה ישירה: בגרות'])}${num('פסיכומטרי בלבד',r['קבלה ישירה: פסיכומטרי'])}</div></summary>
   <dl class="detail">${dl}</dl></details>`;
 }
 function renderDeg(reset){
@@ -366,14 +382,30 @@ function renderDeg(reset){
   res.sort((a,b)=>String(a['תחום לימוד']).localeCompare(String(b['תחום לימוד']),'he')||String(a['מוסד']).localeCompare(String(b['מוסד']),'he'));
   if(G){res.forEach(r=>{if(r['סטטוס']==='לא קיים במוסד')return;try{const A=window.KivunAdmit;r._adm=A.evaluateAdmission(r,{finalAvg:G.avg,mathU:5,hasPhysics5:true},G.psy);
       const T=Number(r['סף משוקלל'])||0,S=G.psy?A.sekhemFor(r['מזהה מוסד'],r['שיטת חישוב']||'',G.avg,G.psy):null;
-      r._adm.margin=T&&S?Math.round((S-T)*100)/100:null;r._adm.norm=r._adm.margin==null?null:r._adm.margin*(T<=150?8:1);
+      r._adm.S=S||null;r._adm.margin=T&&S?Math.round((S-T)*100)/100:null;r._adm.norm=r._adm.margin==null?null:r._adm.margin*(T<=150?8:1);
       r._adm.tier=r._adm.status==='good'?(r._adm.norm!=null&&r._adm.norm<40?'match':'safe'):r._adm.status==='mid'?'border':r._adm.status==='hard'?'reach':'unk';}catch(e){}});
     const ORD={safe:0,match:1,border:2,reach:3,unk:4};res.sort((a,b)=>(a._adm?ORD[a._adm.tier]:5)-(b._adm?ORD[b._adm.tier]:5)||((b._adm&&b._adm.norm!=null?b._adm.norm:-1e9)-(a._adm&&a._adm.norm!=null?a._adm.norm:-1e9)));}
   const nT=k=>res.filter(r=>r._adm&&r._adm.tier===k).length;const nGood=G?nT('safe')+nT('match'):0;
+  {const so=$('#dsort').value,thr=r=>Number(r['סף משוקלל'])||null,cmpN=(a,b,d)=>{const x=thr(a),y=thr(b);if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return d*(x-y)};
+   if(so==='name')res.sort((a,b)=>String(a['תחום לימוד']).localeCompare(String(b['תחום לימוד']),'he')||String(a['מוסד']).localeCompare(String(b['מוסד']),'he'));
+   else if(so==='inst')res.sort((a,b)=>String(a['מוסד']).localeCompare(String(b['מוסד']),'he')||String(a['תחום לימוד']).localeCompare(String(b['תחום לימוד']),'he'));
+   else if(so==='thrUp')res.sort((a,b)=>cmpN(a,b,1));else if(so==='thrDown')res.sort((a,b)=>cmpN(a,b,-1));}
+  // פס הסיכויים: כמה תארים בכל קבוצה, ולחיצה מסננת
+  {const tb=$('#dtiers');if(G&&res.length){const TT=[['safe','כמעט בטוח'],['match','סביר'],['border','גבולי'],['reach','שאפתני'],['unk','צריך לבדוק']].filter(([k])=>nT(k));const tot=TT.reduce((a,[k])=>a+nT(k),0)||1;
+    tb.hidden=false;tb.innerHTML=TT.map(([k,l])=>`<button type="button" class="t-${k}" data-t="${k}" aria-pressed="${dTier===k}" style="flex:${Math.max(nT(k)/tot,.08)}"><b>${nT(k)}</b><span>${l}</span></button>`).join('');}
+   else{tb.hidden=true;tb.innerHTML='';if(!G)dTier='';}}
+  const resAll=res.length; if(dTier)res=res.filter(r=>r._adm&&r._adm.tier===dTier);
+  // מסננים פעילים כגלולות שאפשר להסיר
+  {const A=[];if(q)A.push(['dq','חיפוש: '+q]);if(i)A.push(['dinst',i]);if(c)A.push(['dcat',c]);if(g)A.push(['dreg',g]);if(ct)A.push(['dcontact','רק עם איש קשר']);if(!hide)A.push(['dhide','כולל תחומים שלא קיימים']);if(dTier)A.push(['tier',TIER_LBL[dTier]]);
+   $('#dactive').innerHTML=A.length?A.map(([k,l])=>`<button type="button" data-x="${k}">${esc(l)} <span aria-hidden="true">✕</span><span class="sr">הסרת הסינון</span></button>`).join('')+(A.length>1?'<button type="button" class="all" data-x="all">ניקוי הכול</button>':''):'';}
+  document.querySelectorAll('#dchips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));
   const sug=!res.length&&q&&window.KivunSearch?window.KivunSearch.suggest(q,uniq(D['תארים'].map(r=>r['תחום לימוד'])).concat(uniq(D['מוסדות'].map(x=>x['שם המוסד'])))):null;
   $('#dcount').innerHTML=res.length?esc(`${res.length} תארים`+(G?`: ${nT('safe')} כמעט בטוח, ${nT('match')} סביר, ${nT('border')} גבולי, ${nT('reach')} שאפתני (לפי הסף של השנה שעברה)`:'')):'לא נמצאו תארים. '+(sug?`אולי התכוונתם ל<button type="button" class="linkbtn" id="dsug">${esc(sug)}</button>? `:'')+'נסו מילת חיפוש אחרת או הסירו סינון.';
   if(sug)$('#dsug').onclick=()=>{$('#dq').value=sug;renderDeg(true)};
-  $('#dlist').innerHTML=res.slice(0,dShown).map(degRow).join('');
+  {const so=$('#dsort').value,grp=!G&&(so===''||so==='name')&&!q?'f':so==='inst'?'i':'';const sl=res.slice(0,dShown);let h='',last=null;
+   sl.forEach((r,ix)=>{r._i=Math.min(ix%40,12);const k=grp==='f'?r['תחום לימוד']:grp==='i'?r['מוסד']:null;if(k!=null&&k!==last){last=k;const n=res.filter(x=>(grp==='f'?x['תחום לימוד']:x['מוסד'])===k).length;h+=`<h3 class="dv4-gh"><span>${esc(k)}</span><small>${n} ${grp==='f'?(n===1?'מוסד':'מוסדות'):(n===1?'תואר':'תארים')}</small></h3>`;}h+=degRow(r);});
+   $('#dlist').innerHTML=h;}
+  if(dTier&&!res.length)$('#dcount').textContent=`אין תארים בקבוצה הזו מתוך ${resAll}.`;
   $('#dmore').hidden=res.length<=dShown;
 }
 // הציונים שלי: נשמרים בדפדפן ומשותפים עם השאלון
@@ -385,7 +417,15 @@ const KS={get(){try{return JSON.parse(localStorage.getItem('kivun_profile_v1')||
 {const ks=KS.get();if(ks.avg)$('#gAvg').value=ks.avg;if(ks.psy)$('#gPsy').value=ks.psy;if(ks.noPsy)$('#gNoPsy').checked=true;}
 ['#gAvg','#gPsy','#gNoPsy'].forEach(s=>$(s).addEventListener('input',()=>{const G=myGrades();KS.set({avg:G?G.avg:'',psy:G?G.psy:'',noPsy:$('#gNoPsy').checked});
   $('#gNote').textContent=G?'הסיכוי מחושב לפי נוסחת הסכם של כל מוסד והסף של השנה שעברה, בהנחה שיש לכם את מקצועות החובה. זה לא מבטיח קבלה – לפרטים פתחו את התואר.':'הזינו ציונים, ובכל תואר יופיע הסיכוי שלכם לפי הסף של השנה שעברה. התארים ימוינו מהסיכוי הגבוה לנמוך.';renderDeg(true)}));
-['#dq','#dinst','#dcat','#dreg','#dhide','#dcontact'].forEach(s=>$(s).addEventListener('input',()=>renderDeg(true)));
+['#dq','#dinst','#dcat','#dreg','#dhide','#dcontact','#dsort'].forEach(s=>$(s).addEventListener('input',()=>renderDeg(true)));
+// סינון מהיר לפי תחום: גלולות עם מספר התארים
+{const cnt={};active.forEach(r=>{const k=r['קטגוריה'];if(k)cnt[k]=(cnt[k]||0)+1});
+ $('#dchips').innerHTML=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<button type="button" data-c="${esc(k)}" aria-pressed="false">${esc(k)} <small>${n}</small></button>`).join('');
+ $('#dchips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const el=$('#dcat');el.value=el.value===b.dataset.c?'':b.dataset.c;renderDeg(true);});}
+$('#dtiers').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dTier=dTier===b.dataset.t?'':b.dataset.t;renderDeg(true);});
+$('#dactive').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const x=b.dataset.x;
+  const clr=k=>{if(k==='tier')dTier='';else if(k==='dhide')$('#dhide').checked=true;else if(k==='dcontact')$('#dcontact').checked=false;else $('#'+k).value='';};
+  if(x==='all')['dq','dinst','dcat','dreg','dcontact','dhide','tier'].forEach(clr);else clr(x);renderDeg(true);});
 if(matchMedia('(max-width:700px)').matches){$('#dfilt').open=false;if(myGrades())$('#myGradesD').open=false;}
 $('#dmore').addEventListener('click',()=>{dShown+=60;renderDeg()});
 // מגש השוואה: עד 3 תארים ממוסדות שונים, זה לצד זה
@@ -411,18 +451,43 @@ $('#dlist').addEventListener('click',e=>{const b=e.target.closest('.cmp-t');if(!
   cmpSave();const on=CMP.has(k);b.setAttribute('aria-pressed',on);b.textContent=on?'✓ בהשוואה':'+ להשוואה';cmpTray();});
 cmpTray();
 // institutions
+let iType='';
+const PARK={'קלה':3,'בינונית':2,'קשה':1};
+const degN={};active.forEach(r=>{degN[r['מזהה מוסד']]=(degN[r['מזהה מוסד']]||0)+1});
+function instCard(i,ix){const pk=String(i['חניה']||'');const lv=PARK[Object.keys(PARK).find(k=>pk.startsWith(k))]||0;const rent=i['שכ"ד ממוצע בעיר (₪/חודש)'];const n=degN[i['מזהה']]||0;
+  return `<article class="dv4-card inst" style="--i:${Math.min(ix,12)}"><header><h3>${esc(i['שם המוסד'])}</h3>${i['סטטוס']==='אוחד'?'<span class="pill gray">אוחד</span>':''}</header>
+  <p class="dv4-meta">${esc(i['עיר']||'')}${i['אזור']?' · '+esc(i['אזור']):''}</p>
+  <div class="dv4-tags">${i['סוג']?`<span>${esc(i['סוג'])}</span>`:''}${i['מתוקצב']==='כן'?'<span class="ok">מתוקצב</span>':i['מתוקצב']==='לא'?'<span>לא מתוקצב</span>':''}</div>
+  <dl class="dv4-facts"><div><dt>חניה</dt><dd><span class="dv4-park l${lv}" aria-hidden="true"><i></i><i></i><i></i></span>${pk?esc(pk):unk}</dd></div>
+  <div><dt>תחבורה</dt><dd>${esc(i['רכבת / רכבת קלה / רכבל']||'')||unk}</dd></div>
+  <div><dt>שכ״ד בעיר</dt><dd>${rent?fmt(rent)+' ₪ לחודש':unk}</dd></div>
+  <div><dt>טלפון</dt><dd>${tel(i['טלפון ראשי (מרכזייה)'])||unk}</dd></div></dl>
+  <footer>${n?`<button type="button" class="dv4-go" data-inst="${esc(i['שם המוסד'])}">${n} תארים במאגר</button>`:''}${link(i['אתר רשמי'])}</footer></article>`;}
 function renderInst(){
   const q=$('#iq').value.trim(), g=$('#ireg').value, p=$('#ipark').value;
-  const rows=D['מוסדות'].filter(i=>(!g||i['אזור']===g)&&(!p||String(i['חניה']||'').startsWith(p))&&(!q||M(i['שם המוסד']+' '+i['עיר']+' '+(i['אזור']||''),q)));
+  const rows=D['מוסדות'].filter(i=>(!iType||i['סוג']===iType)&&(!g||i['אזור']===g)&&(!p||String(i['חניה']||'').startsWith(p))&&(!q||M(i['שם המוסד']+' '+i['עיר']+' '+(i['אזור']||''),q)));
+  $('#icount').textContent=`${rows.length} מוסדות`;
+  $('#icards').innerHTML=rows.length?rows.map(instCard).join(''):'<p class="muted">לא נמצא מוסד. נסו שם אחר, עיר, או הסירו סינון.</p>';
+  document.querySelectorAll('#itype button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===iType));
   $('#itable').innerHTML=`<thead><tr><th>מוסד</th><th>עיר</th><th>סוג</th><th>חניה</th><th>תחבורה</th><th>טלפון</th><th>דמי רישום</th><th>אבטחה (חובה)</th><th>שכ״ד בעיר</th><th>אתר</th></tr></thead><tbody>`+
   rows.map(i=>`<tr><td><strong>${esc(i['שם המוסד'])}</strong>${i['סטטוס']==='אוחד'?' <span class="pill gray">אוחד</span>':''}</td><td>${esc(i['עיר'])}</td><td>${esc(i['סוג'])}</td><td>${esc(i['חניה']||'')}</td><td>${esc(i['רכבת / רכבת קלה / רכבל']||'')}</td><td class="n">${tel(i['טלפון ראשי (מרכזייה)'])||unk}</td><td class="n">${i['דמי רישום (₪)']==null||i['דמי רישום (₪)']===''?(i['מתוקצב']==='כן'?'<span title="הסכום המדויק לא נבדק. במוסדות מתוקצבים דמי הרישום מוגבלים בתקרה ארצית של 496 ₪ (תשפ״ז)">עד 496 <small class="muted">(תקרה ארצית)</small></span>':unk):fmt(i['דמי רישום (₪)'])}</td><td class="n">${i['דמי אבטחה שנתיים – חובה (₪)']==null||i['דמי אבטחה שנתיים – חובה (₪)']===''?unk:fmt(i['דמי אבטחה שנתיים – חובה (₪)'])}</td><td class="n">${dash(i['שכ"ד ממוצע בעיר (₪/חודש)'])}</td><td>${link(i['אתר רשמי'])}</td></tr>`).join('')+(rows.length?'':'<tr><td colspan="10" class="muted">לא נמצא מוסד. נסו שם אחר, עיר, או הסירו סינון.</td></tr>')+'</tbody>';
 }
 ['#iq','#ireg','#ipark'].forEach(s=>$(s).addEventListener('input',renderInst));
+{const tc={};D['מוסדות'].forEach(i=>{if(i['סוג'])tc[i['סוג']]=(tc[i['סוג']]||0)+1});
+ $('#itype').innerHTML=Object.entries(tc).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<button type="button" data-t="${esc(k)}" aria-pressed="false">${esc(k)} <small>${n}</small></button>`).join('');
+ $('#itype').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;iType=iType===b.dataset.t?'':b.dataset.t;renderInst();});}
+$('#icards').addEventListener('click',e=>{const b=e.target.closest('.dv4-go');if(!b)return;$('#dinst').value=b.dataset.inst;renderDeg(true);location.hash='degrees';scrollTo({top:0,behavior:'smooth'});});
+// מתג תצוגה: כרטיסים / טבלה (נשמר בדפדפן)
+document.querySelectorAll('.dv4-view').forEach(v=>{const sec=v.closest('section');const key='kv-view-'+sec.id;const set=m=>{v.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===m));
+  const cards=sec.querySelector('#icards,#cgroups,#lchart'),tbl=sec.querySelector('#iwrap,#cwrap,#lwrap');if(cards)cards.hidden=m==='table';if(tbl)tbl.hidden=m!=='table';try{localStorage.setItem(key,m)}catch(e){}};
+  v.addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(b.dataset.v)});let m0='cards';try{m0=localStorage.getItem(key)||'cards'}catch(e){}set(m0);});
 // contacts
 function renderCon(){
   const q=$('#cq').value.trim(), l=$('#clevel').value;
   const rows=D['אנשי קשר'].filter(r=>(!l||r['רמה']===l)&&(r['טלפון']||r['מייל']||r['רמה']==='מוסד')&&(!q||M([r['מוסד'],r['פקולטה / יחידה'],r['תפקיד'],r['שם איש קשר']].join(' '),q)));
   const totC=D['אנשי קשר'].length;
+  {const G={};rows.forEach(r=>{(G[r['מוסד']]=G[r['מוסד']]||[]).push(r)});const keys=Object.keys(G).sort((a,b)=>a.localeCompare(b,'he'));
+   $('#cgroups').innerHTML=keys.length?keys.map((k,ix)=>`<details class="dv4-cg" style="--i:${Math.min(ix,12)}"${q||keys.length<4?' open':''}><summary><b>${esc(k)}</b><small>${G[k].length} ${G[k].length===1?'רשומה':'רשומות'}</small></summary><div class="dv4-cl">${G[k].map(r=>`<div class="dv4-c"><div><b>${esc(r['תפקיד']||r['רמה']||'')}</b>${r['פקולטה / יחידה']&&r['פקולטה / יחידה']!=='—'?`<span class="muted"> · ${esc(r['פקולטה / יחידה'])}</span>`:''}${r['שם איש קשר']?`<div class="muted">${esc(r['שם איש קשר'])}</div>`:''}</div><div class="dv4-cact">${r['טלפון']?tel(r['טלפון']):''}${r['מייל']?mail(r['מייל']):''}</div></div>`).join('')}</div></details>`).join(''):'<p class="muted">לא נמצאו רשומות. נסו מילה אחרת או הסירו סינון.</p>';}
   $('#ccount').textContent=`${rows.length} רשומות מתוך ${totC}. מוצגות רק רשומות שיש בהן טלפון או מייל (וכל הרשומות ברמת מוסד), כי ברשומות האחרות אין דרך ליצור קשר.`;
   $('#ctable').innerHTML=`<thead><tr><th>מוסד</th><th>רמה</th><th>יחידה / תפקיד</th><th>שם</th><th>טלפון</th><th>מייל</th><th>מקור</th></tr></thead><tbody>`+
   rows.map(r=>`<tr><td>${esc(r['מוסד'])}</td><td>${esc(r['רמה'])}</td><td>${esc(r['תפקיד']||'')}${r['פקולטה / יחידה']&&r['פקולטה / יחידה']!=='—'?' – '+esc(r['פקולטה / יחידה']):''}</td><td>${r['שם איש קשר']?esc(r['שם איש קשר']):'<span class="muted">—</span>'}</td><td class="n">${tel(r['טלפון'])}</td><td>${mail(r['מייל'])}</td><td class="muted">${link(cleanSrc(r['מקור']))}</td></tr>`).join('')+(rows.length?'':'<tr><td colspan="7" class="muted">לא נמצאו רשומות. נסו מילה אחרת או הסירו סינון.</td></tr>')+'</tbody>';
@@ -432,12 +497,20 @@ function renderCon(){
 function renderLiv(){
   const el=$('#rm');let n=Math.round(+el.value||1);const bad=n<1||n>8||String(+el.value)!==String(n)&&el.value!=='';n=Math.min(8,Math.max(1,n));
   el.setAttribute('aria-invalid',bad?'true':'false');$('#rmErr').textContent=bad?'אפשר לבחור בין 1 ל-8 דיירים בדירה. החישוב נעשה לפי '+n+'.':'';
+  {const L=D['עלויות מחיה'].filter(r=>r['שכ"ד']).map(r=>({c:r['עיר'],v:Math.round(r['שכ"ד']/n),d:r['שינוי']})).sort((a,b)=>b.v-a.v);const mx=L.length?L[0].v:1;
+   $('#lcount').textContent=`${L.length} ערים · ${n===1?'שכר דירה לדירה שלמה':'החלק שלך בדירה של '+n}`;
+   $('#lchart').innerHTML=L.map((r,ix)=>`<div class="dv4-rr" style="--i:${Math.min(ix,14)}"><span class="c">${esc(r.c)}</span><span class="b"><i style="--w:${(r.v/mx*100).toFixed(1)}%"></i></span><span class="v">${fmt(r.v)} ₪</span>${typeof r.d==='number'?`<small class="${r.d>0?'up':'dn'}"><bdi dir="ltr">${r.d>0?'+':''}${(r.d*100).toFixed(1)}%</bdi></small>`:'<small></small>'}</div>`).join('');}
   $('#ltable').innerHTML=`<thead><tr><th>עיר</th><th>שכ״ד ממוצע לדירה</th><th>${n===1?'גר/ה לבד':`לאדם (${n} דיירים)`}</th><th>שינוי שנתי</th><th>מקור</th><th>מוסדות</th></tr></thead><tbody>`+
   D['עלויות מחיה'].map(r=>`<tr><td><strong>${esc(r['עיר'])}</strong></td><td class="n">${r['שכ"ד']?fmt(r['שכ"ד'])+' ₪':'<span class="muted">אין נתון</span>'}</td><td class="n">${r['שכ"ד']?fmt(Math.round(r['שכ"ד']/n))+' ₪':'<span class="muted">—</span>'}</td><td class="n">${typeof r['שינוי']==='number'?(r['שינוי']*100).toFixed(1)+'%':'<span class="muted">—</span>'}</td><td class="muted">${esc(r['סוג']||'')}</td><td class="muted">${(()=>{const s=instNames(r['מוסדות']);if(!s)return '<span class="muted">—</span>';const a=s.split(', ');return a.length>2?`<details class="instlist"><summary>${a.length} מוסדות</summary>${esc(s)}</details>`:esc(s)})()}</td></tr>`).join('')+'</tbody>';
 }
-$('#rm').addEventListener('input',renderLiv);
+$('#rm').addEventListener('input',()=>{$('#rmr').value=$('#rm').value;renderLiv()});
+$('#rmr').addEventListener('input',()=>{$('#rm').value=$('#rmr').value;renderLiv()});
 // scholarships
-$('#sgrid').innerHTML=D['מלגות'].map(s=>{const a=s['סכום מינימלי (₪)'],b=s['סכום מקסימלי (₪)'];
+let sF='';
+const sOpen=s=>{const m=String(s['מועד הגשה']||'').match(/(?:נסגר\S*|עד|[–-])\s*(?:ב-)?\s*(\d{1,2})[./](\d{1,2})[./](20\d{2})(?!.*\d{1,2}[./]\d{1,2}[./]20\d{2})/);return !(m&&new Date(+m[3],+m[2]-1,+m[1],23,59)<new Date())};
+const SF=[['','הכול',()=>true],['novol','בלי התנדבות',s=>/^לא/.test(String(s['התנדבות נדרשת']||''))],['open','עוד אפשר להגיש',sOpen],['vet','לחיילים משוחררים',s=>/משוחרר|לוחמ/.test(String(s['קהל יעד']||''))]];
+function renderSch(){$('#sfilt').innerHTML=SF.map(([k,l,f])=>`<button type="button" data-f="${k}" aria-pressed="${sF===k}">${l} <small>${D['מלגות'].filter(f).length}</small></button>`).join('');
+$('#sgrid').innerHTML=D['מלגות'].filter(SF.find(x=>x[0]===sF)[2]).map(s=>{const a=s['סכום מינימלי (₪)'],b=s['סכום מקסימלי (₪)'];
   const amt=b?(a&&a!==b?`${fmt(a)}–${fmt(b)} ₪`:`עד ${fmt(b)} ₪`):'משתנה';
   const org=s['גוף מעניק']&&s['גוף מעניק']!=='—'?`<div class="muted">${esc(s['גוף מעניק'])}</div>`:'';
   const note=s['הערות']?`<p style="margin:4px 0" class="muted">${esc(s['הערות']).replace(/ראו גיליון [„"&quot;]אנשי קשר[”"&quot;]/g,'ראו <a href="#contacts">לשונית אנשי קשר</a>')}</p>`:'';
@@ -448,15 +521,19 @@ $('#sgrid').innerHTML=D['מלגות'].map(s=>{const a=s['סכום מינימלי
   return `<div class="box"><h3>${esc(s['מלגה'])}</h3>${org}
   <p style="margin:10px 0 6px;font-size:22px;font-weight:700">${amt}</p><div class="muted">${esc(s['תקופה']||'')}</div>
   <p style="margin:10px 0 4px"><strong>למי:</strong> ${esc(s['קהל יעד']||'')}</p><p style="margin:4px 0"><strong>התנדבות:</strong> ${esc(s['התנדבות נדרשת']||'')}</p>
-  ${due}${note}${src}</div>`}).join('');
+  ${due}${note}${src}</div>`}).join('');}
+renderSch();$('#sfilt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sF=b.dataset.f;renderSch();});
 $('#deptable').innerHTML=`<thead><tr><th>רכיב</th><th>לוחם</th><th>תומך לחימה</th><th>עורפי</th><th>דוגמה: לוחם, 32 חודשים</th><th>שימוש</th></tr></thead><tbody>`+
  D['פיקדון'].map(r=>`<tr><td><strong>${esc(r['רכיב'])}</strong></td><td class="n">${fmt(r['לוחם (₪ לחודש שירות)'])} ₪</td><td class="n">${fmt(r['תומך לחימה (₪ לחודש שירות)'])} ₪</td><td class="n">${fmt(r['עורפי (₪ לחודש שירות)'])} ₪</td><td class="n">${esc(r['דוגמה: לוחם, 32 חודשים'])}</td><td>${esc(r['שימוש'])}</td></tr>`).join('')+'</tbody>';
 // dorms
+$('#mcards').innerHTML=D['מעונות'].filter(r=>r['מוסד']).map((r,ix)=>`<article class="dv4-card dorm" style="--i:${Math.min(ix,12)}"><header><h3>${esc(r['מוסד'])}</h3>${r['שנה']?`<span class="pill">${esc(r['שנה'])}</span>`:''}</header><p class="dv4-meta">${esc(r['סוג יחידה']||'')}</p><p class="dv4-price">${r['מחיר מינימלי (₪)']===r['מחיר מקסימלי (₪)']?fmt(r['מחיר מינימלי (₪)']):fmt(r['מחיר מינימלי (₪)'])+'–'+fmt(r['מחיר מקסימלי (₪)'])} ₪ <small>לחודש</small></p><p class="muted">${esc(r['מה כלול']||'')}</p></article>`).join('');
 $('#mtable').innerHTML=`<thead><tr><th>מוסד</th><th>סוג יחידה</th><th>מחיר</th><th>מה כלול</th><th>שנה</th></tr></thead><tbody>`+
  D['מעונות'].filter(r=>r['מוסד']).map(r=>`<tr><td><strong>${esc(r['מוסד'])}</strong></td><td>${esc(r['סוג יחידה'])}</td><td class="n">${r['מחיר מינימלי (₪)']===r['מחיר מקסימלי (₪)']?fmt(r['מחיר מינימלי (₪)']):fmt(r['מחיר מינימלי (₪)'])+'–'+fmt(r['מחיר מקסימלי (₪)'])} ₪</td><td>${esc(r['מה כלול']||'')}</td><td>${r['שנה']?esc(r['שנה']):'<span class="muted">—</span>'}</td></tr>`).join('')+'</tbody>';
 // ---- ported from the questionnaire built in a previous conversation (kivun.html) ----
 
 
+// מספרים בלשוניות
+{const N={degrees:active.length,institutions:D['מוסדות'].length,contacts:D['אנשי קשר'].length,living:D['עלויות מחיה'].length,scholarships:D['מלגות'].length,dorms:D['מעונות'].filter(r=>r['מוסד']).length};document.querySelectorAll('#tabs a').forEach(a=>{const k=a.getAttribute('href').slice(1);if(N[k]!=null)a.insertAdjacentHTML('beforeend',` <small class="tn">${N[k]}</small>`)});}
 // routing
 const views=['degrees','institutions','contacts','living','scholarships','dorms'];
 function route(){const h=location.hash.slice(1); const v=views.includes(h)?h:'degrees';

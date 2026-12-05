@@ -88,6 +88,45 @@
     if (w1 > 0) h += `<li class="walk"><svg class="kv-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="13" cy="4" r="2"/><path d="m9 20 3-6 3 3v4M7 12l3-4 4 2 3 3"/></svg> הליכה ${w1} דק׳ לקמפוס</li>`;
     return h + '</ol></div>';
   }
+
+  // ===== מסלול בתלת־ממד: מפה מוטה שעליה המסלול המהיר מצטייר מקטע אחרי מקטע =====
+  const MCOL = { walk: '#8A9890', wait: '#F5B62C', bus: '#2FAE72', rail: '#3B8FE0', lrt: '#E5484D', metro: '#E5484D', cable: '#F07A2B' };
+  function route3d(opt, city, ll, instName) {
+    const [arr, leave, w0, legs, w1] = opt; const tot = Math.max(1, arr - leave);
+    // כיוון אמיתי מהבית לקמפוס (מזרח = ימינה במפה, צפון = למעלה)
+    let vx = 1, vy = 0;
+    if (city && ll) { const dx = (ll[1] - city.lon) * Math.cos(city.lat * Math.PI / 180), dy = (ll[0] - city.lat); const n = Math.hypot(dx, dy) || 1; vx = dx / n; vy = -dy / n; }
+    const R = Math.min(400 / Math.max(Math.abs(vx), .2), 150 / Math.max(Math.abs(vy), .2), 400);
+    const A = [500 - vx * R, 200 - vy * R], B = [500 + vx * R, 200 + vy * R], Cc = [500 - vy * 90, 200 + vx * 90];
+    const pts = []; for (let i = 0; i <= 120; i++) { const t = i / 120, u = 1 - t; pts.push([u * u * A[0] + 2 * u * t * Cc[0] + t * t * B[0], u * u * A[1] + 2 * u * t * Cc[1] + t * t * B[1]]); }
+    const cum = [0]; for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1])); const L = cum[cum.length - 1];
+    const at = f => { const d = f * L; let i = cum.findIndex(c => c >= d); if (i <= 0) return pts[0]; const k = (d - cum[i - 1]) / ((cum[i] - cum[i - 1]) || 1); return [pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * k, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * k]; };
+    const seg = (f0, f1) => { const out = [at(f0)]; pts.forEach((p, i) => { const f = cum[i] / L; if (f > f0 && f < f1) out.push(p); }); out.push(at(f1)); return 'M' + out.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L'); };
+    // מקטעים לפי זמן
+    const S = []; let t = leave;
+    if (w0 > 0) { S.push(['walk', t, t + w0, 'הליכה']); t += w0; }
+    legs.forEach((l, j) => { const [m, num, ag, hs, from, to, dep, ar] = l; if (dep > t) S.push(['wait', t, dep, 'המתנה']); S.push([m, dep, ar, lineName(m, num, ag), from, to]); t = ar; });
+    if (arr > t) S.push(['walk', t, arr, 'הליכה']);
+    let svg = '', marks = '', chips = '', delay = .5;
+    S.forEach((g, i) => {
+      const f0 = (g[1] - leave) / tot, f1 = (g[2] - leave) / tot, d = Math.max(.25, (f1 - f0) * 3.2);
+      const dash = g[0] === 'walk' ? ' stroke-dasharray="2 14"' : g[0] === 'wait' ? ' stroke-dasharray="1 10"' : '';
+      svg += `<path class="tr3d-seg${dash ? ' dot' : ''}" d="${seg(f0, f1)}" stroke="${MCOL[g[0]] || MCOL.bus}" style="--d:${delay.toFixed(2)}s;--t:${d.toFixed(2)}s"${dash}/>`;
+      if (g[4] && g[0] !== 'walk' && g[0] !== 'wait') { const p = at(f0); marks += `<span class="tr3d-flag" style="left:${p[0] / 10}%;top:${p[1] / 4}%;--d:${delay.toFixed(2)}s"><i style="background:${MCOL[g[0]] || MCOL.bus}"></i><b>${esc(g[4])}</b></span>`; }
+      chips += `<li style="--c:${MCOL[g[0]] || MCOL.bus};--d:${(delay + .2).toFixed(2)}s"><b>${esc(g[3])}</b><span>${g[2] - g[1]} דק׳</span></li>`;
+      delay += d;
+    });
+    const full = seg(0, 1);
+    return `<figure class="tr3d" aria-label="המסלול המהיר ממרכז היישוב אל ${esc(instName || 'הקמפוס')}: ${tot} דק׳">
+      <div class="tr3d-stage"><div class="tr3d-plane">
+        <svg viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><path class="tr3d-base" d="${full}"/>${svg}
+          <circle r="9" class="tr3d-car"><animateMotion dur="${Math.max(4, delay).toFixed(1)}s" begin="${(delay + .3).toFixed(1)}s" repeatCount="indefinite" path="${full}"/></circle></svg>
+        ${marks}
+        <span class="tr3d-pin home" style="left:${A[0] / 10}%;top:${A[1] / 4}%"><i></i><b>${esc(city ? city.name : 'הבית')}</b></span>
+        <span class="tr3d-pin campus" style="left:${B[0] / 10}%;top:${B[1] / 4}%;--d:${delay.toFixed(2)}s"><i></i><b>${esc(instName || 'הקמפוס')}</b></span>
+      </div></div>
+      <figcaption><span class="tr3d-total"><b>${tot}</b> דק׳ · יציאה ${hm(leave)} · הגעה ${hm(arr)}</span><ol>${chips}</ol></figcaption></figure>`;
+  }
   function carEstimate(city, ll) {
     if (!city || !ll) return null;
     const R = 6371, rad = x => x * Math.PI / 180, dLa = rad(ll[0] - city.lat), dLo = rad(ll[1] - city.lon);
@@ -112,6 +151,7 @@
         const os = [...e.o].sort((x, y) => x[0] - y[0]);
         const minT = Math.min(...os.map(o => o[3].length));
         const lg = os[0][3]; if (lg && lg.length) { const z = lg[lg.length - 1]; routeKey = z[0] + '|' + z[1] + '|' + z[2]; }
+        if (os[0][3].length) { try { h += route3d(os[0], r.city, C && C.ll, instName); } catch (er) {} }
         h += os.map((o, i) => optionHtml(o, i, i === 0 ? 'הכי מהיר' : (o[3].length === minT ? 'הכי פחות החלפות' : ''))).join('');
       }
       if (e && e.d && e.d.length) {
