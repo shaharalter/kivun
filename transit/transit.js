@@ -51,7 +51,7 @@
     return { city: c, data: await K.byCity[c.idx] };
   }
   const hm = m => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
-  const ICON = { bus: '🚌', rail: '🚆', lrt: '🚈', metro: '🚇', cable: '🚡' };
+  const ICON = { bus: '<svg class="kv-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 6v6M15 6v6M2 12h19.6M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/></svg>', rail: '<svg class="kv-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="16" height="16" x="4" y="3" rx="2"/><path d="M4 11h16M12 3v8M8 19l-2 3M18 22l-2-3M8 15h.01M16 15h.01"/></svg>', lrt: '<svg class="kv-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="16" height="16" x="4" y="3" rx="2"/><path d="M4 11h16M12 3v8M8 19l-2 3M18 22l-2-3M8 15h.01M16 15h.01"/></svg>', metro: '<svg class="kv-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="16" height="16" x="4" y="3" rx="2"/><path d="M4 11h16M12 3v8M8 19l-2 3M18 22l-2-3M8 15h.01M16 15h.01"/></svg>', cable: '<svg class="kv-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 4l18 4M12 6v5"/><rect x="6" y="11" width="12" height="9" rx="2"/><path d="M6 15h12"/></svg>' };
   const MODEN = { bus: 'אוטובוס', rail: 'רכבת', lrt: 'רכבת קלה', metro: 'מטרו', cable: 'רכבל' };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   function lineName(m, num, ag) {
@@ -79,13 +79,13 @@
     if (!legs.length) return `<div class="tr-opt"><div class="tr-head"><b>הליכה</b><span>כ-${s.dur} דק׳</span></div></div>`;
     const tag = s.transfers === 0 ? 'ישיר' : s.transfers === 1 ? 'החלפה אחת' : `${s.transfers} החלפות`;
     let h = `<div class="tr-opt"><div class="tr-head"><b>אפשרות ${i + 1} · ${tag}${badge ? ` · <span class="tr-badge">${badge}</span>` : ''}</b><span>יציאה ${hm(leave)} ← הגעה ${hm(arr)} · <b>${s.dur} דק׳</b></span></div><ol class="tr-legs">`;
-    if (w0 > 0) h += `<li class="walk">🚶 הליכה ${w0} דק׳ לתחנה</li>`;
+    if (w0 > 0) h += `<li class="walk"><svg class="kv-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="13" cy="4" r="2"/><path d="m9 20 3-6 3 3v4M7 12l3-4 4 2 3 3"/></svg> הליכה ${w0} דק׳ לתחנה</li>`;
     legs.forEach((l, j) => {
       const [m, num, ag, hs, from, to, dep, ar] = l;
-      if (j > 0) { const wait = dep - legs[j - 1][7]; h += `<li class="walk">🔁 החלפה${wait > 0 ? ` (המתנה/הליכה ${wait} דק׳)` : ''}</li>`; }
-      h += `<li><span class="tr-ico">${ICON[m] || '🚌'}</span><button type="button" class="tr-showline" data-line="${esc(m + '|' + num + '|' + ag)}" title="הצגת הקו במפה"><b>${esc(lineName(m, num, ag))}</b> 🗺️</button>${hs ? ` <small>לכיוון ${esc(hs)}</small>` : ''}<br><small>עולים ב<b>${esc(from)}</b> ${hm(dep)} ← יורדים ב<b>${esc(to)}</b> ${hm(ar)} (${ar - dep} דק׳)</small></li>`;
+      if (j > 0) { const wait = dep - legs[j - 1][7]; h += `<li class="walk"><svg class="kv-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg> החלפה${wait > 0 ? ` (המתנה/הליכה ${wait} דק׳)` : ''}</li>`; }
+      h += `<li><span class="tr-ico">${ICON[m] || '<svg class="kv-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 6v6M15 6v6M2 12h19.6M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/></svg>'}</span><button type="button" class="tr-showline" data-line="${esc(m + '|' + num + '|' + ag)}" title="הצגת הקו במפה"><b>${esc(lineName(m, num, ag))}</b> <svg class="kv-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.1 5.9 9 3 3 6v15l6-3 6 3 6-3V3z"/><path d="M9 3v15M15 6v15"/></svg></button>${hs ? ` <small>לכיוון ${esc(hs)}</small>` : ''}<br><small>עולים ב<b>${esc(from)}</b> ${hm(dep)} ← יורדים ב<b>${esc(to)}</b> ${hm(ar)} (${ar - dep} דק׳)</small></li>`;
     });
-    if (w1 > 0) h += `<li class="walk">🚶 הליכה ${w1} דק׳ לקמפוס</li>`;
+    if (w1 > 0) h += `<li class="walk"><svg class="kv-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="13" cy="4" r="2"/><path d="m9 20 3-6 3 3v4M7 12l3-4 4 2 3 3"/></svg> הליכה ${w1} דק׳ לקמפוס</li>`;
     return h + '</ol></div>';
   }
   function carEstimate(city, ll) {
@@ -105,7 +105,7 @@
     else {
       h += proxyNote(r.city); homeLL = r.city.lat + ',' + r.city.lon;
       const e = r.data[instId];
-      h += `<h3>🚌 איך מגיעים מ${esc(r.city.name)}</h3><p class="tr-note">מחושב מלוח הזמנים הרשמי של משרד התחבורה (GTFS, עודכן ${cp ? cp.feed : ''}), ליום חול רגיל – יציאה מאמצע ${esc(r.city.name)} מ-7:00 בבוקר. זמנים בפועל משתנים לפי פקקים ושינויי קווים.</p>`;
+      h += `<h3><svg class="kv-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 6v6M15 6v6M2 12h19.6M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/></svg> איך מגיעים מ${esc(r.city.name)}</h3><p class="tr-note">מחושב מלוח הזמנים הרשמי של משרד התחבורה (GTFS, עודכן ${cp ? cp.feed : ''}), ליום חול רגיל – יציאה מאמצע ${esc(r.city.name)} מ-7:00 בבוקר. זמנים בפועל משתנים לפי פקקים ושינויי קווים.</p>`;
       if (['huji', 'bgu', 'haifa', 'open'].includes(instId)) h += `<p class="tr-note">ⓘ הזמנים מחושבים לקמפוס הראשי של המוסד. אם החוג שלכם בקמפוס אחר, מומלץ לבדוק גם בגוגל מפות או במוביט.</p>`;
       if (!e || !e.o.length) h += `<p class="tr-note">לא נמצאה נסיעה בתחבורה ציבורית שמגיעה עד 11:00 בבוקר (עד 3 החלפות).</p>`;
       else {
@@ -116,24 +116,24 @@
       }
       if (e && e.d && e.d.length) {
         h += `<h4>קווים ישירים מ${esc(r.city.name)} (יציאות בין 6:00 ל-9:30)</h4><table class="tr-tab"><thead><tr><th>קו</th><th>יציאות</th><th>ראשונה–אחרונה</th><th>זמן נסיעה</th></tr></thead><tbody>` +
-          e.d.map(d => `<tr><td>${ICON[d[0]] || ''} <button type="button" class="tr-showline" data-line="${esc(d[0] + '|' + d[1] + '|' + d[2])}" title="הצגת הקו במפה">${esc(lineName(d[0], d[1], d[2]))} 🗺️</button></td><td>${d[5]}</td><td>${hm(d[3])}–${hm(d[4])}</td><td>${d[6]} דק׳</td></tr>`).join('') + '</tbody></table>';
+          e.d.map(d => `<tr><td>${ICON[d[0]] || ''} <button type="button" class="tr-showline" data-line="${esc(d[0] + '|' + d[1] + '|' + d[2])}" title="הצגת הקו במפה">${esc(lineName(d[0], d[1], d[2]))} <svg class="kv-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.1 5.9 9 3 3 6v15l6-3 6 3 6-3V3z"/><path d="M9 3v15M15 6v15"/></svg></button></td><td>${d[5]}</td><td>${hm(d[3])}–${hm(d[4])}</td><td>${d[6]} דק׳</td></tr>`).join('') + '</tbody></table>';
       }
       const car = C && carEstimate(r.city, C.ll);
-      if (car) h += `<p class="tr-note">🚗 ברכב: כ-${car.km} ק״מ, בערך ${car.min} דק׳ בלי פקקים (הערכה לפי מרחק, לא מסלול אמיתי).</p>`;
+      if (car) h += `<p class="tr-note"><svg class="kv-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 17h2v-4l-2-5H5l-2 5v4h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M9 17h6"/></svg> ברכב: כ-${car.km} ק״מ, בערך ${car.min} דק׳ בלי פקקים (הערכה לפי מרחק, לא מסלול אמיתי).</p>`;
     }
     if (C) {
       const L = C.lines.filter(l => l[0] === 'bus');
       if (C.rail.length || C.lrt.length || C.cable.length) {
         h += '<h4>תחנות רכבת ליד הקמפוס</h4><ul class="tr-st">' +
-          C.rail.map(s => `<li>🚆 ${esc(s[0])} – ${s[1] < 1000 ? s[1] + ' מ׳' : (s[1] / 1000).toFixed(1) + ' ק״מ'} (כ-${Math.round(s[1] / 75)} דק׳ הליכה)</li>`).join('') +
-          C.lrt.map(s => `<li>🚈 ${esc(s[0])} – ${s[1]} מ׳</li>`).join('') +
-          C.cable.map(s => `<li>🚡 ${esc(s[0])} – ${s[1]} מ׳</li>`).join('') + '</ul>';
+          C.rail.map(s => `<li><svg class="kv-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="16" height="16" x="4" y="3" rx="2"/><path d="M4 11h16M12 3v8M8 19l-2 3M18 22l-2-3M8 15h.01M16 15h.01"/></svg> ${esc(s[0])} – ${s[1] < 1000 ? s[1] + ' מ׳' : (s[1] / 1000).toFixed(1) + ' ק״מ'} (כ-${Math.round(s[1] / 75)} דק׳ הליכה)</li>`).join('') +
+          C.lrt.map(s => `<li><svg class="kv-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="16" height="16" x="4" y="3" rx="2"/><path d="M4 11h16M12 3v8M8 19l-2 3M18 22l-2-3M8 15h.01M16 15h.01"/></svg> ${esc(s[0])} – ${s[1]} מ׳</li>`).join('') +
+          C.cable.map(s => `<li><svg class="kv-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 4l18 4M12 6v5"/><rect x="6" y="11" width="12" height="9" rx="2"/><path d="M6 15h12"/></svg> ${esc(s[0])} – ${s[1]} מ׳</li>`).join('') + '</ul>';
       }
       if (L.length) h += `<h4>קווי אוטובוס שעוצרים ליד הקמפוס (${L.length})</h4><div class="tr-lines">` +
         L.map(l => `<span title="${esc(l[3])} · ${l[4]} נסיעות בבוקר">${esc(l[1])} <small>${esc(l[2])}</small></span>`).join('') + `</div><p class="tr-note">מספר הנסיעות בבוקר (6:00–12:00) מופיע כשמצביעים על הקו.</p>`;
       if (C.approx) h += `<p class="tr-note">ⓘ מיקום הקמפוס של ${esc(instName || '')} במפה משוער – יש לוודא את הכתובת המדויקת.</p>`;
     }
-    h += `<h4>🗺️ מפה: קווי אוטובוס, רכבת ותחנות</h4><p class="tr-note">לחצו על קו כדי לראות את כל המסלול והתחנות שלו. לחיצה על תחנה מציגה פרטים.</p><div class="tr-mapbox" data-inst="${esc(instId)}" data-home="${esc(homeLL)}" data-homename="${esc(r ? r.city.name : '')}" data-route="${esc(routeKey)}"><div class="tr-map"></div><div class="tr-map-side"><div class="tr-map-tools"><span></span><button type="button" class="tr-clear">ניקוי המפה</button></div><div class="tr-map-lines">טוען…</div></div></div>`;
+    h += `<h4><svg class="kv-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.1 5.9 9 3 3 6v15l6-3 6 3 6-3V3z"/><path d="M9 3v15M15 6v15"/></svg> מפה: קווי אוטובוס, רכבת ותחנות</h4><p class="tr-note">לחצו על קו כדי לראות את כל המסלול והתחנות שלו. לחיצה על תחנה מציגה פרטים.</p><div class="tr-mapbox" data-inst="${esc(instId)}" data-home="${esc(homeLL)}" data-homename="${esc(r ? r.city.name : '')}" data-route="${esc(routeKey)}"><div class="tr-map"></div><div class="tr-map-side"><div class="tr-map-tools"><span></span><button type="button" class="tr-clear">ניקוי המפה</button></div><div class="tr-map-lines">טוען…</div></div></div>`;
     h += `<section class="tr-pkbox" data-inst="${esc(instId)}" aria-label="חניה ליד הקמפוס"><h4>🅿️ חניה ליד הקמפוס</h4><p class="tr-note">חניונים בטווח של עד כ-1.3 ק״מ מהקמפוס, לפי גוגל מפות. מחירים ושעות: לא ידוע. יש לוודא ולבדוק מול החניון.</p><div class="tr-pkgrid"><div class="tr-pkmap"></div><ol class="tr-pklist"><li class="tr-note">טוען…</li></ol></div></section>`;
     const dest = encodeURIComponent((instName || '') + (homeName ? '' : ''));
     h += `<div class="tr-links"><a href="https://www.google.com/maps/dir/?api=1${homeName ? '&origin=' + encodeURIComponent(homeName) : ''}&destination=${C ? C.ll.join(',') : dest}&travelmode=transit" target="_blank" rel="noopener">מסלול בזמן אמת בגוגל מפות ↗</a><a href="https://moovitapp.com/tripplan/israel-1/poi/he?tll=${C ? C.ll.join('_') : ''}" target="_blank" rel="noopener">מוביט ↗</a></div>`;
@@ -192,7 +192,7 @@
       if (btn) { btn.setAttribute('aria-pressed', 'true'); btn.style.borderColor = col; }
     }
     const lb = box.querySelector('.tr-map-lines');
-    lb.innerHTML = M.lines.length ? M.lines.map((ln, i) => `<button type="button" class="tr-lbtn" data-i="${i}" aria-pressed="false"><b>${ICON[ln.m] || '🚌'} ${esc(ln.n || MODEN[ln.m])}</b> <small>${esc(ln.a)} · לכיוון ${esc(ln.h)} · ${ln.c} נסיעות בבוקר</small></button>`).join('') : '<p class="tr-note">לא נמצאו קווים ליד הקמפוס.</p>';
+    lb.innerHTML = M.lines.length ? M.lines.map((ln, i) => `<button type="button" class="tr-lbtn" data-i="${i}" aria-pressed="false"><b>${ICON[ln.m] || '<svg class="kv-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 6v6M15 6v6M2 12h19.6M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/></svg>'} ${esc(ln.n || MODEN[ln.m])}</b> <small>${esc(ln.a)} · לכיוון ${esc(ln.h)} · ${ln.c} נסיעות בבוקר</small></button>`).join('') : '<p class="tr-note">לא נמצאו קווים ליד הקמפוס.</p>';
     lb.addEventListener('click', e => { const b = e.target.closest('.tr-lbtn'); if (b) toggle(+b.dataset.i); });
     box.querySelector('.tr-clear').onclick = () => { [...active.keys()].forEach(toggle); map.setView(M.ll, 15); };
     box._showLine = key => {
@@ -228,7 +228,7 @@
     const mk = [];
     P.forEach((p, i) => {
       const m = L.marker([p[1], p[2]], { title: p[0], icon: L.divIcon({ className: 'tr-pk-ic', html: `<span>P</span><small>${i + 1}</small>`, iconSize: [30, 30], iconAnchor: [15, 15] }) })
-        .bindPopup(`<b>🅿️ ${esc(p[0])}</b><br>כ-${p[3]} מ׳ מהקמפוס (כ-${Math.max(1, Math.round(p[3] / 75))} דק׳ הליכה)<br><a href="https://www.google.com/maps/dir/?api=1&destination=${p[1]},${p[2]}" target="_blank" rel="noopener">ניווט לחניון ↗</a>`).addTo(map);
+        .bindPopup(`<b><svg class="kv-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg> ${esc(p[0])}</b><br>כ-${p[3]} מ׳ מהקמפוס (כ-${Math.max(1, Math.round(p[3] / 75))} דק׳ הליכה)<br><a href="https://www.google.com/maps/dir/?api=1&destination=${p[1]},${p[2]}" target="_blank" rel="noopener">ניווט לחניון ↗</a>`).addTo(map);
       mk.push(m);
     });
     map.fitBounds(L.latLngBounds([M.ll, ...P.map(p => [p[1], p[2]])]), { padding: [30, 30] });

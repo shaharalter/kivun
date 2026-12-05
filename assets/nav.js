@@ -6,6 +6,22 @@
   window.KIVUN_COMPASS = COMPASS;
   const h = document.createElement('header');
   h.className = 'kv-head';
+  // כל הכלים באתר, מסודרים לפי סוג המסמך (צבע) – מופיעים בתפריט "כל הכלים"
+  const LI = p => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + p + '</svg>';
+  const TOOLS = [
+    ['data.html', 'מאגר התארים', 'תנאי קבלה, ספים ואיפה מתקבלים', '#9CCBFF', '#06203B', '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/>'],
+    ['compare.html', 'השוואת תחומים', 'שכר, תעסוקה ומשך – זה לצד זה', '#FFA3A6', '#330709', '<path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/>'],
+    ['plan.html', 'התוכנית שלי', 'הרשימה, הסיכויים ומועדי ההרשמה', '#93E2B6', '#062A1A', '<rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"/>'],
+    ['finance.html', 'כמה זה עולה', 'סימולטור פיננסי לתואר', '#FFB25E', '#2B1400', '<rect width="16" height="20" x="4" y="2" rx="2"/><path d="M8 6h8M16 14v4M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01"/>'],
+    ['transit.html', 'זמני נסיעה', 'מהבית לכל קמפוס בתחבורה ציבורית', '#F7D5CC', '#3A1712', '<path d="M8 6v6M15 6v6M2 12h19.6M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/>'],
+    ['curricula.html', 'תוכניות לימודים', 'אילו קורסים לומדים בכל שנה', '#93E2B6', '#062A1A', '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>'],
+    ['combos.html', 'שילובי תארים', 'חוגים שאפשר ללמוד יחד', '#9CCBFF', '#06203B', '<path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>'],
+    ['grad.html', 'תואר שני', 'תוכניות לפי התואר והממוצע שלך', '#93E2B6', '#062A1A', '<path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>'],
+    ['checklist.html', 'לפני שמתחילים ללמוד', 'מה לבדוק ומה לקנות לשנה א׳', '#FFA3A6', '#330709', '<path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8M13 12h8M13 18h8"/>'],
+    ['faq.html', 'איך זה עובד', 'תשובות קצרות לשאלות נפוצות', '#F7D5CC', '#3A1712', '<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/>']
+  ];
+  window.KIVUN_TOOLS = TOOLS; window.KIVUN_LI = LI;
+  const inTools = TOOLS.some(t => t[0] === here && !['data.html', 'compare.html', 'plan.html'].includes(here));
   h.innerHTML = `<div class="in">
     <a class="kv-brand" href="index.html" aria-label="כיוון – לדף הבית">${COMPASS}כיוון</a>
     <button class="kv-burger" type="button" aria-expanded="false" aria-controls="kvNav" aria-label="תפריט"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
@@ -14,8 +30,17 @@
       <a href="data.html"${cur('data.html')}>מאגר התארים</a>
       <a href="compare.html"${cur('compare.html')}>השוואה</a>
       <a href="plan.html"${cur('plan.html')}>התוכנית שלי${(() => { try { const n = (JSON.parse(localStorage.getItem('kivun_short') || '[]') || []).length; return n ? ` <span class="kv-nav-n">${n}</span>` : ''; } catch (e) { return ''; } })()}</a>
+      <div class="kv-dd${inTools ? ' cur' : ''}"><button type="button" aria-expanded="false" aria-controls="kvMenu">כל הכלים</button>
+        <div class="kv-menu" id="kvMenu">${TOOLS.map(t => `<a href="${t[0]}"${cur(t[0])} style="--mc:${t[3]};--mi:${t[4]}"><span class="mi">${LI(t[5])}</span>${t[1]}<small>${t[2]}</small></a>`).join('')}</div></div>
     </nav>
     <a class="kv-cta" href="index.html#quiz">לשאלון הקצר</a></div>`;
+  { const dd = h.querySelector('.kv-dd'), db = dd.querySelector('button');
+    const setDD = o => { dd.classList.toggle('open', o); db.setAttribute('aria-expanded', o); };
+    db.addEventListener('click', e => { e.stopPropagation(); setDD(!dd.classList.contains('open')); });
+    document.addEventListener('click', e => { if (!e.target.closest('.kv-dd')) setDD(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && dd.classList.contains('open')) { setDD(false); db.focus(); } }); }
+  // שכבת התנועה של העיצוב (v4)
+  { const sc = document.createElement('script'); sc.src = (document.currentScript && document.currentScript.src ? document.currentScript.src.replace(/nav\.js.*$/, '') : 'assets/') + 'motion.js'; sc.defer = true; document.head.appendChild(sc); }
   const old = document.querySelector('header.top');
   if (old) old.before(h); else document.body.prepend(h);
   if (!document.querySelector('a.skip')) {
@@ -50,6 +75,8 @@
   };
   ICONS.degree = ICONS.grad.replace(/#1F7A4D/g, 'currentColor');
   ICONS.compare = '<svg viewBox="0 0 40 34"><path d="M20 3v28M8 31h24M6 9h28" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M6 9l-4 10h8zM34 9l-4 10h8z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>';
+  ICONS.legal = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>';
+  ICONS.gear = ICONS.checklist0 || '';
   ICONS.checklist = '<svg viewBox="0 0 36 36"><rect x="3" y="3" width="30" height="30" rx="6" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9 13l3 3 5-6M9 24l3 3 5-6M21 13h7M21 24h7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   ICONS.plan = '<svg viewBox="0 0 36 36"><path d="M18 4l4.2 8.6 9.4 1.4-6.8 6.6 1.6 9.4L18 25.6 9.6 30l1.6-9.4L4.4 14l9.4-1.4z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>';
   window.KIVUN_ICONS = ICONS;

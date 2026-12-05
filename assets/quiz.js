@@ -91,7 +91,7 @@
 
     if (best && bestDist <= 2 && raw.length >= 3) {
       box.className = 'summary warn';
-      box.innerHTML = `🤔 לא מצאנו „${esc(raw)}” – האם התכוונת ל: <button type="button" class="link" id="fixCityBtn"><strong>${esc(best)}</strong></button>? (לחצו לתיקון או השאירו אם זה יישוב קטן/מושב)`;
+      box.innerHTML = `<svg class="kv-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/></svg> לא מצאנו „${esc(raw)}” – האם התכוונת ל: <button type="button" class="link" id="fixCityBtn"><strong>${esc(best)}</strong></button>? (לחצו לתיקון או השאירו אם זה יישוב קטן/מושב)`;
       $('fixCityBtn').addEventListener('click', () => {
         inp.value = best;
         validateHomeCity();
@@ -926,14 +926,14 @@
       (STATE.bagMode === 'known' ? ' (נשמר כפי שהזנת, ללא שינוי)' : ` (מחושב על בסיס ${b.totalUnits} יח״ל כולל בונוסים)`);
 
     if (b.byInst && (b.byInst.tau || b.byInst.haifa || b.byInst.huji || b.byInst.technion || b.byInst.bgu || b.byInst.biu)) {
-      html += `<br><small>🎓 לפי כללי הבונוס הרשמיים של כל מוסד: אוניברסיטת ת״א – ${b.byInst.tau || '—'}${b.byInst.tau > 117 ? ' (בחישוב הסכם נלקח 117, התקרה של ת״א)' : ''}, אוניברסיטת חיפה – ${b.byInst.haifa || '—'}, האוניברסיטה העברית – ${b.byInst.huji || '—'}, הטכניון – ${b.byInst.technion || '—'}, בן-גוריון – ${b.byInst.bgu || '—'}, בר-אילן – ${b.byInst.biu || '—'}. במוסדות אחרים מוצגת הערכה כללית לפי בונוס אחיד.</small>`;
+      html += `<br><small><svg class="kv-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg> לפי כללי הבונוס הרשמיים של כל מוסד: אוניברסיטת ת״א – ${b.byInst.tau || '—'}${b.byInst.tau > 117 ? ' (בחישוב הסכם נלקח 117, התקרה של ת״א)' : ''}, אוניברסיטת חיפה – ${b.byInst.haifa || '—'}, האוניברסיטה העברית – ${b.byInst.huji || '—'}, הטכניון – ${b.byInst.technion || '—'}, בן-גוריון – ${b.byInst.bgu || '—'}, בר-אילן – ${b.byInst.biu || '—'}. במוסדות אחרים מוצגת הערכה כללית לפי בונוס אחיד.</small>`;
     }
     if (b.droppedSubjects.length) {
       html += `<br><small>✨ ממוצע אופטימלי: ${b.droppedSubjects.join(', ')} הושמטו מהשקלול כי הורידו את הממוצע ונשארו לפחות 20 יח״ל. מקצועות החובה של משרד החינוך נשארים תמיד בחישוב.</small>`;
     }
     if (!b.hasPhysics5) {
       box.className = 'summary warn';
-      html += `<br><small>💡 שימו לב: לא הוזנה פיזיקה 5 יח״ל. בחלק ממסלולי ההנדסה יידרש קורס השלמה / מכינה בפיזיקה לפני הלימודים.</small>`;
+      html += `<br><small><svg class="kv-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4"/></svg> שימו לב: לא הוזנה פיזיקה 5 יח״ל. בחלק ממסלולי ההנדסה יידרש קורס השלמה / מכינה בפיזיקה לפני הלימודים.</small>`;
     } else {
       box.className = 'summary';
       html += `<br><small>✓ יש לכם פיזיקה 5 יח״ל – פטור ממכינת פיזיקה בהנדסה ובמדעים.</small>`;
@@ -1023,7 +1023,7 @@
           <div>
             <b>${s.name}</b>
             <small>${s.desc}</small>
-            <span class="sch-pill">💰 ${s.amount}</span>
+            <span class="sch-pill"><svg class="kv-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18M7 6h1v4M16.71 13.88l.7.71-2.82 2.82"/></svg> ${s.amount}</span>
             <span class="sch-pill">🤝 ${s.vol}</span>
             ${f.fit ? `<span class="sch-pill fit">✓ ${f.why}</span>` : ''}
           </div>
@@ -1377,7 +1377,7 @@
     else if (!p && x.needP) { rec = 'פסיכומטרי'; }
     else if (x.comboP) { rec = 'שילוב של שניהם'; rows.push(`אף אחד לבד לא מספיק – צריך גם להעלות את ממוצע הבגרות ל-${x.cap} וגם פסיכומטרי ${x.comboP}. זה יעד ארוך טווח; כדאי לשקול גם את המסלולים החלופיים למטה.`); }
     rows.push('שיקולים: ציון פסיכומטרי תקף 7 שנים ומשמש בכל המוסדות; שיפור בגרות משפר גם קבלה על סמך בגרות בלבד ובמוסדות שלא דורשים פסיכומטרי. אם מתוכנן שירות צבאי – יש זמן לשני המסלולים.');
-    return `<div class="eff"><strong>🤔 מה עדיף לך?</strong>${rec ? ` <span class="tr-badge">המלצה: ${rec}</span>` : ''}<ul>${rows.map(t => `<li>${t}</li>`).join('')}</ul></div>`;
+    return `<div class="eff"><strong><svg class="kv-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/></svg> מה עדיף לך?</strong>${rec ? ` <span class="tr-badge">המלצה: ${rec}</span>` : ''}<ul>${rows.map(t => `<li>${t}</li>`).join('')}</ul></div>`;
   }
   const ALT_PATHS = `<div class="eff"><strong>🛤️ מסלולים חלופיים</strong><ul>
     <li><b>מכינה קדם-אקדמית</b> – במוסדות רבים הציון במכינה מחליף את ממוצע הבגרות (למשוחררים יש מימון). תנאי הקבלה דרכה: לא ידוע. יש לוודא ולבדוק מול המוסד.</li>
@@ -1575,7 +1575,7 @@
       const dorms = H.dorms || DB.dorms.filter(x => x['מזהה'] === id).map(x => ({ name: x['סוג יחידה'], min: x['מחיר מינימלי (₪)'], max: x['מחיר מקסימלי (₪)'], note: x['מה כלול'] || x['הערות'], src: x['מקור'] }));
       const hoods = H.hoods || [];
       const price = x => x.min ? (x.max && x.max !== x.min ? `${Number(x.min).toLocaleString()}–${Number(x.max).toLocaleString()} ₪` : `${Number(x.min).toLocaleString()} ₪`) + ' לחודש' : UNK;
-      return `<h3 class="dp-h3">🏠 מעונות סטודנטים</h3>
+      return `<h3 class="dp-h3"><svg class="kv-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2z"/></svg> מעונות סטודנטים</h3>
         ${H.dormInfo ? `<p>${esc2(H.dormInfo)}</p>` : ''}
         ${dorms.length ? `<ul class="dp-list">${dorms.map(x => `<li><b>${esc2(x.name)}</b> – ${price(x)}${x.note ? `<br><small>${esc2(x.note)}</small>` : ''}${x.src ? `<br><small class="muted">מקור: ${esc2(x.src)}</small>` : ''}</li>`).join('')}</ul>` : `<p>מחירי המעונות: ${UNK}.</p>`}
         ${H.dormUrl ? `<p><a href="${esc2(H.dormUrl)}" target="_blank" rel="noopener">לאתר המעונות ↗</a></p>` : ''}
@@ -1922,7 +1922,7 @@
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
         <h2>התוכנית האישית שלך</h2>
         <div class="res-actions">
-          <button type="button" class="btn small" id="shareBtn">🔗 שמירה ושיתוף</button>
+          <button type="button" class="btn small" id="shareBtn"><svg class="kv-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> שמירה ושיתוף</button>
           <a class="btn small wa" id="waBtn" href="#" target="_blank" rel="noopener">שליחה בוואטסאפ</a>
         </div>
       </div>
@@ -2003,7 +2003,7 @@
           ? `לא נמצאה התאמה מדויקת לכל התנאים יחד, אך <strong>כדי שכן תוכלו ללמוד ${item.field}</strong>, כדאי לשקול: ${reasons.join(' • ')}. הנה האפשרויות הקרובות ביותר:`
           : `הנה האפשרויות הזמינות במאגר עבור ${item.field}:`;
       } else if (evaluated.length > 0 && evaluated.every(x => x.adm.status === 'hard')) {
-        fallbackAdvice = `💡 <strong>איך בכל זאת מתקבלים?</strong> לפי הציונים שהוזנו כרגע הספים מאתגרים. כדאי לשקול: <strong>מכינה קדם-אקדמית ייעודית</strong> (מחליפה את ממוצע הבגרות), <strong>אפיק מעבר דרך האוניברסיטה הפתוחה</strong> (ללא תנאי קבלה), או הרשמה למכללה מסובסדת שבה הסף גמיש יותר.`;
+        fallbackAdvice = `<svg class="kv-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4"/></svg> <strong>איך בכל זאת מתקבלים?</strong> לפי הציונים שהוזנו כרגע הספים מאתגרים. כדאי לשקול: <strong>מכינה קדם-אקדמית ייעודית</strong> (מחליפה את ממוצע הבגרות), <strong>אפיק מעבר דרך האוניברסיטה הפתוחה</strong> (ללא תנאי קבלה), או הרשמה למכללה מסובסדת שבה הסף גמיש יותר.`;
       }
 
       // תחום עם התאמה נמוכה מאוד לא נכנס לשלושת המומלצים, אלא אם אין מספיק אחרים
@@ -2019,7 +2019,7 @@
             const baseTuition = Number(d['שכר לימוד שנתי (₪)']) || 0;
             const engNote = eng.extraCost > 0 ? ` + ~${eng.extraCost.toLocaleString()} ₪ קורסי אנגלית (${eng.level})` : '';
             return `
-            ${isFallback === 'stretch' ? '<div class="stretch-head">🎯 יעד שאפתני – עוד לא מתקבלים, אבל אפשר להגיע. הנה מה שצריך:</div>' : ''}
+            ${isFallback === 'stretch' ? '<div class="stretch-head"><svg class="kv-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> יעד שאפתני – עוד לא מתקבלים, אבל אפשר להגיע. הנה מה שצריך:</div>' : ''}
             <div class="inst ${isFallback === 'stretch' ? 'stretch' : isFallback ? 'alt' : ''}">
               <div class="inst-top">
                 <div><span class="inst-name">${d['מוסד']}</span> <span class="meta">(${inst['עיר'] || ''})</span></div>
@@ -2030,7 +2030,7 @@
               <div class="inst-actions">
                 <button type="button" class="btn small sun plan-housing-btn" data-cidx="${cIdx}">לכל הפרטים על התואר</button>
                 ${adm.improve ? `<button type="button" class="btn ghost small open-tab-btn" data-cidx="${cIdx}" data-tab="adm">מה צריך כדי להתקבל</button>` : ''}
-                <label class="cmp-check"><input type="checkbox" class="cmp-box" data-cidx="${cIdx}" ${CMP.has(cmpKey(d)) ? 'checked' : ''}> ⚖️ להשוואה</label>
+                <label class="cmp-check"><input type="checkbox" class="cmp-box" data-cidx="${cIdx}" ${CMP.has(cmpKey(d)) ? 'checked' : ''}> <svg class="kv-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/></svg> להשוואה</label>
               </div>
             </div>
           `}).join('')}
@@ -2064,8 +2064,8 @@
         ${grantTotal ? `<div class="stat"><span>מענק שחרור משוער</span><b>${grantTotal.toLocaleString()} ₪</b></div>` : ''}
       </div>` : ''}
       <div class="res-actions">
-          <button type="button" class="btn ghost small" id="icsBtn">📅 מועדי הרשמה ליומן</button>
-          <button type="button" class="btn ghost small" id="printBtn">🖨️ הדפסה / PDF</button>
+          <button type="button" class="btn ghost small" id="icsBtn"><svg class="kv-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> מועדי הרשמה ליומן</button>
+          <button type="button" class="btn ghost small" id="printBtn"><svg class="kv-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg> הדפסה / PDF</button>
           <button type="button" class="btn ghost small" id="editQuizBtn">חזרה לשאלון ולציונים</button>
       </div>
       ${TRACK_URL && !noProfile && !isTestMode() ? `<form class="kv-details" id="kvDetails" novalidate><h3>רוצים לעזור לנו לדייק? (לא חובה)</h3>

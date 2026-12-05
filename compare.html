@@ -36,14 +36,14 @@ table.cp{width:100%;border-collapse:separate;border-spacing:0;min-width:620px;ba
 table.cp th,table.cp td{padding:11px 14px;text-align:start;vertical-align:top;border-bottom:1.5px solid var(--line-2)}
 table.cp tr:last-child>*{border-bottom:0}
 table.cp thead th{background:var(--fc,var(--sun));color:#fff;font:600 1.08rem var(--kv-display);border-bottom:2px solid var(--line)}
-table.cp thead th:first-child{background:var(--sun);color:#22184A;width:24%}
+table.cp thead th:first-child{background:var(--sun);color:#17211C;width:24%}
 table.cp thead th a{color:inherit}
 table.cp tbody th{font-weight:700;font-size:.9rem;color:var(--slate);background:var(--field);width:24%}
 table.cp tbody th small{display:block;font-weight:400;color:var(--muted);font-size:.78rem}
 table.cp td b{font:700 1.15rem var(--kv-display)}
 table.cp td.best{background:color-mix(in srgb,var(--sun) 32%,var(--surface))}
 table.cp td.best b::after{content:" ★";color:var(--sun-2)}
-.vs{display:inline-block;font-size:.74rem;font-weight:700;border:1.5px solid var(--line);border-radius:999px;padding:0 8px;margin-inline-start:6px;color:#22184A;vertical-align:middle}
+.vs{display:inline-block;font-size:.74rem;font-weight:700;border:1.5px solid var(--line);border-radius:999px;padding:0 8px;margin-inline-start:6px;color:#17211C;vertical-align:middle}
 .vs.hi{background:#BDF0D2}.vs.mid{background:var(--sun)}.vs.lo{background:#FFC7BF}
 .cp td ul{margin:0;padding:0 18px 0 0;font-size:.88rem}
 .cp .unk{color:var(--muted);font-size:.85rem}
@@ -86,7 +86,7 @@ table.cp tbody th,table.cp thead th:first-child{position:sticky;right:0;z-index:
   const $ = id => document.getElementById(id);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const UNK = 'לא ידוע. יש לוודא ולבדוק';
-  const COLORS = ['#6C4CF1', '#C2296A', '#0E7C86'];
+  const COLORS = ['#2F6B4F', '#C2296A', '#0E7C86'];
   let D = null, OUT = null;
   try { const r = await fetch('data-lite.json'); if (r.ok) D = await r.json(); } catch (e) {}
   if (!D || !D['תארים']) { try { D = await (await fetch('data.json')).json(); } catch (e) { D = { 'תארים': [] }; } }

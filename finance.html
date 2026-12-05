@@ -111,7 +111,7 @@ input[aria-invalid="true"]{border-color:var(--hard)!important}
 <div class="layout">
 <form id="f" onsubmit="return false" aria-label="נתוני הסימולציה">
   <section class="card">
-    <h2>🎓 מה לומדים</h2>
+    <h2><svg class="kv-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg> מה לומדים</h2>
     <div class="field"><label for="inst">מוסד</label><select id="inst"></select></div>
     <div class="field"><label for="deg">תואר</label><select id="deg"></select></div>
     <div class="row2">
@@ -122,7 +122,7 @@ input[aria-invalid="true"]{border-color:var(--hard)!important}
   </section>
 
   <section class="card">
-    <h2>🏠 איפה גרים</h2>
+    <h2><svg class="kv-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2z"/></svg> איפה גרים</h2>
     <div class="seg" id="housing" role="group" aria-label="סוג מגורים">
       <button type="button" data-v="parents" aria-pressed="true">אצל ההורים</button>
       <button type="button" data-v="dorm" aria-pressed="false">מעונות</button>
@@ -139,7 +139,7 @@ input[aria-invalid="true"]{border-color:var(--hard)!important}
   </section>
 
   <section class="card">
-    <h2>🛒 הוצאות מחיה בחודש</h2>
+    <h2><svg class="kv-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg> הוצאות מחיה בחודש</h2>
     <p class="hint" style="margin-top:-4px">אלה ערכי פתיחה להמחשה בלבד. כל אחד מוציא אחרת, אז הזינו את הסכומים שלכם.</p>
     <div class="row2">
       <div class="field"><label for="food">אוכל וקניות (₪)</label><input type="number" id="food" min="0" max="10000" step="50" value="1200"></div>
@@ -151,7 +151,7 @@ input[aria-invalid="true"]{border-color:var(--hard)!important}
   </section>
 
   <section class="card">
-    <h2>💼 עבודה</h2>
+    <h2><svg class="kv-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg> עבודה</h2>
     <div class="row2">
       <div class="field"><label for="hours">שעות בשבוע בתקופת הלימודים</label><input type="number" id="hours" min="0" max="45" step="1" value="12"></div>
       <div class="field"><label for="wage">שכר לשעה (₪, ברוטו)</label><input type="number" id="wage" min="0" max="500" step="0.5" value="35.40"><p class="hint">שכר המינימום מ-1.4.2026: 35.40 ₪ לשעה</p></div>
@@ -162,7 +162,7 @@ input[aria-invalid="true"]{border-color:var(--hard)!important}
   </section>
 
   <section class="card">
-    <h2>🎁 מלגות, עזרה וחסכונות</h2>
+    <h2><svg class="kv-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg> מלגות, עזרה וחסכונות</h2>
     <div id="schList"></div>
     <div class="row2">
       <div class="field"><label for="otherSch">מלגה אחרת (₪ לשנה)</label><input type="number" id="otherSch" min="0" max="200000" step="500" value="0"></div>
@@ -179,7 +179,7 @@ input[aria-invalid="true"]{border-color:var(--hard)!important}
   </section>
 
   <section class="card">
-    <h2>🏦 הלוואה (לא חובה)</h2>
+    <h2><svg class="kv-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2l8 5H4z"/></svg> הלוואה (לא חובה)</h2>
     <div class="row2">
       <div class="field"><label for="loan">סכום הלוואה לשנה (₪)</label><input type="number" id="loan" min="0" max="500000" step="1000" value="0"></div>
       <div class="field"><label for="rate">ריבית שנתית (%)</label><input type="number" id="rate" min="0" max="20" step="0.1" value=""><p class="unk">הריבית לא ידועה. יש לוודא ולבדוק מול הבנק או הקרן.</p></div>
@@ -190,29 +190,29 @@ input[aria-invalid="true"]{border-color:var(--hard)!important}
 
 <div class="sticky" id="results">
   <section class="card" aria-live="polite">
-    <h2>📊 התמונה הכספית</h2>
+    <h2><svg class="kv-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg> התמונה הכספית</h2>
     <div id="verdict" class="verdict"></div>
     <div class="kpis" id="kpis"></div>
     <svg class="chart" id="chart" viewBox="0 0 640 300" role="img" aria-label="הוצאות והכנסות לפי שנה ויתרה מצטברת"></svg>
     <div class="legend" id="legend"></div>
   </section>
   <section class="card">
-    <h2>📅 שנה אחר שנה</h2>
+    <h2><svg class="kv-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> שנה אחר שנה</h2>
     <div class="tbl-wrap"><table class="yt" id="yt"></table></div>
   </section>
   <section class="card">
-    <h2>💡 מה אפשר לשנות</h2>
+    <h2><svg class="kv-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4"/></svg> מה אפשר לשנות</h2>
     <ul class="tips" id="tips"></ul>
     <div class="actions">
-      <button type="button" class="btn" id="shareBtn">🔗 שמירה ושיתוף</button>
+      <button type="button" class="btn" id="shareBtn"><svg class="kv-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> שמירה ושיתוף</button>
       <button type="button" class="btn" id="resetFin" title="מוחק את הערכים שנשמרו בדפדפן הזה">התחלה מחדש</button>
       <button type="button" class="btn ghost" id="saveScen">＋ שמירה כתרחיש להשוואה</button>
-      <button type="button" class="btn ghost" id="printBtn">🖨️ הדפסה / PDF</button>
+      <button type="button" class="btn ghost" id="printBtn"><svg class="kv-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg> הדפסה / PDF</button>
     </div>
     <div id="msg" class="msg" hidden></div>
   </section>
   <section class="card" id="scenCard" hidden>
-    <h2>⚖️ השוואת תרחישים</h2>
+    <h2><svg class="kv-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/></svg> השוואת תרחישים</h2>
     <div class="tbl-wrap"><table class="yt" id="scenT"></table></div>
   </section>
 </div>
