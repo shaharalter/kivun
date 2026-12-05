@@ -42,7 +42,7 @@
   const odometer = el => {
     if (el.dataset.kvOd) return;
     const target = el.textContent.trim();
-    if (!/\d/.test(target)) return;
+    if (!/\d/.test(target) || /₪/.test(target)) return;
     el.dataset.kvOd = target;
     el.setAttribute('aria-label', target);
     const wrap = document.createElement('span');
