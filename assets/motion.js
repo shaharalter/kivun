@@ -91,3 +91,28 @@
     host.addEventListener('pointerleave', () => { ['--rx', '--ry'].forEach(p => env.style.setProperty(p, '0deg')); });
   }
 })();
+
+/* מספרים שמשתנים (סימולטור, תוכנית): המספר "נספר" מהערך הקודם לחדש, עם הבהוב קטן */
+(function () {
+  const RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (RM || !('MutationObserver' in window)) return;
+  const num = t => { const m = String(t).replace(/[,\s]/g, '').match(/-?\d+(\.\d+)?/); return m ? parseFloat(m[0]) : null; };
+  const watch = el => {
+    if (el._kvw) return; el._kvw = 1; let last = el.textContent, busy = false;
+    new MutationObserver(() => {
+      if (busy) return; const now = el.textContent; if (now === last) return;
+      const a = num(last), b = num(now); last = now;
+      el.classList.remove('kv-tick'); void el.offsetWidth; el.classList.add('kv-tick');
+      if (a == null || b == null || a === b || !/\d/.test(now) || Math.abs(b - a) < 2) return;
+      const tpl = now, t0 = performance.now(), D = 600, neg = b < 0;
+      const fmtN = v => Math.round(Math.abs(v)).toLocaleString('he-IL');
+      const step = t => { const u = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - u, 3), v = a + (b - a) * e;
+        busy = true; el.textContent = tpl.replace(/-?[\d,]+(\.\d+)?/, (neg || v < 0 ? '-' : '') + fmtN(v)); busy = false;
+        if (u < 1) requestAnimationFrame(step); else { busy = true; el.textContent = tpl; busy = false; last = tpl; } };
+      requestAnimationFrame(step);
+    }).observe(el, { childList: true, characterData: true, subtree: true });
+  };
+  const scan = () => document.querySelectorAll('.kpi b, .kv-live-num').forEach(watch);
+  const go = () => { scan(); new MutationObserver(scan).observe(document.body, { childList: true, subtree: true }); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+})();

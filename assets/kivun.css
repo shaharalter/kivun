@@ -1024,3 +1024,50 @@ nav.tabs a[aria-current="page"] .tn{background:var(--sun);color:#2A1F00}
 .tr3d ol li span{color:var(--on3)}
 @media (max-width:640px){.tr3d-stage{height:230px}.tr3d-plane{height:200px;left:2%;right:2%}.tr3d-flag{display:none}}
 @media (prefers-reduced-motion:reduce){.tr3d-seg{stroke-dashoffset:0;animation:none}.tr3d-seg.dot,.tr3d-car{opacity:1;animation:none}.tr3d-plane,.tr3d-pin,.tr3d-flag,.tr3d ol li{animation:none}}
+
+/* ===== השוואת תחומים: מגדלי שכר בתלת־ממד ===== */
+.cp-vt{display:inline-flex;padding:4px;border-radius:12px;background:var(--t-gray);gap:2px;margin:6px 0 10px}
+.cp-vt button{min-height:36px;padding:0 14px;border:0;border-radius:9px;background:none;color:var(--muted);font:800 .88rem var(--kv-body);cursor:pointer}
+.cp-vt button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--pop-s)}
+.cp3d[hidden],.cp2d[hidden]{display:none}
+.c3{margin:0;padding:24px 18px 14px;border-radius:20px;background:radial-gradient(90% 90% at 50% 10%,#1C4A37,var(--g) 60%,var(--g2));color:var(--on);overflow:hidden;box-shadow:var(--pop)}
+.c3-scene{position:relative;height:300px;display:flex;align-items:flex-end;justify-content:space-around;gap:10px;padding:40px 10px 0;perspective:1200px}
+.c3-floor{position:absolute;left:0;right:0;bottom:22px;height:120px;transform:rotateX(70deg);transform-origin:50% 100%;
+  background:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px) 0 0/40px 30px,linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px) 0 0/40px 30px;-webkit-mask:linear-gradient(transparent,#000 60%);mask:linear-gradient(transparent,#000 60%)}
+.c3-g{position:relative;flex:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px}
+.c3-g>b{font:800 .85rem var(--kv-body);color:var(--on2)}
+.c3-bars{height:calc(100% - 26px);display:flex;align-items:flex-end;gap:10px;transform-style:preserve-3d;transform:rotateX(-14deg) rotateY(-26deg)}
+.c3-b{--w:26px;position:relative;width:var(--w);height:var(--h);transform-style:preserve-3d;transform-origin:50% 100%;animation:c3-grow 1.2s var(--kv-ease) var(--d) both}
+.c3-b.none{height:0;animation:none}
+.c3-b i{position:absolute;display:block}
+.c3-b .f{inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 80%,#fff),var(--c));transform:translateZ(calc(var(--w)/2))}
+.c3-b .s{top:0;bottom:0;width:var(--w);left:0;background:color-mix(in srgb,var(--c) 70%,#000);transform:rotateY(90deg) translateZ(calc(var(--w)/2))}
+.c3-b .t{left:0;top:0;width:var(--w);height:var(--w);margin-top:calc(var(--w)/-2);background:color-mix(in srgb,var(--c) 55%,#fff);transform:rotateX(90deg)}
+.c3-b em{position:absolute;bottom:100%;left:50%;transform:translate(-50%,-14px) rotateY(26deg) rotateX(14deg);font:800 .72rem var(--kv-body);font-style:normal;white-space:nowrap;color:var(--on);opacity:0;animation:kv4-rise .5s var(--kv-ease) calc(var(--d) + .8s) forwards}
+.c3-b em{display:none}
+.c3-b:hover em{display:block !important}
+@keyframes c3-grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.c3 figcaption{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:center;margin-top:14px;font-size:.88rem;color:var(--on2)}
+.c3-k{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--on)}.c3-k i{width:12px;height:12px;border-radius:3px}
+@media (max-width:640px){.c3-scene{height:240px;gap:4px}.c3-b{--w:16px}.c3-bars{gap:5px}.c3-g:last-child .c3-b em{font-size:.62rem}}
+@media (prefers-reduced-motion:reduce){.c3-b,.c3-b em{animation:none;opacity:1}}
+
+/* ===== רכיבים חיים בכל האתר ===== */
+.kv-tick{animation:kv4-tick .5s var(--kv-ease)}
+@keyframes kv4-tick{0%{transform:scale(1)}30%{transform:scale(1.06);color:var(--stp)}100%{transform:none}}
+/* תיבות סימון: סימון וי שנכתב בקפיץ */
+input[type=checkbox]{appearance:none;-webkit-appearance:none;width:22px;height:22px;flex:none;margin:0;border-radius:7px;border:2px solid color-mix(in srgb,var(--stp) 60%,var(--line));background:var(--surface);display:inline-grid;place-items:center;cursor:pointer;vertical-align:-5px;transition:background .25s,border-color .25s,transform .35s var(--kv-ease)}
+input[type=checkbox]::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.6px 2.6px 0;transform:translateY(-1px) rotate(45deg) scale(0);transition:transform .45s var(--kv-ease)}
+input[type=checkbox]:checked{background:var(--stp);border-color:var(--stp);animation:kv4-pop .4s var(--kv-ease)}
+input[type=checkbox]:checked::after{transform:translateY(-1px) rotate(45deg) scale(1)}
+input[type=checkbox]:hover{transform:scale(1.08)}
+input[type=checkbox]:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+/* סרגלים */
+input[type=range]{accent-color:var(--stp);cursor:pointer}
+/* אקורדיונים: חץ שמסתובב */
+details:not(.deg):not(.dv4-cg):not(.prof)>summary{list-style:none;cursor:pointer}
+details:not(.deg):not(.dv4-cg):not(.prof)>summary::-webkit-details-marker{display:none}
+details:not(.deg):not(.dv4-cg):not(.prof):not(.instlist)>summary::before{content:"";display:inline-block;width:8px;height:8px;margin-inline-end:10px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(135deg);transition:transform .35s var(--kv-ease);opacity:.7}
+details:not(.deg):not(.dv4-cg):not(.prof)[open]>summary::before{transform:translateY(-3px) rotate(45deg)}
+/* רשימת "לפני שמתחילים": כל סעיף שסומן נמחק בקו */
+body.kv-p-checklist li:has(input:checked) b{text-decoration:line-through;text-decoration-color:var(--stp);text-decoration-thickness:2px;opacity:.7;transition:opacity .3s}

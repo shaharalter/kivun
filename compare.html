@@ -86,7 +86,7 @@ table.cp tbody th,table.cp thead th:first-child{position:sticky;right:0;z-index:
   const $ = id => document.getElementById(id);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const UNK = 'לא ידוע. יש לוודא ולבדוק';
-  const COLORS = ['#2F6B4F', '#C2296A', '#0E7C86'];
+  const COLORS = ['#2F6B4F', '#F07A2B', '#3B8FE0'];
   let D = null, OUT = null;
   try { const r = await fetch('data-lite.json'); if (r.ok) D = await r.json(); } catch (e) {}
   if (!D || !D['תארים']) { try { D = await (await fetch('data.json')).json(); } catch (e) { D = { 'תארים': [] }; } }
@@ -124,6 +124,17 @@ table.cp tbody th,table.cp thead th:first-child{position:sticky;right:0;z-index:
     return { f, rows, o, tuition, dur, insts, unis, cat: rows[0] ? rows[0]['קטגוריה'] : '' };
   }
 
+  // מגדלים בתלת־ממד: שכר לפי שנים מסיום התואר, עמודה לכל תחום
+  function chart3d(list) {
+    const xs = ['1–2', '3–4', '5–6', '7–8', '9–10'];
+    const all = list.flatMap(s => (s.o && s.o.series || []).filter(Boolean)); if (!all.length) return '';
+    const max = Math.max(...all);
+    const groups = xs.map((x, i) => `<div class="c3-g"><div class="c3-bars">${list.map((s, k) => { const v = s.o && s.o.series ? s.o.series[i] : null; if (!v) return '<span class="c3-b none"></span>';
+      return `<span class="c3-b" style="--h:${(v / max * 100).toFixed(1)}%;--c:${COLORS[k]};--d:${(i * .12 + k * .06).toFixed(2)}s" title="${esc(s.f)}: ${fmt(v)} ₪"><i class="f"></i><i class="s"></i><i class="t"></i><em>${fmt(v)}</em></span>`; }).join('')}</div><b>${x}</b></div>`).join('');
+    const sum = list.map(s => `${s.f}: ${(s.o && s.o.series || []).filter(Boolean).map(fmt).join(', ')} ₪`).join('; ');
+    return `<figure class="c3" role="img" aria-label="שכר חודשי לפי שנים מסיום התואר. ${esc(sum)}"><div class="c3-scene"><div class="c3-floor"></div>${groups}</div>
+      <figcaption><span>שנים מסיום התואר</span>${list.map((s, k) => { const ser = (s.o && s.o.series || []).filter(Boolean); const last = ser[ser.length - 1]; return `<span class="c3-k"><i style="background:${COLORS[k]}"></i>${esc(s.f)}${last ? ` <small>· ${fmt(last)} ₪ בשנה האחרונה בגרף</small>` : ''}</span>`; }).join('')}</figcaption></figure>`;
+  }
   function chart(list) {
     // ברוחב צר הגרף נבנה קטן יותר, כדי שהטקסט יישאר בגודל קריא (12px לפחות) ולא יתכווץ עם התמונה
     const narrow = (document.getElementById('out') || document.body).clientWidth < 620;
@@ -161,6 +172,7 @@ table.cp tbody th,table.cp thead th:first-child{position:sticky;right:0;z-index:
   const FIT = (() => { try { const k = JSON.parse(localStorage.getItem('kivun_profile_v1') || '{}') || {}; return k.fit && typeof k.fit === 'object' && Object.keys(k.fit).length ? k.fit : null; } catch (e) { return null; } })();
   const fitTier = f => { if (!FIT || FIT[f] == null) return '<span class="unk">לא נבדק בשאלון</span>'; const mx = Math.max(...Object.values(FIT)) || 1, r = FIT[f] / mx;
     const v = FIT[f]; return `<b>${v >= 70 && r >= .85 ? 'הכי מתאים לך' : v >= 50 && r >= .6 ? 'מתאים לך' : r >= .35 ? 'כדאי לבדוק' : 'פחות מתאים'}</b>`; };
+  document.addEventListener('click', e => { const b = e.target.closest('.cp-vt button'); if (!b) return; const v = b.dataset.v; b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); const o = $('out'); o.querySelector('.cp3d').hidden = v !== '3d'; o.querySelector('.cp2d').hidden = v === '3d'; });
   function render(push) {
     const picked = sel.filter(Boolean).filter((f, i, a) => a.indexOf(f) === i);
     try { localStorage.setItem('kv-compare', JSON.stringify(picked)); } catch (e) {}
@@ -169,7 +181,8 @@ table.cp tbody th,table.cp thead th:first-child{position:sticky;right:0;z-index:
     const L = picked.map(stats);
     const proxyNote = s => s.o && s.o.proxy ? `<span class="proxy">לפי נתוני „${esc(s.o.src)}”</span>` : '';
     const after = `<section class="cp-sec"><h2>היום שאחרי התואר</h2><p class="sub">שכר חודשי ברוטו ממוצע של בוגרי תואר ראשון בתחום, לפי מספר השנים מסיום התואר. הכוכב מסמן את הערך הגבוה בשורה.</p>
-      ${chart(L)}
+      <div class="cp-vt" role="group" aria-label="תצוגת הגרף"><button type="button" data-v="3d" aria-pressed="true">מגדלים</button><button type="button" data-v="2d" aria-pressed="false">קווים</button></div>
+      <div class="cp3d">${chart3d(L)}</div><div class="cp2d" hidden>${chart(L)}</div>
       <div class="cp-tw" style="margin-top:14px"><table class="cp">${head(L)}<tbody>
       ${FIT ? row('ההתאמה שלך', 'לפי השאלון, יחסית לתחום שהכי מתאים לך', L, s => fitTier(s.f), null) : ''}
       ${row('שכר בשנה–שנתיים הראשונות', 'כמה מרוויחים בהתחלה', L, s => nis(ser(s, 0)) + proxyNote(s), s => ser(s, 0), 'max')}
