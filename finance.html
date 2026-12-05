@@ -193,6 +193,7 @@ input[aria-invalid="true"]{border-color:var(--hard)!important}
     <h2><svg class="kv-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg> התמונה הכספית</h2>
     <div id="verdict" class="verdict"></div>
     <div class="kpis" id="kpis"></div>
+    <div class="fx-rc" id="receipt" aria-live="off"></div>
     <svg class="chart" id="chart" viewBox="0 0 640 300" role="img" aria-label="הוצאות והכנסות לפי שנה ויתרה מצטברת"></svg>
     <div class="legend" id="legend"></div>
   </section>
@@ -353,6 +354,7 @@ function recalc(){
   if(housing!=='parents'&&$('rent').value===''){v.className='verdict mid';v.innerHTML='⚠ '+(housing==='dorm'?'מחיר המעונות':'שכר הדירה')+` במקום הזה: ${UNK}. הזינו את שכר הדירה החודשי כדי שהחישוב יכלול אותו – בינתיים הוא לא נספר.`}
   // כניסה ראשונה: פותחים במחיר התואר ובמה שמשפיע עליו, לא באזעקה אדומה על נתוני ברירת מחדל
   if(!touched){v.className='verdict mid';v.innerHTML=`התואר הזה עולה בסך הכול כ-<b>${money(S.totalCost)}</b> (שכר לימוד, מגורים ומחיה). בנתוני ההתחלה – ${housing==='parents'?'גרים אצל ההורים, ':''}${num('hours')} שעות עבודה בשבוע ב-${num('wage')} ₪ לשעה – ${S.end>=0?`יישארו כ-<b>${money(S.end)}</b> בסוף התואר`:`יחסרו כ-<b>${money(-S.end)}</b> עד סוף התואר`}. שנו את הנתונים למטה כדי לראות את המצב שלכם.`}
+  const _oldK={};document.querySelectorAll('#kpis .kpi').forEach(k=>{_oldK[k.querySelector('span').textContent]=k.querySelector('b').textContent});
   $('kpis').innerHTML=[
     ['עלות כוללת לתואר',money(S.totalCost),''],
     ...(S.start?[['חיסכון בתחילת התואר'+(S.dep||S.grant?' (כולל פיקדון ומענק)':''),money(S.start),'']]:[]),
@@ -363,9 +365,29 @@ function recalc(){
     ...(S.debt?[['חוב הלוואה בסיום',money(S.debt),''],['החזר חודשי אחרי התואר',money(S.pay)+(num('rate')?'':' *'),'']]:[]),
   ].map(([l,b,c])=>`<div class="kpi ${c}"><span>${l}</span><b>${b}</b></div>`).join('');
   if(!touched){$('mobLbl').textContent='עלות התואר';$('mobEnd').textContent=money(S.totalCost)}else{$('mobLbl').textContent=S.end>=0?'יתרה בסוף התואר':'חסר עד סוף התואר';$('mobEnd').textContent=money(Math.abs(S.end))}
-  drawChart(S);drawTable(S);drawTips(S);sanity();
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('#kpis .kpi').forEach(k=>{const l=k.querySelector('span').textContent,b=k.querySelector('b'),o=_oldK[l];if(o==null||o===b.textContent)return;
+    const pn=t=>{const m=String(t).replace(/[,\s]/g,'').match(/-?\d+/);return m?+m[0]:null},a=pn(o),z=pn(b.textContent);if(a==null||z==null)return;const fin=b.textContent,t0=performance.now();
+    b.classList.remove('kv-tick');void b.offsetWidth;b.classList.add('kv-tick');
+    const st=t=>{const u=Math.min(1,(t-t0)/550),e=1-Math.pow(1-u,3),v=Math.round(a+(z-a)*e);b.textContent=fin.replace(/-?[\d,]+/,(v<0?'-':'')+Math.abs(v).toLocaleString('he-IL'));if(u<1)requestAnimationFrame(st);else b.textContent=fin};requestAnimationFrame(st);});
+  drawChart(S);drawTable(S);drawTips(S);drawReceipt(S);sanity();
 }
 
+
+// קבלה על כל התואר: כל ההוצאות, כל מה שמכסה אותן, ומה נשאר בסוף
+let _rcPrev={};
+function drawReceipt(S){
+  const sum=k=>S.rows.reduce((a,r)=>a+k(r),0);
+  const out=[['שכר לימוד',sum(r=>r.c.tuition)],['תשלומים נלווים',sum(r=>r.c.fees)],['מגורים',sum(r=>r.c.rent)],['מחיה וציוד',sum(r=>r.c.living)]].filter(x=>x[1]>0);
+  const inn=[['חיסכון בהתחלה',S.start||0],['עבודה',sum(r=>r.inc.work)],['מלגות ועזרה',sum(r=>r.inc.sch+r.inc.parents)],['הלוואה',sum(r=>r.inc.loan||0)]].filter(x=>x[1]>0);
+  const line=([l,v],sign,ix)=>{const k=sign+l,ch=_rcPrev[k]!=null&&_rcPrev[k]!==v;_rcPrev[k]=v;return `<li class="${ch?'ch':''}" style="--i:${ix}"><span>${l}</span><i></i><b><bdi dir="ltr">${sign==='-'?'−':''}${nf(v)}</bdi> ₪</b></li>`};
+  const end=S.end,first=!$('receipt').dataset.on;
+  $('receipt').innerHTML=`<div class="fx-paper${first?' print':''}"><div class="fx-h"><b>כיוון</b><span>קבלה על כל התואר · ${S.Y} שנים</span></div>
+    <p class="fx-sub">הוצאות</p><ul>${out.map((x,i)=>line(x,'+',i)).join('')}</ul><div class="fx-t"><span>סך ההוצאות</span><b>${nf(S.totalCost)} ₪</b></div>
+    <p class="fx-sub">מה מכסה אותן</p><ul>${inn.map((x,i)=>line(x,'-',i+out.length)).join('')}</ul>
+    <div class="fx-end ${end>=0?'ok':'bad'}"><span>${end>=0?'נשאר בסוף התואר':'חסר עד סוף התואר'}</span><b>${nf(Math.abs(end))} ₪</b></div>
+    <svg class="fx-stamp ${end>=0?'ok':'bad'}" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28"/><circle cx="32" cy="32" r="22" stroke-dasharray="3 3"/>${end>=0?'<path d="M21 33l7 7 15-16"/>':'<path d="M23 23l18 18M41 23 23 41"/>'}</svg></div>`;
+  $('receipt').dataset.on='1';
+}
 function drawChart(S){
   const W=640,H=300,P={l:64,r:16,t:16,b:34};const cols=[['tuition','שכר לימוד','var(--c1)'],['fees','תשלומים נלווים','var(--c5)'],['rent','מגורים','var(--c3)'],['living','מחיה וציוד','var(--c4)']];
   const maxC=Math.max(1,...S.rows.map(r=>Math.max(r.cost,r.income)));const bals=[S.start,...S.rows.map(r=>r.bal)];const bMin=Math.min(0,...bals),bMax=Math.max(0,...bals),bSpan=(bMax-bMin)||1;
@@ -383,7 +405,7 @@ function drawChart(S){
   pts[0][0]=W-P.r-4;for(let i=1;i<pts.length;i++)pts[i][0]=x0(i-1);
   g+=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>`;
   pts.forEach((p,i)=>{const b=bals[i];g+=`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="${b<0?'var(--hard)':'var(--ink)'}"><title>${i?'יתרה בסוף שנה '+'אבגדהוז'[i-1]+'׳':'חיסכון בהתחלה'}: ${nf(b)} ₪</title></circle>`});
-  $('chart').innerHTML=g;
+  $('chart').innerHTML=g;if(!$('chart').dataset.t){$('chart').dataset.t=1;setTimeout(()=>$('chart').classList.add('drawn'),1200)}
   $('legend').innerHTML=cols.map(([,l,c])=>`<span><i style="background:${c}"></i>${l}</span>`).join('')+`<span><i style="background:var(--c2);opacity:.55"></i>הכנסות</span><span><i style="background:var(--ink);height:3px"></i>יתרה מצטברת (ציר שמאלי)</span>`;
 }
 function nfK(v){const a=Math.abs(v);return (v<0?'−':'')+(a>=1000?Math.round(a/1000)+'K':Math.round(a))}

@@ -210,7 +210,12 @@ document.addEventListener('DOMContentLoaded', async () => {
         const S = G.psy ? KivunAdmit.sekhemFor(instId, d['שיטת חישוב'] || '', G.avg, G.psy) : null;
         const st = a ? a.status : 'none';
         box.className = 'gl gl-ch ' + st;
-        box.innerHTML = `<b>${{ good: '✓ סיכוי טוב', mid: '≈ גבולי', hard: '↑ קשה', none: '? צריך לבדוק' }[st]}</b><span>${S && T ? `הסכם שלך: <bdi>${S}</bdi><br>הסף: <bdi>${T}</bdi> ${T < 200 ? '(סולם המוסד)' : '(מתוך 800)'}` : esc(a ? a.label : '')}</span><span class="gl-g">בגרות ${G.avg}${G.psy ? ` · פסיכומטרי ${G.psy}` : ''} <button type="button" class="linkbtn" id="glEd">שינוי</button></span>`;
+        const gauge = (() => { if (!(S && T)) return ''; const lo = T < 200 ? 50 : 200, hi = T < 200 ? 130 : 800, f = v => Math.max(0, Math.min(1, (v - lo) / (hi - lo))), ang = v => -90 + 180 * f(v);
+          const tp = a => { const r = (a - 90) * Math.PI / 180; return [(60 + 50 * Math.cos(r)).toFixed(1), (62 + 50 * Math.sin(r)).toFixed(1)]; }; const [tx, ty] = tp(ang(T));
+          return `<svg class="dg-gauge" viewBox="0 0 120 72" role="img" aria-label="הסכם שלך ${S} מול הסף ${T}"><defs><linearGradient id="dgG" x1="0" x2="1"><stop offset="0" stop-color="#FFB4A9"/><stop offset=".5" stop-color="#FFD978"/><stop offset="1" stop-color="#7FD3A6"/></linearGradient></defs>
+            <path d="M10 62 A50 50 0 0 1 110 62" fill="none" stroke="url(#dgG)" stroke-width="12" stroke-linecap="round"/><circle cx="${tx}" cy="${ty}" r="4" fill="#17211C"/>
+            <g class="nd" style="--a:${ang(S).toFixed(1)}deg"><path d="M60 62 L58 30 L60 16 L62 30 Z" fill="#17211C"/></g><circle cx="60" cy="62" r="6" fill="#17211C"/><circle cx="60" cy="62" r="2.5" fill="#FFC53D"/></svg>`; })();
+        box.innerHTML = gauge + `<b>${{ good: '✓ סיכוי טוב', mid: '≈ גבולי', hard: '↑ קשה', none: '? צריך לבדוק' }[st]}</b><span>${S && T ? `הסכם שלך: <bdi>${S}</bdi><br>הסף: <bdi>${T}</bdi> ${T < 200 ? '(סולם המוסד)' : '(מתוך 800)'}` : esc(a ? a.label : '')}</span><span class="gl-g">בגרות ${G.avg}${G.psy ? ` · פסיכומטרי ${G.psy}` : ''} <button type="button" class="linkbtn" id="glEd">שינוי</button></span>`;
         $('glEd').onclick = () => drawCh(true); };
       drawCh(false); }
     const S = [];

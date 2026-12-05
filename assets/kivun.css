@@ -1071,3 +1071,55 @@ details:not(.deg):not(.dv4-cg):not(.prof):not(.instlist)>summary::before{content
 details:not(.deg):not(.dv4-cg):not(.prof)[open]>summary::before{transform:translateY(-3px) rotate(45deg)}
 /* רשימת "לפני שמתחילים": כל סעיף שסומן נמחק בקו */
 body.kv-p-checklist li:has(input:checked) b{text-decoration:line-through;text-decoration-color:var(--stp);text-decoration-thickness:2px;opacity:.7;transition:opacity .3s}
+
+/* ===== סימולטור פיננסי: קבלה שמודפסת ===== */
+.fx-rc{margin:6px 0 14px;filter:drop-shadow(0 14px 16px rgba(0,0,0,.18))}
+.fx-paper{position:relative;background:#FFFDF6;color:#17211C;padding:18px 20px 30px;border-top:6px solid #F07A2B;font-variant-numeric:tabular-nums;
+  -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 10px) no-repeat,conic-gradient(from -45deg at bottom,transparent 90deg,#000 0) bottom/16px 10px repeat-x}
+.fx-paper.print{animation:fx-print 1.6s steps(18) both}
+@keyframes fx-print{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+.fx-h{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px dashed #DCE3DE;padding-bottom:8px}
+.fx-h b{font:700 2rem/1 var(--kv-display)}.fx-h span{font-size:.78rem;font-weight:800;letter-spacing:.08em;color:#56655D}
+.fx-sub{margin:10px 0 2px;font-size:.78rem;font-weight:800;color:#56655D}
+.fx-paper ul{list-style:none;margin:0;padding:0}
+.fx-paper li{display:flex;align-items:baseline;gap:8px;padding:3px 0;font-size:.95rem;border-radius:6px}
+.fx-paper li i{flex:1;border-bottom:1.5px dotted rgba(23,33,28,.25)}
+.fx-paper li b{font-weight:800}
+.fx-paper li.ch{animation:fx-hl 1.2s ease-out}
+@keyframes fx-hl{0%{background:#FFE7A6}100%{background:transparent}}
+.fx-t{display:flex;justify-content:space-between;margin-top:6px;padding-top:6px;border-top:1.5px solid #DCE3DE;font-weight:800}
+.fx-end{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;padding:10px 12px;border-radius:10px;font-weight:800}
+.fx-end b{font:900 1.5rem var(--kv-body)}
+.fx-end.ok{background:#E2F4EA;color:#0B4A2A}.fx-end.bad{background:#FDECE3;color:#8A1C14}
+.fx-stamp{position:absolute;left:38%;bottom:58px;width:70px;height:70px;fill:none;stroke-width:2.4;mix-blend-mode:multiply;transform:rotate(-12deg);animation:fx-stamp .5s 1.4s var(--kv-ease) both}
+.fx-stamp.ok{stroke:#2F6B4F}.fx-stamp.bad{stroke:#E5484D}.fx-stamp path{stroke-width:3.4;stroke-linecap:round}
+@keyframes fx-stamp{from{transform:scale(1.9) rotate(-26deg);opacity:0}to{transform:rotate(-12deg);opacity:.85}}
+body.kv-p-finance #chart:not(.drawn) rect{transform-box:fill-box;transform-origin:50% 100%;animation:c3-grow .9s var(--kv-ease) both}
+@media (prefers-reduced-motion:reduce){.fx-paper.print,.fx-stamp,.fx-paper li.ch{animation:none}}
+
+/* ===== שילובי תארים: מסלול מסלולים בתלת־ממד ===== */
+.cb-orb{margin:14px 0 18px;border-radius:20px;overflow:hidden;background:radial-gradient(80% 80% at 50% 45%,#1C4A37,var(--g) 60%,var(--g2));color:var(--on);box-shadow:var(--pop)}
+.cb-stage{position:relative;height:380px;perspective:1000px;display:grid;place-items:center}
+.cb-ring{position:absolute;width:min(560px,90%);aspect-ratio:1;transform:rotateX(62deg);transform-style:preserve-3d;animation:cb-spin 70s linear infinite}
+.cb-orb:hover .cb-ring,.cb-orb:focus-within .cb-ring{animation-play-state:paused}
+.cb-ring svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cb-ring line{stroke:rgba(255,214,120,.35);stroke-width:.6;stroke-dasharray:100;stroke-dashoffset:100;animation:kv4-draw .8s ease-out var(--d) forwards}
+.cb-ring::before{content:"";position:absolute;inset:5%;border-radius:50%;border:1.5px dashed rgba(255,255,255,.18)}
+.cb-node{position:absolute;left:50%;top:50%;width:0;height:0;transform:rotate(var(--a)) translateX(min(252px,40.5vw));transform-style:preserve-3d}
+.cb-node .cb-b{position:absolute;width:max-content;transform:translate(-50%,-100%) rotate(calc(-1 * var(--a))) rotateZ(0) rotateX(-62deg);transform-origin:50% 100%;animation:cb-counter 70s linear infinite;white-space:nowrap;max-width:170px;overflow:hidden;text-overflow:ellipsis;
+  margin:0 !important;padding:5px 12px !important;border-radius:999px !important;border:0 !important;background:#FFFDF6 !important;color:#17211C !important;font:800 .78rem var(--kv-body) !important;box-shadow:0 8px 14px -6px rgba(0,0,0,.5);cursor:pointer}
+.cb-node .cb-b:hover,.cb-node .cb-b:focus-visible{background:var(--sun) !important}
+@keyframes cb-spin{from{transform:rotateX(62deg) rotateZ(0)}to{transform:rotateX(62deg) rotateZ(360deg)}}
+@keyframes cb-counter{from{transform:translate(-50%,-100%) rotate(calc(-1 * var(--a))) rotateZ(0) rotateX(-62deg)}to{transform:translate(-50%,-100%) rotate(calc(-1 * var(--a))) rotateZ(-360deg) rotateX(-62deg)}}
+.cb-core{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 22px;border-radius:20px;background:linear-gradient(180deg,#FFD458,#FFC53D 58%,#F5B62C);color:#2A1F00;box-shadow:inset 0 0 0 6px rgba(255,255,255,.18),0 18px 30px -12px rgba(0,0,0,.6);text-align:center;max-width:240px;animation:kv4-seal 1.4s linear both}
+.cb-core b{font:700 1.9rem/.95 var(--kv-display)}.cb-core small{font-weight:800}
+.cb-orb figcaption{padding:10px 16px 14px;text-align:center;font-size:.85rem;color:var(--on3)}
+@media (max-width:640px){.cb-stage{height:320px}.cb-node{transform:rotate(var(--a)) translateX(40vw)}.cb-node .cb-b{max-width:110px;font-size:.7rem !important}}
+@media (prefers-reduced-motion:reduce){.cb-ring,.cb-node .cb-b{animation:none}.cb-ring line{stroke-dashoffset:0;animation:none}}
+/* דף התואר: מד מחוג – הסכם שלך מול הסף */
+.dg-gauge{display:block;width:150px;height:auto;margin:0 0 4px}
+.dg-gauge .nd{transform-origin:60px 62px;transform:rotate(var(--a));animation:dg-needle 1.6s var(--kv-ease) both}
+@keyframes dg-needle{0%{transform:rotate(-90deg)}100%{transform:rotate(var(--a))}}
+@media (prefers-reduced-motion:reduce){.dg-gauge .nd{animation:none}}
+.gl b,.dg-kv b,.fx-paper b{font-family:var(--kv-body) !important;font-weight:900 !important}
+.fx-h b{font-family:var(--kv-display) !important;font-weight:700 !important}
